@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claim Check · Stories Worth Believing</title>
+<meta name="description" content="Check how a biodiversity claim is written before you show it to guests. Student prototype. Fictional example.">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1a4d42">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/dm-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="src/css/main.css">
+<link rel="modulepreload" href="src/js/app.js">
+<script type="module" src="src/js/app.js"></script>
+</head>
+<body>
+<a class="skip" href="#main" data-i18n="skip">Skip to content</a>
+
+<div class="banner" role="region" aria-labelledby="banner-text">
+  <div class="wrap banner-in">
+    <p class="banner-text"><span class="logo-slot" id="logo-slot" hidden></span><span id="banner-text" class="banner-long" data-i18n="banner">Fictional example · not a verified claim</span><span class="banner-short" data-i18n="bannerShort">Fictional example</span></p>
+    <div class="lang" role="group" aria-label="Language" data-i18n-aria-label="langLabel">
+      <button type="button" data-lang="en" aria-pressed="true" lang="en">EN</button>
+      <button type="button" data-lang="nl" aria-pressed="false" lang="nl">NL</button>
+    </div>
+  </div>
+</div>
+
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div class="hero-txt">
+      <p class="kicker" data-i18n="hero.kicker">The story behind your milk · for retailers and caterers</p>
+      <h1 id="hero-h"><span data-i18n="hero.t1">Is your claim</span> <em class="pen-word"><svg class="scribble swash" viewBox="0 0 300 60" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M6 38 C 70 26 170 24 294 32"/></svg><span data-i18n="hero.t2">ready</span></em> <span data-i18n="hero.t3">to show guests?</span></h1>
+      <form class="try" id="try-form" novalidate>
+        <label class="try-label" for="try-claim" data-i18n="hero.tryLabel">Try it with your own claim</label>
+        <span class="try-row"><input type="text" id="try-claim" autocomplete="off" data-i18n-placeholder="hero.tryPh"><button type="submit" class="btn" data-i18n="hero.tryGo">Check</button></span>
+      </form>
+      <p class="lead" data-i18n="hero.lead">Type your claim and watch it fall apart into its parts.</p>
+      <p class="hero-actions"><a class="btn" href="#anatomy" data-i18n="hero.cta">Check my claim</a> <a class="hero-link" href="#story" data-i18n="hero.how">See how it works</a></p>
+    </div>
+    <figure class="flyer-obj" aria-labelledby="flyer-cap">
+      <div class="sheets">
+        <img class="sheet-img sheet-img--front" src="assets/flyer/flyer-front.jpg" width="600" height="848" alt="" data-i18n-alt="hero.flyerFrontAlt" decoding="async">
+        <img class="sheet-img sheet-img--back" src="assets/flyer/flyer-back.jpg" width="600" height="827" alt="" data-i18n-alt="hero.flyerBackAlt" decoding="async">
+        <span class="qr-dev" id="qr-dev" hidden data-i18n="hero.qrDev">QR goes here</span>
+      </div>
+      <figcaption id="flyer-cap" data-i18n="hero.flyerCap">“Try it on your own claim: scan the QR code on the back.” This page is where that code leads.</figcaption>
+    </figure>
+  </div>
+  <!-- Meadow: the flyer's artwork with progress flowers. -->
+  <svg class="meadow" id="meadow" viewBox="0 0 1359 340" preserveAspectRatio="xMaxYMax slice" role="img" aria-labelledby="meadow-title">
+    <title id="meadow-title" data-i18n="hero.art">Illustration: a meadow with a lapwing on a fence post.</title>
+    <!-- the painted meadow from the printed flyer; the flowers on top follow progress -->
+    <image href="assets/art/meadow.webp" x="0" y="-41" width="1359" height="381"/>
+    <g class="m-flowers">
+      <g class="flower" data-flower="q0" transform="translate(98 326) scale(1)"><path class="stem" d="M0 0V-36"/><g transform="translate(0 -42)"><g class="bloom"><circle class="petals" r="10"/><circle class="heart" r="3.8"/></g></g></g>
+      <g class="flower" data-flower="q1" transform="translate(316 326) scale(0.85)"><path class="stem" d="M0 0V-36"/><g transform="translate(0 -42)"><g class="bloom"><circle class="petals" r="10"/><circle class="heart" r="3.8"/></g></g></g>
+      <g class="flower" data-flower="q2" transform="translate(539 322) scale(1)"><path class="stem" d="M0 0V-36"/><g transform="translate(0 -42)"><g class="bloom"><circle class="petals" r="10"/><circle class="heart" r="3.8"/></g></g></g>
+      <g class="flower" data-flower="q3" transform="translate(768 324) scale(0.85)"><path class="stem" d="M0 0V-36"/><g transform="translate(0 -42)"><g class="bloom"><circle class="petals" r="10"/><circle class="heart" r="3.8"/></g></g></g>
+      <g class="flower" data-flower="q4" transform="translate(958 322) scale(0.95)"><path class="stem" d="M0 0V-36"/><g transform="translate(0 -42)"><g class="bloom"><circle class="petals" r="10"/><circle class="heart" r="3.8"/></g></g></g>
+      <g class="flower" data-flower="q5" transform="translate(1230 322) scale(0.85)"><path class="stem" d="M0 0V-36"/><g transform="translate(0 -42)"><g class="bloom"><circle class="petals" r="10"/><circle class="heart" r="3.8"/></g></g></g>
+      <g class="flower" data-flower="f0" transform="translate(178 332) scale(0.7)"><path class="stem" d="M0 0V-36"/><g transform="translate(0 -42)"><g class="bloom"><circle class="petals" r="10"/><circle class="heart" r="3.8"/></g></g></g>
+      <g class="flower" data-flower="f1" transform="translate(415 334) scale(0.7)"><path class="stem" d="M0 0V-36"/><g transform="translate(0 -42)"><g class="bloom"><circle class="petals" r="10"/><circle class="heart" r="3.8"/></g></g></g>
+      <g class="flower" data-flower="f2" transform="translate(640 332) scale(0.7)"><path class="stem" d="M0 0V-36"/><g transform="translate(0 -42)"><g class="bloom"><circle class="petals" r="10"/><circle class="heart" r="3.8"/></g></g></g>
+      <g class="flower" data-flower="f3" transform="translate(861 334) scale(0.7)"><path class="stem" d="M0 0V-36"/><g transform="translate(0 -42)"><g class="bloom"><circle class="petals" r="10"/><circle class="heart" r="3.8"/></g></g></g>
+    </g>
+  </svg>
+  <div class="meadow-cap" id="meadow-cap">
+    <div class="wrap">
+      <p class="meadow-progress" id="meadow-progress" role="status"></p>
+      <p class="meadow-honest" data-i18n="meadow.honest">The meadow follows where you are in the process.</p>
+    </div>
+  </div>
+</header>
+
+<nav class="steps" aria-label="Steps" data-i18n-aria-label="nav.label">
+  <ol class="wrap">
+    <li><a href="#story"><span class="step-n" aria-hidden="true">01</span><span data-i18n="nav.story">story</span></a></li>
+    <li><a href="#scenarios"><span class="step-n" aria-hidden="true">02</span><span data-i18n="nav.scenarios">scenarios</span></a></li>
+    <li><a href="#anatomy"><span class="step-n" aria-hidden="true">03</span><span data-i18n="nav.anatomy">anatomy</span></a></li>
+    <li><a href="#questions"><span class="step-n" aria-hidden="true">04</span><span data-i18n="nav.questions">questions</span></a></li>
+    <li><a href="#compare"><span class="step-n" aria-hidden="true">05</span><span data-i18n="nav.compare">compare</span></a></li>
+    <li><a href="#guest"><span class="step-n" aria-hidden="true">06</span><span data-i18n="nav.guest">guest</span></a></li>
+    <li><a href="#builder"><span class="step-n" aria-hidden="true">07</span><span data-i18n="nav.builder">builder</span></a></li>
+    <li><a href="#card"><span class="step-n" aria-hidden="true">08</span><span data-i18n="nav.card">card</span></a></li>
+    <li><a href="#about"><span class="step-n" aria-hidden="true">09</span><span data-i18n="nav.about">about</span></a></li>
+  </ol>
+</nav>
+
+<main id="main" tabindex="-1">
+
+<section id="story" class="story" aria-labelledby="story-h">
+  <div class="wrap story-in">
+    <div class="story-copy">
+      <p class="chapter" aria-hidden="true"><span class="chapter-n">01</span><span class="chapter-rule"></span></p>
+      <p class="kicker" data-i18n="story.kicker">Same milk, two sentences</p>
+      <h2 class="story-title" id="story-h" data-i18n="story.title">Watch a claim fall apart</h2>
+      <p class="story-lead" data-i18n="story.lead">Guests cannot check “good for nature”.</p>
+    </div>
+    <div class="story-stage">
+      <div class="story-before">
+        <p class="story-label" data-i18n="story.before">Before</p>
+        <p class="story-weak" id="story-weak"></p>
+        <ul class="story-flags" id="story-flags"></ul>
+      </div>
+      <div class="story-after">
+        <p class="story-label story-label--after" data-i18n="story.after">After</p>
+        <ol class="story-slots" id="story-slots"></ol>
+        <p class="story-strong" id="story-strong"></p>
+        <p class="story-fictional" data-i18n="story.fictionalAddr"></p>
+        <p class="story-farmer" data-i18n="flyer.storyLine"></p>
+        <p class="story-honest" data-i18n="story.honest">This page checks the writing. Only the evidence shows whether it is true.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SCENARIO CARDS -->
+<section id="scenarios" class="section" aria-labelledby="scenarios-h">
+  <div class="wrap">
+    <p class="chapter" aria-hidden="true"><span class="chapter-n">02</span><span class="chapter-rule"></span></p>
+    <h2 class="title" id="scenarios-h" data-i18n="scenarios.title">Start from a situation</h2>
+    <p class="hint" data-i18n="scenarios.hint">Three fictional situations for caterers.</p>
+    <div class="scenarios" id="scenario-list"></div>
+    <p class="status" id="scenario-status" role="status"></p>
+  </div>
+</section>
+
+<!-- A. CLAIM ANATOMY -->
+<section id="anatomy" class="section" aria-labelledby="anatomy-h">
+  <div class="wrap">
+    <p class="chapter" aria-hidden="true"><span class="chapter-n">03</span><span class="chapter-rule"></span></p>
+    <p class="margin-note"><svg class="mn-arrow" viewBox="0 0 60 40" aria-hidden="true" focusable="false"><path d="M4 6 C 20 4 40 12 50 30"/><path d="M40 28 L51 32 L53 20"/></svg><span data-i18n="notes.anatomy"></span></p>
+    <h2 class="title" id="anatomy-h" data-i18n="anatomy.pill">Your claim</h2>
+    <p class="hint" data-i18n="anatomy.hint">Type or paste the sentence you want to show guests.</p>
+    <div class="claim-grid">
+      <div class="claim-input">
+        <label class="f" for="claim" data-i18n="anatomy.label">Your claim</label>
+        <textarea id="claim" rows="4" autocomplete="off" spellcheck="true" data-i18n-placeholder="anatomy.placeholder"></textarea>
+        <label class="f f--small" for="claim-type" data-i18n="anatomy.typeLabel">What kind of claim is it?</label>
+        <select id="claim-type"></select>
+        <p class="ex-label" id="ex-label" data-i18n="anatomy.examples">Try a fictional example (names and web addresses are made up):</p>
+        <div class="examples" id="examples" role="group" aria-labelledby="ex-label"></div>
+      </div>
+      <div class="anat card-box" aria-labelledby="anat-h">
+        <h3 id="anat-h" data-i18n="anatomy.title">Claim anatomy</h3>
+        <div id="anat-text" class="anat-wrap"></div>
+        <p id="anat-status" class="visually-hidden" role="status" aria-live="polite"></p>
+        <h4 class="slots-title" data-i18n="anatomy.partsTitle">The parts of a claim that holds up</h4>
+        <div id="slots"></div>
+        <div id="notes"></div>
+        <p class="patterns-note" data-i18n="anatomy.patterns"></p>
+        <p class="verify-note" data-i18n="anatomy.cannotVerify">This reads the wording only. It cannot check whether the claim is true.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- B. SIX QUESTIONS -->
+<section id="questions" class="section" aria-labelledby="questions-h">
+  <div class="wrap">
+    <p class="chapter" aria-hidden="true"><span class="chapter-n">04</span><span class="chapter-rule"></span></p>
+    <p class="margin-note"><svg class="mn-arrow" viewBox="0 0 60 40" aria-hidden="true" focusable="false"><path d="M4 6 C 20 4 40 12 50 30"/><path d="M40 28 L51 32 L53 20"/></svg><span data-i18n="notes.questions"></span></p>
+    <h2 class="title" id="questions-h" data-i18n="questions.title">Six questions</h2>
+    <p class="hint" data-i18n="questions.hint">Answer honestly. “Not sure” counts as something to look at.</p>
+    <div class="q-layout">
+      <div id="questions-list" class="q-list"></div>
+      <aside class="q-side">
+        <div class="result card-box" id="results" aria-live="polite"></div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- DO NOT SAY: the page's warning, the one orange band -->
+<section id="dont" class="dont" aria-labelledby="dont-h">
+  <div class="wrap">
+    <p class="dont-kicker" data-i18n="dont.kicker">From the back of the flyer</p>
+    <h2 class="dont-title" id="dont-h" data-i18n="dns.title">Do not say</h2>
+    <ul id="dns-list" class="dont-list" role="list"></ul>
+  </div>
+</section>
+
+<!-- C. BEFORE AND AFTER -->
+<section id="compare" class="section" aria-labelledby="compare-h">
+  <div class="wrap">
+    <p class="chapter" aria-hidden="true"><span class="chapter-n">05</span><span class="chapter-rule"></span></p>
+    <p class="margin-note"><svg class="mn-arrow" viewBox="0 0 60 40" aria-hidden="true" focusable="false"><path d="M4 6 C 20 4 40 12 50 30"/><path d="M40 28 L51 32 L53 20"/></svg><span data-i18n="notes.compare"></span></p>
+    <h2 class="title" id="compare-h" data-i18n="compare.title">Before and after</h2>
+    <p class="hint" data-i18n="compare.hint">Keep your first version on the left. Improve it on the right.</p>
+    <div class="split" id="split" hidden>
+      <div class="split-pane split-pane--before"><span class="split-tag" data-i18n="compare.before">Before</span><p class="split-text" id="split-before"></p></div>
+      <div class="split-pane split-pane--after" aria-hidden="true"><span class="split-tag" data-i18n="compare.after">After</span><p class="split-text" id="split-after"></p></div>
+      <span class="split-pen" aria-hidden="true"></span>
+      <input type="range" class="split-range" id="split-range" min="0" max="100" value="0" aria-label="" data-i18n-aria-label="compare.splitLabel">
+    </div>
+    <p class="split-hint" data-i18n="compare.splitHint">Drag the orange line to the right to see your first version again.</p>
+    <p class="split-after-sr visually-hidden" id="split-after-sr"></p>
+    <div class="ba">
+      <div class="ba-col card-box">
+        <h3 class="ba-h" data-i18n="compare.before">Before</h3>
+        <div id="ba-before"></div>
+      </div>
+      <div class="ba-col card-box ba-after">
+        <h3 class="ba-h" data-i18n="compare.after">After</h3>
+        <div id="ba-start-wrap">
+          <button type="button" class="btn" id="ba-start" data-i18n="compare.start">Start improving my claim</button>
+        </div>
+        <div id="ba-edit" hidden>
+          <label class="visually-hidden" for="improved" data-i18n="compare.afterLabel">Improved version of your claim</label>
+          <textarea id="improved" rows="4" autocomplete="off"></textarea>
+          <div id="ba-after"></div>
+          <button type="button" class="btn btn--ghost btn--small" id="ba-reset" data-i18n="compare.reset">Start again from my claim</button>
+        </div>
+      </div>
+    </div>
+    <div id="points-fixed" class="pf card-box" aria-live="polite" hidden></div>
+  </div>
+</section>
+
+<!-- GUEST'S EYE VIEW -->
+<section id="guest" class="section" aria-labelledby="guest-h">
+  <div class="wrap">
+    <p class="chapter" aria-hidden="true"><span class="chapter-n">06</span><span class="chapter-rule"></span></p>
+    <p class="margin-note"><svg class="mn-arrow" viewBox="0 0 60 40" aria-hidden="true" focusable="false"><path d="M4 6 C 20 4 40 12 50 30"/><path d="M40 28 L51 32 L53 20"/></svg><span data-i18n="notes.guest"></span></p>
+    <h2 class="title" id="guest-h" data-i18n="guest.title">Guest's eye view</h2>
+    <p class="hint" data-i18n="guest.hint">See your claim the way a hurried guest does.</p>
+    <div class="guest">
+      <div>
+        <fieldset class="guest-formats">
+          <legend data-i18n="guest.formatLabel">Show it as</legend>
+          <div class="seg" id="guest-formats"></div>
+        </fieldset>
+        <div class="stage" id="guest-stage"></div>
+        <div class="row guest-actions">
+          <button type="button" class="btn" id="guest-play" data-i18n="guest.play">Read it like a guest (5 seconds)</button>
+        </div>
+      </div>
+      <div class="card-box guest-out-box">
+        <div class="guest-out" id="guest-out" aria-live="polite"></div>
+        <p class="guest-explain" data-i18n="guest.explain">This is a simple simulation of reading order.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- D. SENTENCE BUILDER -->
+<section id="builder" class="section" aria-labelledby="builder-h">
+  <div class="wrap">
+    <p class="chapter" aria-hidden="true"><span class="chapter-n">07</span><span class="chapter-rule"></span></p>
+    <h2 class="title" id="builder-h" data-i18n="builder.pill">Make it usable</h2>
+    <p class="hint" data-i18n="builder.hint">Fill in the facts.</p>
+    <div class="row">
+      <button type="button" class="btn btn--ghost" id="b-fill" data-i18n="builder.fill">Fill in from my claim</button>
+      <p class="status" id="b-fill-status" role="status"></p>
+    </div>
+    <div class="builder">
+      <div class="fields">
+        <div class="field"><label class="f" for="b-amount" data-i18n="builder.amount">Amount</label><input type="text" id="b-amount" data-i18n-placeholder="builder.amountPh" autocomplete="off"></div>
+        <div class="field"><label class="f" for="b-unit" data-i18n="builder.unit">Per</label><select id="b-unit"></select></div>
+        <div class="field"><label class="f" for="b-product" data-i18n="builder.product">Product</label><input type="text" id="b-product" data-i18n-placeholder="builder.productPh" autocomplete="off"></div>
+        <div class="field"><label class="f" for="b-freq" data-i18n="builder.freq">How often</label><select id="b-freq"></select></div>
+        <div class="field full"><label class="f" for="b-purpose" data-i18n="builder.purpose">Goes to</label><input type="text" id="b-purpose" data-i18n-placeholder="builder.purposePh" autocomplete="off"></div>
+        <div class="field"><label class="f" for="b-checker" data-i18n="builder.checker">Who checks it</label><input type="text" id="b-checker" data-i18n-placeholder="builder.checkerPh" autocomplete="off"></div>
+        <div class="field"><label class="f" for="b-where" data-i18n="builder.where">Where to look</label><input type="text" id="b-where" data-i18n-placeholder="builder.wherePh" autocomplete="off"></div>
+        <div class="field full"><label class="f" for="b-limit" data-i18n="builder.limit">What the proof does not show</label><input type="text" id="b-limit" data-i18n-placeholder="builder.limitPh" autocomplete="off"></div>
+      </div>
+      <div class="outputs" aria-live="polite">
+        <p class="warn" id="o-warn" hidden></p>
+        <div class="out">
+          <h3 class="out-h" data-i18n="builder.staff">For staff, in one sentence</h3>
+          <p id="o-staff" class="out-text"></p>
+          <button type="button" class="btn btn--ghost btn--small" data-copy="o-staff" data-i18n="builder.copy">Copy</button>
+        </div>
+        <div class="out out--menu">
+          <h3 class="out-h" data-i18n="builder.menu">On a menu or counter</h3>
+          <p id="o-menu" class="out-text menu-line"></p>
+          <button type="button" class="btn btn--ghost btn--small" data-copy="o-menu" data-i18n="builder.copy">Copy</button>
+        </div>
+        <div class="out" id="o-limit-box" hidden>
+          <h3 class="out-h" data-i18n="builder.ifAsked">If a guest asks what it does not show</h3>
+          <p id="o-limit" class="out-text"></p>
+        </div>
+        <p class="unit-note" id="o-note"></p>
+        <p class="status" id="copy-status" role="status"></p>
+      </div>
+    </div>
+    <aside class="from-flyer" aria-labelledby="from-flyer-h">
+      <h3 id="from-flyer-h" data-i18n="flyer.fromFlyer">On the printed flyer</h3>
+      <p><b data-i18n="flyer.staffLabel">For staff</b> <span data-i18n="flyer.staffLine"></span></p>
+      <p><b data-i18n="flyer.menuLabel">On a menu</b> <span data-i18n="flyer.menuLine"></span></p>
+    </aside>
+  </div>
+</section>
+
+<!-- CLAIM CARD -->
+<section id="card" class="section" aria-labelledby="card-h">
+  <div class="wrap">
+    <p class="chapter" aria-hidden="true"><span class="chapter-n">08</span><span class="chapter-rule"></span></p>
+    <p class="margin-note"><svg class="mn-arrow" viewBox="0 0 60 40" aria-hidden="true" focusable="false"><path d="M4 6 C 20 4 40 12 50 30"/><path d="M40 28 L51 32 L53 20"/></svg><span data-i18n="notes.card"></span></p>
+    <h2 class="title" id="card-h" data-i18n="card.title">Claim card</h2>
+    <p class="hint" data-i18n="card.hint">A claim is only as good as the person who keeps it up to date.</p>
+    <p class="q6-link"><span class="q6-n" aria-hidden="true">6</span><span data-i18n="card.q6"></span></p>
+    <div class="fields card-box claim-label">
+      <span class="claim-tab" aria-hidden="true" data-i18n="card.tab">Claim card</span>
+      <div class="field"><label class="f" for="k-owner" data-i18n="card.owner">Claim owner</label><input type="text" id="k-owner" data-i18n-placeholder="card.ownerPh" autocomplete="off"></div>
+      <div class="field"><label class="f" for="k-supplier" data-i18n="card.supplier">Supplier contact</label><input type="text" id="k-supplier" data-i18n-placeholder="card.supplierPh" autocomplete="off"></div>
+      <div class="field"><label class="f" for="k-last" data-i18n="card.last">Evidence last checked</label><input type="date" id="k-last"></div>
+      <div class="field"><label class="f" for="k-review" data-i18n="card.review">Next review date</label><input type="date" id="k-review"></div>
+      <div class="field full"><label class="f" for="k-link" data-i18n="card.link">Evidence link</label><input type="text" id="k-link" inputmode="url" data-i18n-placeholder="card.linkPh" autocomplete="off"></div>
+      <p class="warn full" id="k-review-warn" hidden data-i18n="card.reviewPassed"></p>
+    </div>
+    <div class="timeline card-box" id="timeline"></div>
+    <div class="row actions">
+      <button type="button" class="btn" id="btn-print" data-i18n="card.print">Print or save as PDF</button>
+      <button type="button" class="btn btn--ghost" id="btn-json" data-i18n="card.json">Download JSON</button>
+      <button type="button" class="btn btn--ghost" id="btn-csv" data-i18n="card.csv">Download CSV</button>
+      <button type="button" class="btn btn--ghost" id="btn-share" data-i18n="card.share">Copy link to this check</button>
+    </div>
+    <div class="flyer-row">
+      <button type="button" class="btn" id="btn-flyer" data-i18n="flyer.make">Make a flyer (A4)</button>
+      <p class="flyer-hint" data-i18n="flyer.hint">Two A4 pages in the style of the printed flyer.</p>
+    </div>
+    <p class="status" id="card-status" role="status"></p>
+    <div class="stored">
+      <h3 data-i18n="card.storedTitle">What is and is not stored</h3>
+      <ul id="stored-list"></ul>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="section about" aria-labelledby="about-h">
+  <div class="wrap">
+    <p class="chapter" aria-hidden="true"><span class="chapter-n">09</span><span class="chapter-rule"></span></p>
+    <h2 class="title" id="about-h" data-i18n="about.title">About this page</h2>
+    <p id="about-p1"></p>
+    <blockquote class="pull" data-i18n="about.pull">A count of yes answers is itself a claim. That is why this page shows points to fix, never a score.</blockquote>
+    <p id="about-p2"></p>
+    <p id="about-p3"></p>
+    <div class="about-cols">
+      <section class="about-block" aria-labelledby="why-h">
+        <h3 id="why-h" data-i18n="about.whyTitle">Why six questions</h3>
+        <p data-i18n="about.why"></p>
+        <p data-i18n="about.whyNot"></p>
+      </section>
+      <section class="about-block" aria-labelledby="for-h">
+        <h3 id="for-h" data-i18n="about.forTitle">Who it is for</h3>
+        <p data-i18n="about.for"></p>
+        <p data-i18n="about.hai"></p>
+      </section>
+    </div>
+    <h3 data-i18n="about.limitsTitle">Limitations</h3>
+    <ul id="limits-list"></ul>
+    <p><a class="link-expo" href="expo.html" data-i18n="expo.link">Expo: spot the weak claim</a></p>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="footer-grass" aria-hidden="true"></div>
+  <div class="footer-bar"><p class="wrap" data-i18n="footer">Fictional example · student prototype</p></div>
+</footer>
+
+<!-- Print-only A4 flyer, filled by src/js/extras.js -->
+<article id="flyer" class="flyer" aria-hidden="true"></article>
+
+<!-- Print-only claim card, filled by src/js/card.js -->
+<article id="print-card" class="print-card" aria-hidden="true"></article>
+
+<noscript><p class="wrap noscript">This page needs JavaScript to check a claim. Nothing is sent anywhere.</p></noscript>
+</body>
+</html>
