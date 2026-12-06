@@ -1,0 +1,631 @@
+{
+  "_help": "All English text on the page. Change any sentence here. Words in {curly brackets} are filled in by the page: keep them. Keys ending in .one / .other are singular / plural.",
+  "meta": {
+    "title": "Claim Check · fictional example",
+    "description": "Check how a biodiversity claim is written before you show it to guests. Student prototype. Fictional example."
+  },
+  "banner": "Fictional example · not a verified claim",
+  "bannerLive": "This page checks wording only · it cannot verify a claim",
+  "skip": "Skip to content",
+  "langLabel": "Language",
+  "nav": {
+    "label": "Steps",
+    "anatomy": "Claim",
+    "questions": "Questions",
+    "compare": "Before & after",
+    "builder": "Sentences",
+    "card": "Claim card",
+    "about": "About",
+    "story": "Story",
+    "scenarios": "Situations",
+    "guest": "Guest view"
+  },
+  "hero": {
+    "kicker": "The story behind your milk · for retailers and caterers",
+    "lead": "Type your claim and watch it fall apart into its parts. Answer six quick questions, fix what needs a look and take a claim card back to your team.",
+    "art": "Illustration: a meadow with grass, small orange flowers and a lapwing on a wooden fence post.",
+    "t1": "Is your claim",
+    "t2": "ready",
+    "t3": "to show guests?",
+    "cta": "Check my claim",
+    "how": "See how it works",
+    "flyerCap": "“Try it on your own claim: scan the QR code on the back.” This page is where that code leads.",
+    "tryLabel": "Try it with your own claim",
+    "tryPh": "Paste or type your claim",
+    "tryGo": "Check",
+    "flyerFrontAlt": "Front of the printed flyer: “2 cents of every litre goes to a nature fund for meadow birds.” Who checks this: the Meadow Nest Foundation, an independent nature organisation, separate from the fund, which publishes the result every year at meadownest.example/nests (a made-up address). Below it, a meadow with a lapwing on a fence post.",
+    "flyerBackAlt": "Back of the printed flyer: how to write a claim that holds up, six questions, a Do not say list, and a sentence for staff and for the menu.",
+    "qrDev": "QR goes here (only shown on a local test server)"
+  },
+  "anatomy": {
+    "pill": "Your claim",
+    "hint": "Type or paste the sentence you want to show guests. The page picks out the parts as you type.",
+    "label": "Your claim",
+    "placeholder": "For example: 2 cents of every litre goes to a nature fund for meadow birds.",
+    "examples": "Try a fictional example (names and web addresses are made up):",
+    "typeLabel": "What kind of claim is it?",
+    "title": "Claim anatomy",
+    "empty": "Start typing. The parts of your claim will light up here.",
+    "partsTitle": "The parts of a claim that holds up",
+    "notesTitle": "Wording notes",
+    "noNotes": "No flagged words found. That does not mean the claim is true.",
+    "cannotVerify": "This reads the wording only, using simple word lists. It cannot check whether the claim is true.",
+    "statusFound": "Found: {list}.",
+    "statusMissing": "Did not find: {list}. Check these.",
+    "statusNone": "No parts found yet.",
+    "missing": "check this",
+    "optional": "optional for this type of claim",
+    "found": "found",
+    "where": "where to look",
+    "covered": "covered by you",
+    "coveredText": "You marked this as covered.",
+    "cover": "It is in my claim",
+    "uncover": "Undo",
+    "patterns": "These checks are word patterns. They will miss things and flag things that are fine.",
+    "softNote": "Not counted as a point to fix: the patterns for this part are not reliable enough.",
+    "fictionalAddr": "(fictional address)"
+  },
+  "parts": {
+    "amount": {
+      "label": "Amount",
+      "tip": "How much? Add a number, for example “2 cents” or “120 nests”."
+    },
+    "unit": {
+      "label": "Unit",
+      "tip": "Per what? Say “per litre”, “per kilo” or “per portion”, and make sure it is the one your supplier uses."
+    },
+    "purpose": {
+      "label": "Purpose",
+      "tip": "Where does it go? Name the fund or project and what it pays for."
+    },
+    "checker": {
+      "label": "Checker",
+      "tip": "Who checks it? Add the name and where to look."
+    },
+    "limit": {
+      "label": "Limit",
+      "tip": "What does the proof not show? For example: “We count nests, not whether bird numbers grow.”"
+    },
+    "frequency": {
+      "label": "Frequency",
+      "tip": "How often is it checked? For example “every year”."
+    },
+    "where": {
+      "label": "Where to look"
+    }
+  },
+  "checker": {
+    "noname": "You mention a checker but not who. Add the name, so a guest can look it up.",
+    "self": "It sounds like you check it yourself. Say who else checks it, if anyone does.",
+    "nowhere": "Where can a guest look? Add a short web address or the name of a public report."
+  },
+  "flags": {
+    "vague": "“{w}” is vague on its own. Say what was done and how much.",
+    "outcome": "“{w}” sounds like a result for nature. If you only measure an amount or an action, say that instead.",
+    "absolute": "“{w}” is a total promise. Only use it if you can prove all of it.",
+    "independent": "You say “{w}” but do not name who checks it. Name the checker, and make sure it really is independent.",
+    "mismatch": "Your claim mentions both litres and portions. A contribution per litre is not the same as one per portion. Pick one and say it clearly."
+  },
+  "flagLabel": {
+    "vague": "Vague",
+    "outcome": "Outcome claim",
+    "absolute": "Total promise",
+    "independent": "Unnamed checker"
+  },
+  "types": {
+    "donation": "Donation (money per product sold)",
+    "practice": "Farming practice",
+    "certification": "Certificate or label",
+    "local": "Local sourcing"
+  },
+  "questions": {
+    "title": "Six questions",
+    "hint": "Answer honestly. “Not sure” counts as something to look at.",
+    "extraTitle": "Extra for this type of claim",
+    "yes": "Yes",
+    "no": "No",
+    "unsure": "Not sure",
+    "why": "Why this matters",
+    "tip": "Tip:",
+    "suggested": "Suggested from your claim:",
+    "use": "Use this",
+    "suggestNote": "A suggestion only. You decide."
+  },
+  "q": {
+    "what": {
+      "q": "Is it clear what was done and how much?",
+      "why": "Guests trust a specific fact more than a general promise.",
+      "tip": "Add the amount and what it is for, for example “2 cents per litre to a nest fund”."
+    },
+    "check": {
+      "q": "Can a guest check it? Who checks it, and where to look?",
+      "why": "A claim is stronger when someone other than the seller checks it, and guests can see how.",
+      "tip": "Name who checks it and give a place to look, such as a short web address or a public report."
+    },
+    "limit": {
+      "q": "Does it say what the proof does and does not show?",
+      "why": "Counting nests is not the same as showing that bird numbers grow. Saying so openly is more honest than staying silent.",
+      "tip": "Add one line, for example: “We count nests, not whether the number of birds grows.”"
+    },
+    "wording": {
+      "q": "Is the wording honest?",
+      "why": "Words like “independent” or “good for nature” are only fair when they are true and checked.",
+      "tip": "Remove words you cannot back up, such as “independent”, “sustainable” or “good for nature”, unless they are true and checked."
+    },
+    "plain": {
+      "q": "Is the text easy to understand?",
+      "why": "Most people read these messages for a few seconds.",
+      "tip": "Use short sentences and everyday words. Read it aloud to a colleague."
+    },
+    "deliver": {
+      "q": "Can the supplier deliver it, can staff explain it, and who keeps it up to date?",
+      "why": "A good claim fails if the supply changes, staff cannot explain it or nobody owns it.",
+      "tip": "Ask the supplier in writing, give staff the one-sentence version, and name an owner and a review date."
+    },
+    "practice_where": {
+      "q": "Does it say where the practice happens and on how much land?",
+      "why": "“We mow late” means little without the farm and the number of hectares.",
+      "tip": "Add the place and the size, for example “on 40 hectares at one farm in Friesland”."
+    },
+    "cert_scope": {
+      "q": "Does it say exactly which product or ingredient the certificate covers?",
+      "why": "A label on one ingredient is often read as a label on the whole product.",
+      "tip": "Name the product or ingredient and the scheme, and link to the certificate."
+    },
+    "local_distance": {
+      "q": "Does it say what “local” means?",
+      "why": "“Local” can mean 10 km or the whole country. Guests fill in the gap themselves.",
+      "tip": "Say it in kilometres or by region, for example “from farms within 50 km”."
+    }
+  },
+  "sug": {
+    "what": {
+      "yes": "Yes: an amount and a purpose were found.",
+      "no": "No: no amount was found.",
+      "unsure": "Not sure: an amount was found, but the purpose or unit is unclear."
+    },
+    "check": {
+      "yes": "Yes: a named checker and a place to look were found.",
+      "unsure": "Not sure: a checker was found, but no name or no place to look.",
+      "no": "No: no checker was found."
+    },
+    "limit": {
+      "yes": "Yes: a line about what the proof does not show was found.",
+      "no": "No: no line about the limits of the proof was found."
+    },
+    "wording": {
+      "yes": "Yes: no flagged words were found. The page cannot tell whether the words are true.",
+      "no": "No: flagged words were found in your claim."
+    }
+  },
+  "results": {
+    "title": "Points to fix",
+    "empty": "Answer the questions above to see what to fix.",
+    "open": {
+      "one": "{n} question still open.",
+      "other": "{n} questions still open."
+    },
+    "count": {
+      "zero": "No points to fix in your answers",
+      "one": "1 point to fix",
+      "other": "{n} points to fix"
+    },
+    "wordingTitle": "Wording notes from your claim",
+    "done": "Nothing left to fix in the writing. Now check the evidence itself.",
+    "note": "This is a writing check, not a score. It cannot verify your claim."
+  },
+  "dns": {
+    "title": "Do not say",
+    "items": [
+      "“Good for nature” with nothing behind it.",
+      "“Independent” if it is not.",
+      "A well-known name as the checker if that organisation does not do the check.",
+      "That nature improved, if only the amount is proven."
+    ]
+  },
+  "compare": {
+    "title": "Before and after",
+    "hint": "Keep your first version on the left. Improve it on the right. The parts are read again as you type.",
+    "before": "Before",
+    "after": "After",
+    "afterLabel": "Improved version of your claim",
+    "start": "Start improving my claim",
+    "reset": "Start again from my claim",
+    "emptyBefore": "Type a claim at the top first.",
+    "fixedTitle": "Points fixed",
+    "openTitle": "Still open",
+    "newTitle": "New in this version",
+    "noneFixed": "Nothing fixed yet. Edit the text on the right.",
+    "noneOpen": "Nothing left open in the wording. Now check the evidence itself.",
+    "cannotVerify": "Fixing the wording does not make a claim true. The page cannot verify it.",
+    "splitLabel": "Compare before and after: move to show more of either version",
+    "splitEmpty": "Your improved version will show here. Press “Start improving my claim” below.",
+    "splitHint": "Drag the orange line to the right to see your first version again."
+  },
+  "builder": {
+    "pill": "Make it usable",
+    "hint": "Fill in the facts. The page writes one sentence for staff and one line for a menu or counter. It never changes the unit for you.",
+    "fill": "Fill in from my claim",
+    "filled": "Empty fields were filled in from your claim. Check them.",
+    "nothingToFill": "Nothing to fill in: type a claim at the top first.",
+    "amount": "Amount",
+    "amountPh": "e.g. 2 cents",
+    "unit": "Per",
+    "product": "Product",
+    "productPh": "e.g. milk",
+    "purpose": "Goes to",
+    "purposePh": "e.g. a fund that pays farmers to mark meadow-bird nests",
+    "checker": "Who checks it",
+    "checkerPh": "e.g. {checker}",
+    "where": "Where to look",
+    "wherePh": "e.g. {domain}/nests",
+    "freq": "How often",
+    "limit": "What the proof does not show",
+    "limitPh": "e.g. We count marked nests, not whether bird numbers grow.",
+    "staff": "For staff, in one sentence",
+    "menu": "On a menu or counter",
+    "ifAsked": "If a guest asks what it does not show",
+    "copy": "Copy",
+    "copied": "Copied",
+    "unitNote": {
+      "litre": "This contribution is per litre. Keep “per litre” on the menu. Do not turn it into an amount per portion or per dish: the page will not do that, and you should only use a per-portion figure if your supplier gives it to you in writing.",
+      "kilo": "This contribution is per kilo. Keep “per kilo” on the menu. Do not work out an amount per portion yourself; ask your supplier for that figure in writing if you need it.",
+      "portion": "Only say “per portion” if your supplier really pays per portion. Check this in writing.",
+      "item": "Say which product this is, so guests know what “per item” means."
+    },
+    "amountUnitWarn": "Your amount mentions “{w}”, but the unit is set to “{unit}”. A contribution per litre is not the same as one per portion. Pick one."
+  },
+  "units": {
+    "litre": {
+      "label": "litre",
+      "every": "every litre",
+      "per": "per litre"
+    },
+    "kilo": {
+      "label": "kilo",
+      "every": "every kilo",
+      "per": "per kilo"
+    },
+    "portion": {
+      "label": "portion",
+      "every": "every portion",
+      "per": "per portion"
+    },
+    "item": {
+      "label": "item sold",
+      "every": "every item sold",
+      "per": "per item sold"
+    }
+  },
+  "withProduct": "{unit} of {product}",
+  "freqs": {
+    "year": "every year",
+    "half": "every six months",
+    "quarter": "every quarter",
+    "month": "every month"
+  },
+  "sentences": {
+    "staff": "For {unitEvery}, {amount} goes to {purpose}, and {checker} checks it {freq}.",
+    "staffWhere": "For {unitEvery}, {amount} goes to {purpose}, and {checker} checks it {freq} (see {where}).",
+    "menu": "{amount} {unitPer} goes to {purpose}. Checked {freq} by {checker}.",
+    "menuWhere": "{amount} {unitPer} goes to {purpose}. Checked {freq} by {checker} · {where}",
+    "blank": "…",
+    "fact": "{amount} {unitPer} goes to {purpose}."
+  },
+  "card": {
+    "title": "Claim card",
+    "hint": "A claim is only as good as the person who keeps it up to date. Fill this in for your claim register.",
+    "owner": "Claim owner",
+    "ownerPh": "Name and role",
+    "last": "Evidence last checked",
+    "review": "Next review date",
+    "supplier": "Supplier contact",
+    "supplierPh": "Name, company, phone or email",
+    "link": "Evidence link",
+    "linkPh": "Type the address of the public report",
+    "reviewPassed": "The review date has passed. Check the evidence again before you keep using this claim.",
+    "print": "Print or save as PDF",
+    "json": "Download JSON",
+    "csv": "Download CSV",
+    "share": "Copy link to this check",
+    "linkCopied": "Link copied",
+    "downloaded": "File saved to your device",
+    "storedTitle": "What is and is not stored",
+    "stored": [
+      "Nothing you type is sent to a server. There are no cookies, no analytics and no trackers.",
+      "Your answers are kept in the page address (after the # sign). That part of the address never leaves your browser, but it is saved in your browser history.",
+      "“Copy link to this check” copies that address. Anyone with the link can see what you typed, so only share it if you want to.",
+      "Downloads (JSON, CSV, PDF) are made in your browser and saved only on your own device.",
+      "The DM Sans font is part of this site. The page makes no requests to other websites."
+    ],
+    "q6": "These fields answer question 6: “Can the supplier deliver it, can staff explain it, and who keeps it up to date?” The supplier contact is about delivery. The claim owner explains it to staff. The two dates keep it up to date.",
+    "tab": "Claim card"
+  },
+  "print": {
+    "fictional": "Fictional example",
+    "title": "Claim card",
+    "claim": "Claim as shown to guests",
+    "original": "First version",
+    "parts": "Parts found in the wording",
+    "staff": "For staff",
+    "menu": "Menu or counter line",
+    "ifAsked": "If a guest asks",
+    "points": "Points still to fix",
+    "nonePoints": "No points listed. Still check the evidence itself.",
+    "register": "Claim register",
+    "generated": "Made with Claim Check on {date}.",
+    "disclaimer": "This card records how a claim is written and who looks after it. It does not verify the claim. Claim Check is a student prototype; its checks are rule-based and not validated."
+  },
+  "about": {
+    "title": "About this page",
+    "p1": "This is a student prototype. It is the interactive version of the back of a flyer that helps retailers and caterers write biodiversity claims that hold up.",
+    "p2": "Every example is fictional: {org}, the farmer {farmer} and all figures are made up. Addresses use the reserved domain {domain}, which does not exist. In real use, a claim must be backed by a real, independently verified report, and that report should be public and updated regularly.",
+    "p3": "The anticipated outcome is that people find gaps in how a claim is written before guests see it. Whether that happens, and whether it changes what guests believe, has not been tested.",
+    "limitsTitle": "Limitations",
+    "limits": [
+      "The checks are rule-based: plain word lists and patterns, not AI and not a language model. They miss things and sometimes flag things that are fine.",
+      "The rules and questions are not validated. They come from interviews, a small survey and a simulated panel (Het Volksportret).",
+      "The page has not been tested with consumers. It does not show that claims become more credible or that guests trust them more.",
+      "The page cannot verify a claim. It does not see your evidence and it says nothing about what happens to nature.",
+      "All examples are fictional."
+    ],
+    "privacyTitle": "Privacy",
+    "pull": "A count of yes answers is itself a claim. That is why this page shows points to fix, never a score.",
+    "whyTitle": "Why six questions",
+    "why": "The six questions come from interviews, a small survey and a simulated panel built with Het Volksportret.",
+    "whyNot": "They have not been validated, and they have not been tested with real guests.",
+    "forTitle": "Who it is for",
+    "for": "For a retailer or caterer who has to explain a claim to staff and guests."
+  },
+  "footer": "Fictional: the organisation, farmer and figures are illustrative. Based on interviews and a simulated panel (Het Volksportret). Not yet tested with consumers. Nothing you type is sent or stored on a server.",
+  "meadow": {
+    "progress": "You have looked at {n} of {total} questions.",
+    "fixed": {
+      "one": "1 point fixed in your new version.",
+      "other": "{n} points fixed in your new version."
+    },
+    "honest": "The meadow follows where you are in the process. It says nothing about how good or true your claim is."
+  },
+  "scenarios": {
+    "title": "Start from a situation",
+    "hint": "Three fictional situations for caterers, with the right unit already set. Or start with your own claim.",
+    "use": "Use this situation",
+    "own": "Add my own",
+    "ownText": "Start with an empty claim and your own facts.",
+    "confirmClear": "This clears your current claim and facts. Continue?",
+    "loaded": "Situation loaded: “{title}”. The claim, its type and the facts are filled in below."
+  },
+  "guest": {
+    "title": "Guest's eye view",
+    "hint": "See your claim the way a hurried guest does: on a label, a menu or a counter display.",
+    "formatLabel": "Show it as",
+    "formats": {
+      "label": "Shelf or salad bar label",
+      "menu": "Menu line",
+      "counter": "Counter display"
+    },
+    "play": "Read it like a guest (5 seconds)",
+    "replay": "Read it again",
+    "empty": "Type a claim at the top first.",
+    "noticed": "A hurried reader probably notices",
+    "missed": "Probably left in the small print",
+    "noneMissed": "Every part you wrote is in the large or bold text.",
+    "tipMissed": "If the checker or the limit only sits in the small print, many guests will not see it. Think about moving it up.",
+    "explain": "This is a simple simulation of reading order: large and bold text is read first, small print last. It is not a prediction of whether guests will believe or trust the claim.",
+    "mockLabel": "Mock-up",
+    "menuDish": "Cheese board · Coffee · Salad",
+    "counterTitle": "Our milk",
+    "ro1": "Read first",
+    "ro2": "Small print, read last or not at all"
+  },
+  "flyer": {
+    "make": "Make a flyer (A4)",
+    "hint": "Two A4 pages in the style of the printed flyer, made from your claim card. Choose “Save as PDF” in the print window to keep it.",
+    "whoChecks": "Who checks this?",
+    "limitTitle": "What this does not show",
+    "fact": "The fact",
+    "backTitle": "How to write a claim that holds up",
+    "staff": "For staff, and on the menu",
+    "fictional": "EXAMPLE (fictional)",
+    "notVerified": "Made with Claim Check, a student prototype. This flyer does not verify the claim.",
+    "missing": "— not filled in yet —",
+    "label": "THE STORY BEHIND YOUR MILK · FICTIONAL EXAMPLE, NOT A VERIFIED CLAIM",
+    "staffLine": "For every litre, 2 cents goes to a fund that helps farmers mark meadow-bird nests, and an independent organisation, separate from the fund, checks it and reports every year.",
+    "menuLine": "Made with milk from a programme that gives 2 cents per litre to a meadow-bird nest fund, checked yearly by an independent organisation, separate from the fund.",
+    "footer": "Fictional: the organisation, farmer and figures are illustrative. Based on interviews and a simulated panel (Het Volksportret). Not yet tested with consumers.",
+    "storyLine": "The fund pays farmers like {farmer} to mark nests, so the mower drives around them.",
+    "fromFlyer": "On the printed flyer",
+    "staffLabel": "For staff",
+    "menuLabel": "On a menu",
+    "qrLine": "Try it on your own claim: scan the QR code on the back.",
+    "onMenu": "On a menu:",
+    "scan": "Scan: check your own claim",
+    "report": "Read the report:",
+    "reportPh": "[link]"
+  },
+  "timeline": {
+    "title": "Claim timeline",
+    "last": "Evidence last checked",
+    "today": "Today",
+    "review": "Next review",
+    "empty": "Fill in both dates above to see the timeline.",
+    "passed": "The review date passed {ago}. Check the evidence again before you keep using this claim.",
+    "soon": "The next review is {in}. Plan it now.",
+    "ok": "Next review {in}.",
+    "lastAgo": "Evidence last checked {ago}.",
+    "order": "The review date is before the date the evidence was last checked. Check the dates."
+  },
+  "expo": {
+    "pageTitle": "Spot the weak claim · Claim Check",
+    "title": "Spot the weak claim",
+    "lead": "Eight fictional claims. In each one, tap the part that is weak.",
+    "start": "Start",
+    "tap": "Tap the weak part of this claim.",
+    "counter": "Claim {n} of {total}",
+    "right": "Yes, that is the weak part.",
+    "notQuite": "Not this part. The weak part is now highlighted.",
+    "better": "Better:",
+    "next": "Next claim",
+    "finish": "Finish",
+    "endTitle": "That's all eight.",
+    "endText": "Every claim here is fictional. This game only looks at the wording. In real life, also check the evidence behind a claim.",
+    "reset": "Reset",
+    "again": "Start again",
+    "nothingStored": "Nothing is stored. No sign-in, no scores, no leaderboard.",
+    "back": "Open Claim Check",
+    "types": {
+      "vague": "Vague word",
+      "independent": "“Independent” without a name",
+      "outcome": "Outcome overclaim",
+      "mixup": "Per-portion mix-up",
+      "checker": "No checker named"
+    },
+    "idle": "Goes back to the start after 2 minutes without use.",
+    "link": "Expo: spot the weak claim"
+  },
+  "story": {
+    "kicker": "Same milk, two sentences",
+    "title": "Watch a claim fall apart",
+    "lead": "Guests cannot check “good for nature”. They can check an amount, a unit, a purpose, a checker, how often and what it does not show.",
+    "honest": "This page checks the writing. Only the evidence shows whether it is true.",
+    "before": "Before",
+    "after": "After",
+    "weak": "Our milk is good for nature.",
+    "flags": [
+      "“Good for nature”: what was done, and how much?",
+      "Who checks it, and where can a guest look?",
+      "What does it not show?"
+    ],
+    "strong": [
+      [
+        "2 cents",
+        "amount"
+      ],
+      [
+        " of ",
+        ""
+      ],
+      [
+        "every litre",
+        "unit"
+      ],
+      [
+        " goes to ",
+        ""
+      ],
+      [
+        "a nature fund for meadow birds",
+        "purpose"
+      ],
+      [
+        ". The ",
+        ""
+      ],
+      [
+        "{checker}",
+        "checker"
+      ],
+      [
+        ", an independent nature organisation, separate from the fund, checks the payments and counts the nests found and marked, and publishes the result ",
+        ""
+      ],
+      [
+        "every year",
+        "frequency"
+      ],
+      [
+        " at {domain}/nests",
+        ""
+      ],
+      [
+        ". ",
+        ""
+      ],
+      [
+        "We count nests, not whether the number of birds grows.",
+        "limit"
+      ]
+    ],
+    "fictionalAddr": "{domain}/nests is a made-up address on the reserved .example domain. It does not exist."
+  },
+  "notes": {
+    "anatomy": "Each coloured part is something a guest could check.",
+    "questions": "The six questions from the back of the flyer.",
+    "compare": "Your first version stays on the left, so you can see what changed.",
+    "guest": "In this simulation, big text is read first and small print last.",
+    "card": "A claim without an owner goes out of date."
+  },
+  "bannerShort": "Fictional example",
+  "dont": {
+    "kicker": "From the back of the flyer"
+  },
+  "demo": {
+    "play": "Play the 30-second demo",
+    "replay": "Replay the demo",
+    "stop": "Stop",
+    "next": "Next step",
+    "hero": "Watch the 30-second demo",
+    "notFound": "✗ not found",
+    "start": "“Good for nature”: none of the six parts is there.",
+    "part": "Added: {part}.",
+    "done": "All six parts are in the wording. That does not show the claim is true.",
+    "link": "Test with real claims"
+  },
+  "real": {
+    "pageTitle": "Test with real claims · Claim Check",
+    "banner": "Fictional example tool · the claims below are scanned claims, not verified",
+    "bannerShort": "Fictional example tool",
+    "title": "Test with real claims",
+    "lead": "What the word patterns flag, next to the builder’s own coding.",
+    "caveat": "This is not a validation. These claims were not written for the tool, and one person coded them. “Agree” only means the tool and the coding point the same way.",
+    "missing": "The file data/claims.json is not there yet, so there is nothing to compare.",
+    "missingHelp": "Add the file in the format of data/claims.example.json.",
+    "summary": "{total} claims · the tool flagged something in {flagged} · agree: {agree} · differ: {differ} · not compared: {none}",
+    "claim": "Claim {n}",
+    "tool": "The tool flagged",
+    "nothing": "Nothing flagged.",
+    "coding": "Coding",
+    "noType": "No type given",
+    "agree": "Agree",
+    "differ": "Differ",
+    "none": "Not compared",
+    "back": "Open Claim Check",
+    "expo": "Expo game",
+    "lead2": "Which type is this claim?",
+    "right": "That matches the coding.",
+    "other": "The coding says something else.",
+    "codedAs": "Coded as {type}",
+    "noReason": "No reason given in the file.",
+    "gameLead": "{n} scanned claims, one at a time. Tap the type you would give.",
+    "endTitle": "Done.",
+    "endText": "The coding is one person’s judgement, not a verdict on the company or product.",
+    "summaryNote": "Summary written by the builder, not the original wording.",
+    "rule": "How agree is decided: the coding says Specific and Proof are both Yes and the tool flags nothing, or Specific or Proof is No and the tool flags something. Anything with Partly is not compared.",
+    "story": "Story",
+    "specific": "Specific",
+    "proof": "Proof",
+    "label": "Label or check",
+    "yes": "yes",
+    "partly": "partly",
+    "no": "no",
+    "common": "Most common points raised:"
+  },
+  "feedback": {
+    "title": "One question, if you like",
+    "consent": "Optional and anonymous. If you agree, your answer is added to a count kept in this browser on this device. Nothing is sent anywhere. Without your agreement nothing is stored.",
+    "agree": "I agree: show the question",
+    "decline": "No thanks",
+    "q": "Did this change how you would word the claim?",
+    "yes": "Yes",
+    "no": "No",
+    "unsure": "Not sure",
+    "declined": "Nothing was stored.",
+    "thanks": "Counted on this device.",
+    "tally": "Counted on this device: yes {yes} · no {no} · not sure {unsure}",
+    "clear": "Delete the count",
+    "cleared": "The count is deleted.",
+    "nextVisitor": "Next visitor",
+    "failed": "This browser does not allow storing, so nothing was counted.",
+    "stored": "Only if you agree in the optional question: a count of yes, no and not sure is kept in this browser."
+  }
+}

@@ -1,0 +1,350 @@
+{
+  "_help": "Example claims shown as buttons under the claim box. All are FICTIONAL. Use the reserved domain meadownest.example for any web address. 'label' is the short button text.",
+  "examples": [
+    {
+      "id": "strong",
+      "claimType": "donation",
+      "en": {
+        "label": "The flyer's claim",
+        "text": "2 cents of every litre goes to a nature fund for meadow birds. The {checker}, an independent nature organisation, separate from the fund, checks the payments and counts the nests found and marked, and publishes the result every year at {domain}/nests. We count nests, not whether the number of birds grows."
+      },
+      "nl": {
+        "label": "De claim van de flyer",
+        "text": "2 cent van elke liter gaat naar een natuurfonds voor weidevogels. {checker}, een onafhankelijke natuurorganisatie, los van het fonds, controleert de betalingen, telt de gevonden en gemarkeerde nesten en publiceert de uitkomst elk jaar op {domain}/nests. We tellen nesten, niet of het aantal vogels groeit."
+      }
+    },
+    {
+      "id": "halfway",
+      "claimType": "donation",
+      "en": {
+        "label": "Halfway there",
+        "text": "2 cents of every litre goes to a nature fund for meadow birds, checked by an independent organisation."
+      },
+      "nl": {
+        "label": "Halverwege",
+        "text": "2 cent van elke liter gaat naar een natuurfonds voor weidevogels, gecontroleerd door een onafhankelijke organisatie."
+      }
+    },
+    {
+      "id": "vague",
+      "claimType": "donation",
+      "en": {
+        "label": "Only nice words",
+        "text": "Our milk is good for nature."
+      },
+      "nl": {
+        "label": "Alleen mooie woorden",
+        "text": "Onze melk is goed voor de natuur."
+      }
+    },
+    {
+      "id": "overclaim",
+      "claimType": "practice",
+      "en": {
+        "label": "Promises too much",
+        "text": "This cheese is from an independent, sustainable farm that improves biodiversity."
+      },
+      "nl": {
+        "label": "Belooft te veel",
+        "text": "Deze kaas komt van een onafhankelijke, duurzame boerderij die de biodiversiteit verbetert."
+      }
+    },
+    {
+      "id": "mixup",
+      "claimType": "donation",
+      "en": {
+        "label": "Litre or portion?",
+        "text": "With every portion of yoghurt, 2 cents per litre goes to meadow birds."
+      },
+      "nl": {
+        "label": "Liter of portie?",
+        "text": "Bij elke portie yoghurt gaat 2 cent per liter naar weidevogels."
+      }
+    }
+  ],
+  "_helpGame": "'game' = the claims for Spot the weak claim (expo.html). Each claim is split into parts; exactly one part has \"weak\": true. 'type' is one of: vague, independent, outcome, mixup, checker. All FICTIONAL.",
+  "game": [
+    {
+      "id": "g1",
+      "type": "vague",
+      "en": {
+        "parts": [
+          {
+            "t": "Our yoghurt is "
+          },
+          {
+            "t": "good for nature",
+            "weak": true
+          },
+          {
+            "t": " and tastes great."
+          }
+        ],
+        "why": "“Good for nature” says nothing about what was done or how much.",
+        "better": "For every pot of yoghurt, 1 cent goes to a nature fund. {checker}, separate from the fund, checks this every year."
+      },
+      "nl": {
+        "parts": [
+          {
+            "t": "Onze yoghurt is "
+          },
+          {
+            "t": "goed voor de natuur",
+            "weak": true
+          },
+          {
+            "t": " en smaakt heerlijk."
+          }
+        ],
+        "why": "“Goed voor de natuur” zegt niets over wat er is gedaan of hoeveel.",
+        "better": "Van elk potje yoghurt gaat 1 cent naar een natuurfonds. {checker}, los van het fonds, controleert dit elk jaar."
+      }
+    },
+    {
+      "id": "g2",
+      "type": "independent",
+      "en": {
+        "parts": [
+          {
+            "t": "2 cents per litre goes to meadow birds, "
+          },
+          {
+            "t": "checked by an independent party",
+            "weak": true
+          },
+          {
+            "t": "."
+          }
+        ],
+        "why": "“Independent” with no name: a guest cannot look up who checks it.",
+        "better": "2 cents per litre goes to meadow birds, checked every year by {checker} (meadownest.example)."
+      },
+      "nl": {
+        "parts": [
+          {
+            "t": "2 cent per liter gaat naar weidevogels, "
+          },
+          {
+            "t": "gecontroleerd door een onafhankelijke partij",
+            "weak": true
+          },
+          {
+            "t": "."
+          }
+        ],
+        "why": "“Onafhankelijk” zonder naam: een gast kan niet opzoeken wie controleert.",
+        "better": "2 cent per liter gaat naar weidevogels, elk jaar gecontroleerd door {checker} (meadownest.example)."
+      }
+    },
+    {
+      "id": "g3",
+      "type": "outcome",
+      "en": {
+        "parts": [
+          {
+            "t": "Thanks to our milk, "
+          },
+          {
+            "t": "the lapwing is back",
+            "weak": true
+          },
+          {
+            "t": " in Friesland."
+          }
+        ],
+        "why": "This claims a result for nature. Paying for nest marking does not prove that lapwings came back.",
+        "better": "We pay farmers to mark lapwing nests: 2 cents per litre. We count nests, not whether bird numbers grow."
+      },
+      "nl": {
+        "parts": [
+          {
+            "t": "Dankzij onze melk "
+          },
+          {
+            "t": "is de kievit terug",
+            "weak": true
+          },
+          {
+            "t": " in Friesland."
+          }
+        ],
+        "why": "Dit claimt een resultaat voor de natuur. Betalen voor nestmarkering bewijst niet dat de kievit terug is.",
+        "better": "We betalen boeren om kievitsnesten te markeren: 2 cent per liter. We tellen nesten, niet of het aantal vogels groeit."
+      }
+    },
+    {
+      "id": "g4",
+      "type": "mixup",
+      "en": {
+        "parts": [
+          {
+            "t": "With every cappuccino, "
+          },
+          {
+            "t": "2 cents per litre",
+            "weak": true
+          },
+          {
+            "t": " goes to a nature fund."
+          }
+        ],
+        "why": "Cup or litre? The guest buys a cup, the supplier pays per litre of milk. Mixing them makes the amount unclear.",
+        "better": "For every litre of milk we use, 2 cents goes to a nature fund."
+      },
+      "nl": {
+        "parts": [
+          {
+            "t": "Bij elke cappuccino gaat "
+          },
+          {
+            "t": "2 cent per liter",
+            "weak": true
+          },
+          {
+            "t": " naar een natuurfonds."
+          }
+        ],
+        "why": "Kopje of liter? De gast koopt een kopje, de leverancier betaalt per liter melk. Door elkaar gebruikt wordt het bedrag onduidelijk.",
+        "better": "Van elke liter melk die we gebruiken gaat 2 cent naar een natuurfonds."
+      }
+    },
+    {
+      "id": "g5",
+      "type": "checker",
+      "en": {
+        "parts": [
+          {
+            "t": "5 cents per kilo of cheese goes to hedgerow planting, "
+          },
+          {
+            "t": "and it is checked",
+            "weak": true
+          },
+          {
+            "t": "."
+          }
+        ],
+        "why": "Checked by whom? Without a name and a place to look, nobody can verify it.",
+        "better": "5 cents per kilo of cheese goes to hedgerow planting, checked every year by {checker}: meadownest.example/hedges."
+      },
+      "nl": {
+        "parts": [
+          {
+            "t": "5 cent per kilo kaas gaat naar het planten van houtwallen, "
+          },
+          {
+            "t": "en dat wordt gecontroleerd",
+            "weak": true
+          },
+          {
+            "t": "."
+          }
+        ],
+        "why": "Gecontroleerd door wie? Zonder naam en plek om te kijken kan niemand het nagaan.",
+        "better": "5 cent per kilo kaas gaat naar het planten van houtwallen, elk jaar gecontroleerd door {checker}: meadownest.example/houtwallen."
+      }
+    },
+    {
+      "id": "g6",
+      "type": "vague",
+      "en": {
+        "parts": [
+          {
+            "t": "We source "
+          },
+          {
+            "t": "responsibly",
+            "weak": true
+          },
+          {
+            "t": " from Dutch farms."
+          }
+        ],
+        "why": "“Responsibly” is a feeling, not a fact. Say what you actually do.",
+        "better": "Our milk comes from 12 farms within 40 km that take part in the Meadow Nest scheme."
+      },
+      "nl": {
+        "parts": [
+          {
+            "t": "We kopen "
+          },
+          {
+            "t": "verantwoord",
+            "weak": true
+          },
+          {
+            "t": " in bij Nederlandse boeren."
+          }
+        ],
+        "why": "“Verantwoord” is een gevoel, geen feit. Zeg wat je echt doet.",
+        "better": "Onze melk komt van 12 boerderijen binnen 40 km die meedoen aan de Meadow Nest-regeling."
+      }
+    },
+    {
+      "id": "g7",
+      "type": "independent",
+      "en": {
+        "parts": [
+          {
+            "t": "Independently verified",
+            "weak": true
+          },
+          {
+            "t": ": 1% of every bottle goes to nest protection."
+          }
+        ],
+        "why": "Verified by whom? “Independently” sounds strong but hides the checker.",
+        "better": "Verified every year by {checker}: 1% of every bottle goes to nest protection."
+      },
+      "nl": {
+        "parts": [
+          {
+            "t": "Onafhankelijk geverifieerd",
+            "weak": true
+          },
+          {
+            "t": ": 1% van elke fles gaat naar nestbescherming."
+          }
+        ],
+        "why": "Geverifieerd door wie? “Onafhankelijk” klinkt sterk, maar verbergt wie controleert.",
+        "better": "Elk jaar geverifieerd door {checker}: 1% van elke fles gaat naar nestbescherming."
+      }
+    },
+    {
+      "id": "g8",
+      "type": "outcome",
+      "en": {
+        "parts": [
+          {
+            "t": "Every salad you buy "
+          },
+          {
+            "t": "improves biodiversity",
+            "weak": true
+          },
+          {
+            "t": " on our partner farm."
+          }
+        ],
+        "why": "An amount per salad does not show that biodiversity improved. That needs its own proof.",
+        "better": "For every salad, 10 cents goes to hedgerow planting at Hoekstra farm. We measure metres planted, not wildlife."
+      },
+      "nl": {
+        "parts": [
+          {
+            "t": "Elke salade die je koopt "
+          },
+          {
+            "t": "verbetert de biodiversiteit",
+            "weak": true
+          },
+          {
+            "t": " op onze partnerboerderij."
+          }
+        ],
+        "why": "Een bedrag per salade laat niet zien dat de biodiversiteit verbetert. Daar is apart bewijs voor nodig.",
+        "better": "Van elke salade gaat 10 cent naar het planten van houtwallen bij boerderij Hoekstra. We meten meters houtwal, niet de natuurwaarde."
+      }
+    }
+  ]
+}

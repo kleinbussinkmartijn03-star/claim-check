@@ -1,0 +1,389 @@
+{
+  "_help": "Wording rules for English. These are plain word lists, not AI. Matching ignores upper/lower case and only matches whole words. Add or remove words in any list. See README > 'Edit the wording rules'.",
+  "amount": {
+    "_help": "An AMOUNT is a number followed by a money word (2 cents, 5%), a currency sign before a number (€0.02), or a number followed by a count word (120 nests).",
+    "currency": [
+      "€",
+      "eur",
+      "euro"
+    ],
+    "moneyUnits": [
+      "cents",
+      "cent",
+      "eurocent",
+      "euros",
+      "euro",
+      "eur",
+      "%",
+      "percent",
+      "per cent"
+    ],
+    "numberWords": [
+      "one",
+      "two",
+      "three",
+      "four",
+      "five",
+      "six",
+      "seven",
+      "eight",
+      "nine",
+      "ten",
+      "twenty",
+      "fifty",
+      "a hundred"
+    ],
+    "countNouns": [
+      "nests",
+      "nest",
+      "hectares",
+      "hectare",
+      "ha",
+      "acres",
+      "trees",
+      "farms",
+      "farmers",
+      "metres",
+      "meters",
+      "kilometres",
+      "kilometers",
+      "km",
+      "birds",
+      "chicks",
+      "hedgerows",
+      "ponds"
+    ]
+  },
+  "unit": {
+    "_help": "A UNIT is what the amount is counted per. 'lead' words come before a unit word. 'leadAfterAmount' only count right after an amount (2 cents a litre). Each unit word belongs to one type.",
+    "lead": [
+      "per",
+      "for every",
+      "of every",
+      "for each",
+      "from every",
+      "on every",
+      "with every",
+      "every",
+      "each",
+      "/"
+    ],
+    "leadAfterAmount": [
+      "a",
+      "an"
+    ],
+    "types": {
+      "litre": [
+        "litre",
+        "litres",
+        "liter",
+        "liters",
+        "l"
+      ],
+      "kilo": [
+        "kilo",
+        "kilos",
+        "kg",
+        "kilogram",
+        "kilograms"
+      ],
+      "portion": [
+        "portion",
+        "portions",
+        "serving",
+        "servings",
+        "dish",
+        "dishes",
+        "plate",
+        "meal",
+        "cup",
+        "glass",
+        "scoop",
+        "sandwich",
+        "salad"
+      ],
+      "item": [
+        "pack",
+        "packet",
+        "bottle",
+        "carton",
+        "product",
+        "item",
+        "jar",
+        "pot",
+        "tub",
+        "block"
+      ]
+    }
+  },
+  "purpose": {
+    "_help": "PURPOSE is the text after one of these words, up to the next comma or full stop. 'weakLead' words only count when the claim also has an amount.",
+    "lead": [
+      "goes to",
+      "go to",
+      "is donated to",
+      "are donated to",
+      "donated to",
+      "we donate to",
+      "we give to",
+      "is given to",
+      "is paid to",
+      "to support",
+      "supports",
+      "support",
+      "pays for",
+      "helps fund",
+      "funds"
+    ],
+    "weakLead": [
+      "towards",
+      "for"
+    ],
+    "notAfterWeakLead": [
+      "every",
+      "each",
+      "nature",
+      "the planet",
+      "the environment",
+      "biodiversity"
+    ]
+  },
+  "checker": {
+    "_help": "CHECKER is who checks the claim. Found after 'byLead' (checked by X) or before a verb (X checks it). A phrase counts as a checker if it holds a 'noun', a name (a capitalised word) or 'independent'. 'selfWords' mean the seller checks it themselves.",
+    "byLead": [
+      "checked by",
+      "verified by",
+      "audited by",
+      "certified by",
+      "counted by",
+      "monitored by",
+      "confirmed by",
+      "reviewed by",
+      "inspected by",
+      "controlled by",
+      "assessed by"
+    ],
+    "verbs": [
+      "checks",
+      "check",
+      "verifies",
+      "verify",
+      "audits",
+      "audit",
+      "certifies",
+      "counts",
+      "monitors",
+      "confirms",
+      "reviews",
+      "inspects",
+      "assesses"
+    ],
+    "nouns": [
+      "organisation",
+      "organization",
+      "foundation",
+      "auditor",
+      "auditors",
+      "agency",
+      "body",
+      "institute",
+      "university",
+      "association",
+      "society",
+      "lab",
+      "laboratory",
+      "inspector",
+      "inspectors",
+      "certifier",
+      "ngo",
+      "trust",
+      "council",
+      "ecologist",
+      "ecologists",
+      "experts",
+      "volunteers"
+    ],
+    "selfWords": [
+      "we",
+      "us",
+      "our team",
+      "ourselves",
+      "our staff",
+      "the farmer",
+      "the farmers"
+    ],
+    "whereWords": [
+      "annual report",
+      "public report",
+      "report",
+      "website",
+      "web page",
+      "qr code",
+      "on the label",
+      "on our site"
+    ],
+    "notNames": [
+      "a",
+      "an",
+      "the",
+      "our",
+      "we",
+      "this",
+      "it",
+      "every",
+      "each",
+      "independent",
+      "independently",
+      "external",
+      "local",
+      "dutch",
+      "they",
+      "he",
+      "she",
+      "and",
+      "who",
+      "which"
+    ]
+  },
+  "limit": {
+    "_help": "LIMIT is a sentence that says what the proof does NOT show. It starts at one of these phrases and runs to the end of the sentence.",
+    "lead": [
+      "we count",
+      "we measure",
+      "we only",
+      "this does not",
+      "this doesn't",
+      "it does not",
+      "it doesn't",
+      "does not show",
+      "doesn't show",
+      "does not prove",
+      "doesn't prove",
+      "does not mean",
+      "doesn't mean",
+      "not whether",
+      "not if",
+      "we cannot say",
+      "we can't say",
+      "we do not know",
+      "we don't know",
+      "only shows",
+      "this is not proof",
+      "not proof",
+      "does not tell",
+      "doesn't tell",
+      "does not say",
+      "doesn't say"
+    ]
+  },
+  "frequency": {
+    "_help": "FREQUENCY is how often it is checked. Each group maps phrases to one choice in the sentence builder.",
+    "year": [
+      "every year",
+      "each year",
+      "yearly",
+      "annually",
+      "once a year",
+      "per year",
+      "a year"
+    ],
+    "half": [
+      "every six months",
+      "twice a year",
+      "every half year",
+      "half-yearly"
+    ],
+    "quarter": [
+      "every quarter",
+      "quarterly",
+      "every three months"
+    ],
+    "month": [
+      "every month",
+      "monthly",
+      "each month"
+    ]
+  },
+  "flags": {
+    "_help": "Words that are flagged. 'vague' = says little on its own. 'outcome' = claims a result for nature. 'absolute' = a total promise. 'independent' = flagged when no checker is named.",
+    "vague": [
+      "good for nature",
+      "good for the planet",
+      "good for the environment",
+      "sustainable",
+      "sustainably",
+      "eco-friendly",
+      "eco friendly",
+      "environmentally friendly",
+      "green",
+      "greener",
+      "nature-positive",
+      "nature positive",
+      "biodiversity-friendly",
+      "biodiversity friendly",
+      "nature friendly",
+      "nature-friendly",
+      "planet-friendly",
+      "responsible",
+      "responsibly",
+      "conscious",
+      "natural",
+      "earth-friendly",
+      "a part of",
+      "part of our profits",
+      "some of",
+      "a share of",
+      "making a difference",
+      "we care"
+    ],
+    "outcome": [
+      "improves biodiversity",
+      "improve biodiversity",
+      "improved biodiversity",
+      "boosts biodiversity",
+      "increases biodiversity",
+      "improves nature",
+      "restores",
+      "restored",
+      "restoring",
+      "more birds",
+      "saves the meadow birds",
+      "saves birds",
+      "protects biodiversity",
+      "protects nature",
+      "protects the meadow birds",
+      "better for nature",
+      "brings back",
+      "helps nature recover",
+      "saves nature",
+      "bring back",
+      "helps bring back"
+    ],
+    "absolute": [
+      "completely",
+      "fully sustainable",
+      "100% sustainable",
+      "100% natural",
+      "zero impact",
+      "no impact",
+      "climate neutral",
+      "climate-neutral",
+      "carbon neutral",
+      "carbon-neutral",
+      "guaranteed",
+      "always",
+      "the most sustainable"
+    ],
+    "independent": [
+      "independent",
+      "independently"
+    ]
+  },
+  "stopWords": [
+    "and",
+    "which",
+    "so",
+    "but",
+    "while"
+  ]
+}

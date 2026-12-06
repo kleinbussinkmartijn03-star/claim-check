@@ -1,0 +1,26 @@
+{
+  "_help": "Site settings. Change the organisation name, turn demo mode off, add a logo or change colours here. See README > 'Change the look'.",
+  "_helpChecker": "The name of the organisation that checks the claim in every example. Change it here and it changes everywhere on the page and in the expo game.",
+  "checkerName": "Meadow Nest Foundation",
+  "exampleFarmer": "Jelle Hoekstra",
+  "exampleDomain": "meadownest.example",
+  "demoMode": true,
+  "logo": {
+    "src": "",
+    "alt": ""
+  },
+  "theme": {
+    "cream": "#f4ede4",
+    "paper": "#f8f2ea",
+    "ink": "#2a443b",
+    "green": "#1a4d42",
+    "soft": "#506956",
+    "muted": "#76807b",
+    "orange": "#c97b3f",
+    "orangeDark": "#b4682f",
+    "line": "#e2d8c8"
+  },
+  "_helpFeedback": "The optional one-question feedback at the end is OFF. Set true to show it (or open the page with ?feedback=1). Answers stay in the visitor's browser.",
+  "feedback": false,
+  "publicUrl": "https://kleinbussinkmartijn03-star.github.io/claim-check/"
+}

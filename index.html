@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Claim Check · Stories Worth Believing</title>
+<title>Claim Check · fictional example</title>
 <meta name="description" content="Check how a biodiversity claim is written before you show it to guests. Student prototype. Fictional example.">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex">
@@ -38,12 +38,12 @@
         <span class="try-row"><input type="text" id="try-claim" autocomplete="off" data-i18n-placeholder="hero.tryPh"><button type="submit" class="btn" data-i18n="hero.tryGo">Check</button></span>
       </form>
       <p class="lead" data-i18n="hero.lead">Type your claim and watch it fall apart into its parts.</p>
-      <p class="hero-actions"><a class="btn" href="#anatomy" data-i18n="hero.cta">Check my claim</a> <a class="hero-link" href="#story" data-i18n="hero.how">See how it works</a></p>
+      <p class="hero-actions"><a class="btn" href="#anatomy" data-i18n="hero.cta">Check my claim</a> <a class="hero-link" href="#story" data-i18n="hero.how">See how it works</a> <button type="button" class="hero-link hero-demo" id="demo-hero" data-i18n="demo.hero">Watch the 30-second demo</button></p>
     </div>
     <figure class="flyer-obj" aria-labelledby="flyer-cap">
       <div class="sheets">
-        <img class="sheet-img sheet-img--front" src="assets/flyer/flyer-front.jpg" width="600" height="848" alt="" data-i18n-alt="hero.flyerFrontAlt" decoding="async">
-        <img class="sheet-img sheet-img--back" src="assets/flyer/flyer-back.jpg" width="600" height="827" alt="" data-i18n-alt="hero.flyerBackAlt" decoding="async">
+        <img class="sheet-img sheet-img--front" src="assets/flyer/flyer-front.webp" srcset="assets/flyer/flyer-front.webp 1x, assets/flyer/flyer-front@2x.webp 2x" width="600" height="849" alt="" data-i18n-alt="hero.flyerFrontAlt" decoding="async">
+        <img class="sheet-img sheet-img--back" src="assets/flyer/flyer-back.webp" srcset="assets/flyer/flyer-back.webp 1x, assets/flyer/flyer-back@2x.webp 2x" width="600" height="849" alt="" data-i18n-alt="hero.flyerBackAlt" decoding="async">
         <span class="qr-dev" id="qr-dev" hidden data-i18n="hero.qrDev">QR goes here</span>
       </div>
       <figcaption id="flyer-cap" data-i18n="hero.flyerCap">“Try it on your own claim: scan the QR code on the back.” This page is where that code leads.</figcaption>
@@ -98,6 +98,12 @@
       <p class="kicker" data-i18n="story.kicker">Same milk, two sentences</p>
       <h2 class="story-title" id="story-h" data-i18n="story.title">Watch a claim fall apart</h2>
       <p class="story-lead" data-i18n="story.lead">Guests cannot check “good for nature”.</p>
+      <div class="demo-controls">
+        <button type="button" class="demo-btn demo-btn--main" id="demo-play" data-i18n="demo.play">Play the 30-second demo</button>
+        <button type="button" class="demo-btn" id="demo-next" data-i18n="demo.next" hidden>Next step</button>
+        <button type="button" class="demo-btn" id="demo-stop" data-i18n="demo.stop" hidden>Stop</button>
+      </div>
+      <p class="demo-status" id="demo-status" role="status"></p>
     </div>
     <div class="story-stage">
       <div class="story-before">
@@ -331,6 +337,15 @@
   </div>
 </section>
 
+<!-- OPTIONAL FEEDBACK: off unless data/site.json "feedback" is true or the address has ?feedback=1 -->
+<section id="feedback" class="section feedback" aria-labelledby="feedback-h" hidden>
+  <div class="wrap">
+    <h2 class="title" id="feedback-h" data-i18n="feedback.title">One question, if you like</h2>
+    <div id="feedback-body"></div>
+    <p class="status" id="feedback-status" role="status"></p>
+  </div>
+</section>
+
 <!-- ABOUT -->
 <section id="about" class="section about" aria-labelledby="about-h">
   <div class="wrap">
@@ -349,9 +364,9 @@
       <section class="about-block" aria-labelledby="for-h">
         <h3 id="for-h" data-i18n="about.forTitle">Who it is for</h3>
         <p data-i18n="about.for"></p>
-        <p data-i18n="about.hai"></p>
       </section>
     </div>
+    <p id="real-link-box" hidden><a href="claims.html" id="real-link" data-i18n="demo.link">Test with real claims</a></p>
     <h3 data-i18n="about.limitsTitle">Limitations</h3>
     <ul id="limits-list"></ul>
     <p><a class="link-expo" href="expo.html" data-i18n="expo.link">Expo: spot the weak claim</a></p>

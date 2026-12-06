@@ -1,0 +1,68 @@
+{
+  "_help": "FORMAT EXAMPLE with made-up claims. Copy to data/claims.json and replace with the real ones. types: your coding scheme. 'expects' says what the coding implies for the tool: 'flag' (the tool should find something to fix), 'ok' (it should not) or null (do not compare). claimType (optional): donation, practice, certification or local; it decides which parts the tool looks for. lang (optional): nl or en, default nl.",
+  "types": {
+    "A": {
+      "label": {
+        "nl": "Type A (voorbeeld)",
+        "en": "Type A (example)"
+      },
+      "expects": "ok"
+    },
+    "B": {
+      "label": {
+        "nl": "Type B (voorbeeld)",
+        "en": "Type B (example)"
+      },
+      "expects": "flag"
+    },
+    "C": {
+      "label": {
+        "nl": "Type C (voorbeeld)",
+        "en": "Type C (example)"
+      },
+      "expects": "flag"
+    },
+    "D": {
+      "label": {
+        "nl": "Type D (voorbeeld)",
+        "en": "Type D (example)"
+      },
+      "expects": null
+    }
+  },
+  "claims": [
+    {
+      "id": "X1",
+      "lang": "nl",
+      "type": "B",
+      "claimType": "donation",
+      "text": "Onze yoghurt is goed voor de natuur.",
+      "reason": {
+        "nl": "Verzonnen voorbeeld: geen bedrag en geen controleur.",
+        "en": "Made-up example: no amount and no checker."
+      }
+    },
+    {
+      "id": "X2",
+      "lang": "nl",
+      "type": "A",
+      "claimType": "donation",
+      "text": "2 cent per liter gaat naar een fonds voor weidevogels. Bureau Veldwerk controleert dit elk jaar: voorbeeld.example/rapport.",
+      "reason": {
+        "nl": "Verzonnen voorbeeld: bedrag, doel en controleur staan erin.",
+        "en": "Made-up example: amount, purpose and checker are there."
+      }
+    },
+    {
+      "id": "X3",
+      "lang": "nl",
+      "type": "D",
+      "claimType": "donation",
+      "text": "Duurzaam geproduceerd.",
+      "reason": {
+        "nl": "Verzonnen voorbeeld.",
+        "en": "Made-up example."
+      }
+    }
+  ]
+}

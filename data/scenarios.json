@@ -1,0 +1,101 @@
+{
+  "_help": "Scenario cards for caterers. All FICTIONAL. Each scenario fills in the claim, the claim type and the sentence-builder facts. 'format' picks the guest's-eye-view mock-up: label, menu or counter. 'unit' must be one of: litre, kilo, portion, item. To add a scenario (for example one for a specific client), copy a block, give it a new 'id' and fill in both languages. See README > 'Add a scenario'.",
+  "scenarios": [
+    {
+      "id": "menu-cheese",
+      "format": "menu",
+      "claimType": "donation",
+      "icon": "menu",
+      "unit": "kilo",
+      "freq": "quarter",
+      "en": {
+        "title": "Menu card",
+        "situation": "A cheese board on the lunch menu. The supplier pays per kilo of cheese, not per board.",
+        "claim": "For every kilo of cheese, 5 cents goes to a fund for nest marking. {checker}, separate from the fund, checks this every quarter: meadownest.example/cheese. This does not show whether bird numbers change.",
+        "amount": "5 cents",
+        "product": "cheese",
+        "purpose": "a fund for nest marking",
+        "checker": "{checker}",
+        "where": "meadownest.example/cheese",
+        "limit": "This does not show whether bird numbers change.",
+        "unitNote": "The menu says “per kilo of cheese”, because that is what the supplier pays. Do not turn it into an amount per cheese board."
+      },
+      "nl": {
+        "title": "Menukaart",
+        "situation": "Een kaasplankje op de lunchkaart. De leverancier betaalt per kilo kaas, niet per plankje.",
+        "claim": "Van elke kilo kaas gaat 5 cent naar een fonds voor het markeren van nesten. {checker}, los van het fonds, controleert dit elk kwartaal: meadownest.example/kaas. Dit zegt niets over het aantal vogels.",
+        "amount": "5 cent",
+        "product": "kaas",
+        "purpose": "een fonds voor het markeren van nesten",
+        "checker": "{checker}",
+        "where": "meadownest.example/kaas",
+        "limit": "Dit zegt niets over het aantal vogels.",
+        "unitNote": "Op de kaart staat “per kilo kaas”, want dat betaalt de leverancier. Maak er geen bedrag per plankje van."
+      }
+    },
+    {
+      "id": "salad-bar",
+      "format": "label",
+      "claimType": "donation",
+      "icon": "salad",
+      "unit": "portion",
+      "freq": "year",
+      "en": {
+        "title": "Salad bar sign",
+        "situation": "A small sign at the salad bar. Here the supplier really does pay per portion sold, confirmed in writing.",
+        "claim": "For every portion of salad, 10 cents goes to hedgerow planting at Hoekstra farm. Checked once a year by {checker}, report at meadownest.example/hedges. We measure metres planted, not wildlife.",
+        "amount": "10 cents",
+        "product": "salad",
+        "purpose": "hedgerow planting at Hoekstra farm",
+        "checker": "{checker}",
+        "where": "meadownest.example/hedges",
+        "limit": "We measure metres planted, not wildlife.",
+        "unitNote": "“Per portion” is only right because the supplier pays per portion and has put that in writing."
+      },
+      "nl": {
+        "title": "Bordje bij de saladebar",
+        "situation": "Een klein bordje bij de saladebar. Hier betaalt de leverancier echt per verkochte portie, en dat staat op papier.",
+        "claim": "Van elke portie salade gaat 10 cent naar het planten van houtwallen bij boerderij Hoekstra. Jaarlijks gecontroleerd door {checker}, rapport op meadownest.example/houtwallen. We meten meters houtwal, niet de natuurwaarde.",
+        "amount": "10 cent",
+        "product": "salade",
+        "purpose": "het planten van houtwallen bij boerderij Hoekstra",
+        "checker": "{checker}",
+        "where": "meadownest.example/houtwallen",
+        "limit": "We meten meters houtwal, niet de natuurwaarde.",
+        "unitNote": "“Per portie” klopt alleen omdat de leverancier per portie betaalt en dat schriftelijk heeft bevestigd."
+      }
+    },
+    {
+      "id": "counter-coffee",
+      "format": "counter",
+      "claimType": "donation",
+      "icon": "cup",
+      "unit": "litre",
+      "freq": "year",
+      "en": {
+        "title": "Counter display",
+        "situation": "A display at the coffee counter. Guests buy cups, but the dairy pays per litre of milk. The sign must say per litre.",
+        "claim": "For every litre of milk we use, 2 cents goes to a nature fund that pays farmers to mark meadow-bird nests. {checker}, separate from the fund, checks this every year. We count marked nests, not whether bird numbers grow.",
+        "amount": "2 cents",
+        "product": "milk",
+        "purpose": "a nature fund that pays farmers to mark meadow-bird nests",
+        "checker": "{checker}",
+        "where": "",
+        "limit": "We count marked nests, not whether bird numbers grow.",
+        "unitNote": "Keep “per litre of milk” on the display. Do not work out an amount per cup: cup sizes and recipes vary, and the dairy does not pay per cup."
+      },
+      "nl": {
+        "title": "Display op de balie",
+        "situation": "Een display bij de koffiebar. Gasten kopen kopjes, maar de zuivelleverancier betaalt per liter melk. Op het display moet dus per liter staan.",
+        "claim": "Van elke liter melk die we gebruiken gaat 2 cent naar een natuurfonds dat boeren betaalt om weidevogelnesten te markeren. {checker}, los van het fonds, controleert dit elk jaar. We tellen gemarkeerde nesten, niet of het aantal vogels groeit.",
+        "amount": "2 cent",
+        "product": "melk",
+        "purpose": "een natuurfonds dat boeren betaalt om weidevogelnesten te markeren",
+        "checker": "{checker}",
+        "where": "",
+        "limit": "We tellen gemarkeerde nesten, niet of het aantal vogels groeit.",
+        "unitNote": "Laat “per liter melk” op het display staan. Reken geen bedrag per kopje uit: kopjes en recepten verschillen, en de leverancier betaalt niet per kopje."
+      }
+    }
+  ]
+}

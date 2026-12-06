@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spot the weak claim · Claim Check</title>
+<meta name="description" content="A short game for the stand: spot the weak part of eight fictional biodiversity claims. Nothing is stored.">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1a4d42">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/dm-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="src/css/main.css">
+<script type="module" src="src/js/expo.js"></script>
+</head>
+<body class="expo-body">
+<a class="skip" href="#expo" data-i18n="skip">Skip to content</a>
+<div class="banner" role="region" aria-labelledby="banner-text">
+  <div class="wrap banner-in">
+    <p class="banner-text"><span id="banner-text" class="banner-long" data-i18n="banner">Fictional example · not a verified claim</span><span class="banner-short" data-i18n="bannerShort">Fictional example</span></p>
+    <div class="lang" role="group" aria-label="Language" data-i18n-aria-label="langLabel">
+      <button type="button" data-lang="en" aria-pressed="true" lang="en">EN</button>
+      <button type="button" data-lang="nl" aria-pressed="false" lang="nl">NL</button>
+    </div>
+  </div>
+</div>
+
+<main class="expo-main expo" id="expo" tabindex="-1">
+  <div class="wrap expo-wrap">
+    <div class="expo-top">
+      <p class="kicker" data-i18n="hero.kicker">The story behind your milk</p>
+      <button type="button" class="btn btn--reset" id="expo-reset" data-i18n="expo.reset">Reset</button>
+    </div>
+    <div id="expo-screen"></div>
+    <p class="expo-note"><span data-i18n="expo.nothingStored">Nothing is stored.</span> <span data-i18n="expo.idle">Goes back to the start after 2 minutes without use.</span></p>
+    <p class="expo-note"><a href="index.html" id="expo-back" data-i18n="expo.back">Open Claim Check</a></p>
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="footer-bar"><p class="wrap" data-i18n="footer">Fictional example · student prototype</p></div>
+</footer>
+</body>
+</html>

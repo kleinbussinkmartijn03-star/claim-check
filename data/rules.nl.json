@@ -1,0 +1,377 @@
+{
+  "_help": "Formuleringsregels voor het Nederlands. Dit zijn gewone woordenlijsten, geen AI. Hoofdletters maken niet uit en alleen hele woorden tellen. Voeg woorden toe of haal ze weg. Zie README > 'Edit the wording rules'.",
+  "amount": {
+    "currency": [
+      "€",
+      "eur",
+      "euro"
+    ],
+    "moneyUnits": [
+      "cent",
+      "cents",
+      "eurocent",
+      "euro",
+      "eur",
+      "%",
+      "procent"
+    ],
+    "numberWords": [
+      "een",
+      "één",
+      "twee",
+      "drie",
+      "vier",
+      "vijf",
+      "zes",
+      "zeven",
+      "acht",
+      "negen",
+      "tien",
+      "twintig",
+      "vijftig",
+      "honderd"
+    ],
+    "countNouns": [
+      "nesten",
+      "nest",
+      "hectare",
+      "ha",
+      "bomen",
+      "boerderijen",
+      "boeren",
+      "meter",
+      "kilometer",
+      "km",
+      "vogels",
+      "kuikens",
+      "houtwallen",
+      "poelen"
+    ]
+  },
+  "unit": {
+    "lead": [
+      "per",
+      "van elke",
+      "van iedere",
+      "voor elke",
+      "voor iedere",
+      "op elke",
+      "op iedere",
+      "bij elke",
+      "bij iedere",
+      "elke",
+      "iedere",
+      "/",
+      "van elk",
+      "voor elk",
+      "op elk",
+      "bij elk",
+      "elk",
+      "ieder"
+    ],
+    "leadAfterAmount": [
+      "een"
+    ],
+    "types": {
+      "litre": [
+        "liter",
+        "liters",
+        "l"
+      ],
+      "kilo": [
+        "kilo",
+        "kilo's",
+        "kg",
+        "kilogram"
+      ],
+      "portion": [
+        "portie",
+        "porties",
+        "gerecht",
+        "gerechten",
+        "bord",
+        "maaltijd",
+        "kop",
+        "kopje",
+        "glas",
+        "bolletje",
+        "broodje",
+        "salade"
+      ],
+      "item": [
+        "pak",
+        "pakje",
+        "fles",
+        "flesje",
+        "product",
+        "artikel",
+        "pot",
+        "potje",
+        "bakje",
+        "blok"
+      ]
+    }
+  },
+  "purpose": {
+    "lead": [
+      "gaat naar",
+      "gaan naar",
+      "wordt gedoneerd aan",
+      "gedoneerd aan",
+      "doneren we aan",
+      "geven we aan",
+      "gaat in",
+      "draagt bij aan",
+      "steunt",
+      "steunen",
+      "betaalt voor",
+      "financiert"
+    ],
+    "weakLead": [
+      "naar",
+      "voor",
+      "aan"
+    ],
+    "notAfterWeakLead": [
+      "elke",
+      "iedere",
+      "de natuur",
+      "natuur",
+      "de planeet",
+      "het milieu",
+      "de biodiversiteit",
+      "biodiversiteit"
+    ]
+  },
+  "checker": {
+    "byLead": [
+      "gecontroleerd door",
+      "gecontroleerd wordt door",
+      "geverifieerd door",
+      "gecertificeerd door",
+      "geteld door",
+      "gemonitord door",
+      "bevestigd door",
+      "beoordeeld door",
+      "nagekeken door",
+      "getoetst door"
+    ],
+    "verbs": [
+      "controleert",
+      "controleren",
+      "verifieert",
+      "certificeert",
+      "telt",
+      "tellen",
+      "monitort",
+      "bevestigt",
+      "beoordeelt",
+      "toetst",
+      "keurt"
+    ],
+    "nouns": [
+      "organisatie",
+      "stichting",
+      "auditor",
+      "auditors",
+      "instantie",
+      "instituut",
+      "universiteit",
+      "vereniging",
+      "lab",
+      "laboratorium",
+      "inspecteur",
+      "inspecteurs",
+      "certificeerder",
+      "keurmerkorganisatie",
+      "bureau",
+      "ecoloog",
+      "ecologen",
+      "experts",
+      "vrijwilligers",
+      "agrarisch collectief",
+      "collectief"
+    ],
+    "selfWords": [
+      "we",
+      "wij",
+      "ons team",
+      "onszelf",
+      "ons personeel",
+      "de boer",
+      "de boeren"
+    ],
+    "whereWords": [
+      "jaarverslag",
+      "openbaar rapport",
+      "rapport",
+      "website",
+      "webpagina",
+      "qr-code",
+      "qr code",
+      "op het etiket",
+      "op onze site"
+    ],
+    "notNames": [
+      "een",
+      "de",
+      "het",
+      "onze",
+      "ons",
+      "we",
+      "wij",
+      "dit",
+      "elk",
+      "elke",
+      "ieder",
+      "iedere",
+      "onafhankelijk",
+      "onafhankelijke",
+      "externe",
+      "lokale",
+      "nederlandse",
+      "zij",
+      "hij",
+      "en",
+      "die",
+      "dat"
+    ]
+  },
+  "limit": {
+    "lead": [
+      "wij tellen",
+      "we tellen",
+      "wij meten",
+      "we meten",
+      "we tellen alleen",
+      "dit laat niet zien",
+      "dit zegt niet",
+      "dit zegt niets over",
+      "laat niet zien",
+      "toont niet",
+      "bewijst niet",
+      "betekent niet",
+      "niet of",
+      "we weten niet",
+      "wij weten niet",
+      "we kunnen niet zeggen",
+      "dit is geen bewijs",
+      "geen bewijs",
+      "zegt niet",
+      "zegt niets"
+    ]
+  },
+  "frequency": {
+    "year": [
+      "elk jaar",
+      "ieder jaar",
+      "jaarlijks",
+      "eens per jaar",
+      "één keer per jaar",
+      "een keer per jaar",
+      "per jaar"
+    ],
+    "half": [
+      "elk half jaar",
+      "ieder half jaar",
+      "halfjaarlijks",
+      "twee keer per jaar"
+    ],
+    "quarter": [
+      "elk kwartaal",
+      "ieder kwartaal",
+      "per kwartaal",
+      "elke drie maanden"
+    ],
+    "month": [
+      "elke maand",
+      "iedere maand",
+      "maandelijks",
+      "per maand"
+    ]
+  },
+  "flags": {
+    "vague": [
+      "goed voor de natuur",
+      "goed voor de planeet",
+      "goed voor het milieu",
+      "duurzaam",
+      "duurzame",
+      "duurzaamheid",
+      "milieuvriendelijk",
+      "milieuvriendelijke",
+      "groen",
+      "groene",
+      "groener",
+      "natuurpositief",
+      "natuurpositieve",
+      "natuurvriendelijk",
+      "natuurvriendelijke",
+      "biodiversiteitsvriendelijk",
+      "verantwoord",
+      "verantwoorde",
+      "bewust",
+      "bewuste",
+      "natuurlijk",
+      "natuurlijke",
+      "planeetvriendelijk",
+      "een deel van",
+      "deel van de winst",
+      "een deel van onze winst",
+      "een stukje",
+      "we geven om"
+    ],
+    "outcome": [
+      "verbetert de biodiversiteit",
+      "verbetert biodiversiteit",
+      "verbeteren de biodiversiteit",
+      "verbeterde biodiversiteit",
+      "versterkt de biodiversiteit",
+      "vergroot de biodiversiteit",
+      "verbetert de natuur",
+      "herstelt",
+      "hersteld",
+      "herstellen",
+      "meer vogels",
+      "redt de weidevogels",
+      "redt weidevogels",
+      "beschermt de biodiversiteit",
+      "beschermt de natuur",
+      "beschermt de weidevogels",
+      "beter voor de natuur",
+      "brengt terug",
+      "helpt de natuur herstellen",
+      "redt de natuur",
+      "meer weidevogels",
+      "brengt de kievit terug"
+    ],
+    "absolute": [
+      "volledig",
+      "helemaal duurzaam",
+      "100% duurzaam",
+      "100% natuurlijk",
+      "geen impact",
+      "zonder impact",
+      "klimaatneutraal",
+      "klimaatneutrale",
+      "co2-neutraal",
+      "co2-neutrale",
+      "gegarandeerd",
+      "altijd",
+      "het duurzaamst",
+      "de meest duurzame"
+    ],
+    "independent": [
+      "onafhankelijk",
+      "onafhankelijke",
+      "onafhankelijk gecontroleerd"
+    ]
+  },
+  "stopWords": [
+    "en",
+    "die",
+    "dat",
+    "maar",
+    "terwijl"
+  ]
+}

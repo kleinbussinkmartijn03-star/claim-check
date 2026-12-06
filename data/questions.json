@@ -1,0 +1,33 @@
+{
+  "_help": "Which questions are asked, in which order, and which claim parts each claim type needs. The question TEXT lives in locales/en.json and locales/nl.json under 'q.<id>'. 'suggest' links a question to a suggestion computed from the claim anatomy (only 'what', 'check', 'limit' and 'wording' exist). Parts: amount, unit, purpose, checker, limit, frequency.",
+  "core": [
+    { "id": "what", "suggest": "what" },
+    { "id": "check", "suggest": "check" },
+    { "id": "limit", "suggest": "limit" },
+    { "id": "wording", "suggest": "wording" },
+    { "id": "plain" },
+    { "id": "deliver" }
+  ],
+  "claimTypes": {
+    "donation": {
+      "parts": ["amount", "unit", "purpose", "checker", "limit", "frequency"],
+      "optional": [],
+      "extra": []
+    },
+    "practice": {
+      "parts": ["amount", "checker", "limit", "frequency"],
+      "optional": ["unit", "purpose"],
+      "extra": ["practice_where"]
+    },
+    "certification": {
+      "parts": ["checker", "limit", "frequency"],
+      "optional": ["amount", "unit", "purpose"],
+      "extra": ["cert_scope"]
+    },
+    "local": {
+      "parts": ["amount", "checker", "limit"],
+      "optional": ["unit", "purpose", "frequency"],
+      "extra": ["local_distance"]
+    }
+  }
+}
