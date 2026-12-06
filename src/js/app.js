@@ -2,10 +2,10 @@
 import { initDemo, repaintDemo } from './demo.js';
 import { initBio, repaintBio } from './bio.js';
 import { initStepBar } from './stepbar.js';
-import { loadReal } from './realclaims.js';
+import { realExists } from './realclaims.js';
 import { feedbackOn, renderFeedback } from './feedback.js';
 import { $, $$, el, loadJSON, debounce, download, copyText, flash } from './util.js';
-import { loadLocale, t, applyDom, setGlobals, fill } from './i18n.js';
+import { loadLocale, t, tn, applyDom, setGlobals, fill } from './i18n.js';
 import { state, load, save, UNITS, FREQS, TYPES, FORMATS } from './state.js';
 import { analyse, suggest } from './anatomy.js';
 import { annotated, slots, notes, statusLine } from './anatomy-view.js';
@@ -95,10 +95,12 @@ function renderStatic() {
       onclick: () => {
         state.claim = loc.text;
         if (e.claimType && TYPES.includes(e.claimType)) state.claimType = e.claimType;
-        $('#claim').value = state.claim;
-        $('#claim-type').value = state.claimType;
+        state.b = BLANK_B();
+        state.improved = null;
+        fillInputs();
         renderQuestionBlock();
         refresh();
+        autoFill();
         save();
       }
     }, loc.label));
@@ -164,6 +166,7 @@ function renderAnswerDependent() {
   renderSuggestions($('#questions-list'), qList(), suggest(analysis, typeCfg()), state.answers, onAnswer);
   renderResults($('#results'), qList(), state.answers, analysis);
   updateProgress();
+  updateFlow();
 }
 
 function updateProgress() {
@@ -235,12 +238,14 @@ function renderCompare() {
   else before.append(annotated(analysis));
   const pf = $('#points-fixed');
   if (state.improved === null) {
+    renderResult();
     pf.hidden = true;
     fixedCount = 0;
     updateProgress();
     return;
   }
   improvedAnalysis = withCovered(analyse(state.improved, D.rules, typeCfg()));
+  renderResult();
   const after = $('#ba-after');
   after.textContent = '';
   after.append(annotated(improvedAnalysis));
@@ -309,6 +314,62 @@ function ownClaim() {
   goToClaim();
 }
 
+/* ---------- the guided flow: fill the gaps, show progress, show the result ---------- */
+const BLANK_B = () => ({ amount: '', unit: 'litre', product: '', purpose: '', checker: '', where: '', freq: 'year', limit: '' });
+// which "fill the gaps" field answers which claim part
+const GAP_FIELDS = [['amount', 'amount'], ['purpose', 'purpose'], ['checker', 'checker'], ['where', 'where'], ['limit', 'limit']];
+
+/** Copy the parts the page found in the claim into the empty fields. Never overwrites. */
+function autoFill() {
+  const textFields = ['amount', 'purpose', 'checker', 'where', 'limit'];
+  if (!state.claim.trim() || textFields.some((f) => (state.b[f] || '').trim())) return false;
+  fillFromAnalysis(state.b, analysis);
+  B_FIELDS.forEach((f) => { $(`#b-${f}`).value = state.b[f]; });
+  renderBuilder();
+  renderCard();
+  save();
+  return true;
+}
+
+function renderFix() {
+  const res = analysis;
+  const req = new Set(typeCfg().parts);
+  const hasClaim = res && res.text.trim();
+  for (const [part, f] of GAP_FIELDS) {
+    const box = $(`#b-${f}`).closest('.field');
+    const inClaim = part === 'where' ? res && res.parts.where.found : res && res.parts[part].found;
+    const needed = part === 'where' ? req.has('checker') : req.has(part);
+    const gap = Boolean(hasClaim && needed && !inClaim && !(state.b[f] || '').trim());
+    box.classList.toggle('is-gap', gap);
+    let tag = box.querySelector('.gap-tag');
+    if (gap && !tag) { tag = el('span', { class: 'gap-tag' }); box.querySelector('label').append(' ', tag); }
+    if (tag) { tag.textContent = gap ? t('fix.gap') : ''; tag.hidden = !gap; }
+  }
+  const blank = t('sentences.blank');
+  const text = `${built.staff}${built.limit ? ` ${built.limit}` : ''}`;
+  $('#better-text').textContent = text;
+  const ready = !built.staff.includes(blank);
+  $('#better-use').disabled = !ready;
+  $('#better-need').textContent = ready ? '' : t('fix.needMore');
+}
+
+function updateFlow() {
+  const res = analysis;
+  const req = typeCfg().parts;
+  $('#next-status-2').textContent = res && res.text.trim()
+    ? t('flow.st2', { n: req.filter((part) => res.parts[part].found).length, total: req.length }) : '';
+  const qs = qList();
+  $('#next-status-3').textContent = t('flow.st3', { n: qs.filter((q) => state.answers[q.id]).length, total: qs.length });
+}
+
+function renderResult() {
+  const now = state.improved !== null && state.improved.trim() ? state.improved : state.claim;
+  $('#r-claim').textContent = now.trim() ? now : t('result.empty');
+  const res = cardAnalysis() || analysis;
+  if (!res || !res.text.trim()) { $('#r-open').textContent = ''; return; }
+  $('#r-open').textContent = res.issues.length ? tn('result.open', res.issues.length) : t('result.none');
+}
+
 function renderBuilder() {
   built = sentences(state.b, D.rules);
   $('#o-staff').textContent = built.staff;
@@ -319,6 +380,7 @@ function renderBuilder() {
   const w = $('#o-warn');
   w.textContent = built.warn;
   w.hidden = !built.warn;
+  if (analysis) { renderFix(); renderResult(); }
 }
 
 function cardAnalysis() {
@@ -341,6 +403,7 @@ function refresh() {
   renderGuest();
   renderBuilder();
   renderCard();
+  updateFlow();
 }
 
 /* ---------- events ---------- */
@@ -348,6 +411,25 @@ function bind() {
   $$('.lang button').forEach((b) => b.addEventListener('click', () => { if (b.dataset.lang !== state.lang) switchLang(b.dataset.lang); }));
 
   $('#claim').addEventListener('input', (e) => { state.claim = e.target.value; refresh(); saveSoon(); });
+  $('#fix').addEventListener('focusin', autoFill);
+  $('#better-use').addEventListener('click', () => {
+    state.improved = $('#better-text').textContent;
+    fillInputs();
+    renderCompare();
+    renderGuest();
+    renderCard();
+    save();
+    flash($('#better-status'), t('fix.used'), 6000);
+  });
+  $('#q-use-all').addEventListener('click', () => {
+    const sug = suggest(analysis, typeCfg());
+    let n = 0;
+    for (const q of qList()) {
+      const v = q.suggest ? sug[q.suggest] : null;
+      if (v && !state.answers[q.id]) { onAnswer(q.id, v); n += 1; }
+    }
+    flash($('#q-all-status'), t('questions.usedAll', { n }), 8000);
+  });
   $('#claim-type').addEventListener('change', (e) => {
     state.claimType = e.target.value;
     renderQuestionBlock();
@@ -478,7 +560,7 @@ async function boot() {
   initBio();
   initStepBar();
   // the link to the real-claims page only shows when that data file exists
-  loadReal().then((d) => { $('#real-link-box').hidden = !d; });
+  realExists().then((ok) => { $('#real-link-box').hidden = !ok; });
   await switchLang(state.lang);
   document.documentElement.classList.add('is-ready');
   motion.then((m) => m.start()).catch(() => document.documentElement.classList.remove('motion-wait'));

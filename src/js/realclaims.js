@@ -36,6 +36,14 @@ export async function compare(data) {
   }));
 }
 
+/** Does data/claims.json exist? A HEAD request: nothing is downloaded. */
+export async function realExists() {
+  try {
+    const r = await fetch(new URL('../../data/claims.json', import.meta.url).href, { method: 'HEAD', cache: 'no-store' });
+    return r.ok;
+  } catch { return false; }
+}
+
 export const summary = (rows) => rows.reduce((s, r) => { s[r.verdict] += 1; if (r.flagged) s.flagged += 1; return s; }, { total: rows.length, flagged: 0, agree: 0, differ: 0, none: 0 });
 
 const word = (v) => t(`real.${String(v).toLowerCase()}`);

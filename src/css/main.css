@@ -105,7 +105,7 @@ h1 { font-size: clamp(40px, 8.6vw, 76px); line-height: .98; letter-spacing: -.02
   border-radius: var(--radius); padding: 10px 26px 10px 16px; font-weight: 800; font-size: 21px; letter-spacing: .02em;
   text-transform: uppercase; line-height: 1.15; margin-bottom: 14px;
 }
-.pill-check { width: 26px; height: 26px; flex: none; fill: none; stroke: var(--on-orange); stroke-width: 3.4; stroke-linecap: round; stroke-linejoin: round; }
+
 
 /* ---------- form controls ---------- */
 label.f { display: block; font-weight: 700; font-size: 16px; color: var(--green); margin: 0 0 6px; }
@@ -345,9 +345,7 @@ details.why p { margin: 6px 0 0; }
   .pc-disclaimer { margin-top: 14pt !important; padding-top: 6pt; border-top: 1pt solid #ccc; font-size: 8.5pt; color: #4a5a52; }
 }
 
-/* =====================================================================
-   PHASE 2
-   ===================================================================== */
+/* PHASE 2 */
 
 /* ---------- living meadow (reacts to process, never to claim quality) ---------- */
 .meadow-cap { background: var(--green); color: var(--cream); padding: 2px 0 6px; }
@@ -361,7 +359,7 @@ details.why p { margin: 6px 0 0; }
 .flower.is-open .bloom { transform: scale(1); }
 .flower.is-open .petals { fill: #c97b3f; }
 .flower.is-open .heart { fill: #f4c27a; }
-.lw-head { transform-box: fill-box; transform-origin: 70% 90%; transition: transform .8s cubic-bezier(.34, 1.4, .64, 1); }
+
 
 /* ---------- micro-interactions ---------- */
 .badge.pop, .step-n.pop { animation: pop .45s cubic-bezier(.34, 1.56, .64, 1); }
@@ -376,14 +374,14 @@ details.why p { margin: 6px 0 0; }
 /* ---------- scenario cards ---------- */
 .scenarios { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); margin-top: 6px; }
 .sc { background: var(--paper); border: 2px solid var(--line); border-radius: 20px; padding: 18px; display: flex; flex-direction: column; gap: 8px; }
-.sc-icon { width: 44px; height: 44px; border-radius: 50%; background: var(--green); display: grid; place-items: center; }
-.sc-icon svg { width: 26px; height: 26px; fill: none; stroke: var(--cream); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+
 .sc h3 { font-size: 20px; font-weight: 800; color: var(--green); }
 .sc p { font-size: 16px; margin: 0; flex: 1; }
 .sc-unit { font-size: 13px; font-weight: 800; text-transform: uppercase; letter-spacing: .06em; color: var(--ink); background: var(--c-unit); border-radius: 99px; padding: 2px 10px; align-self: flex-start; }
 .sc .btn { align-self: flex-start; margin-top: 6px; }
 .sc--own { border-style: dashed; background: transparent; }
-.sc--own .sc-icon { background: var(--orange); }
+
 
 /* ---------- guest's eye view ---------- */
 .guest { display: grid; gap: 18px; }
@@ -457,7 +455,7 @@ details.why p { margin: 6px 0 0; }
   .fl-meadow .flower .bloom { transform: scale(1); }
   .fl-meadow .flower .petals { fill: #c97b3f; }
   .fl-meadow .flower .heart { fill: #f4c27a; }
-  .fl-meadow .m-grass use { animation: none; }
+  
   .fl-h { font-size: 22pt; font-weight: 800; text-transform: uppercase; color: var(--green); line-height: 1; margin: 6mm 0 5mm; letter-spacing: -.01em; }
   .fl-qs { list-style: none; margin: 0; padding: 0; display: grid; gap: 3.2mm; }
   .fl-qs li { display: grid; grid-template-columns: 11mm 1fr; gap: 4mm; align-items: center; font-size: 12.5pt; font-weight: 700; color: var(--green); line-height: 1.25; }
@@ -504,8 +502,8 @@ details.why p { margin: 6px 0 0; }
 .link-expo { font-weight: 700; }
 
 @media (prefers-reduced-motion: reduce) {
-  .m-grass use { animation: none !important; }
-  .flower .bloom, .lw-head { transition: none !important; }
+  
+  .flower .bloom { transition: none !important; }
   .stage.is-reading .stage-timer { animation: none !important; transform: scaleX(0); }
 }
 /* timeline: "today" labels sit below the line so they never collide with the review label */
@@ -515,11 +513,7 @@ details.why p { margin: 6px 0 0; }
 .tl-pt--today b { order: 1; height: auto; margin-top: 30px; }
 .tl-pt--today span { order: 2; }
 
-/* =========================================================
-   Design pass: editorial type, chapter numbers.
-   Motion (GSAP) lives in src/js/motion.js and only runs
-   without prefers-reduced-motion. Everything here works without it.
-   ========================================================= */
+/* Design pass: editorial type, chapter numbers. */
 h1, .title, .lead, .hint, .dns h3 { text-wrap: balance; }
 p, li { text-wrap: pretty; }
 h1 { font-size: clamp(44px, 9.4vw, 96px); letter-spacing: -.035em; line-height: .94; max-width: 11.5em; margin-bottom: 6px; }
@@ -537,7 +531,7 @@ h1 { font-size: clamp(44px, 9.4vw, 96px); letter-spacing: -.035em; line-height: 
 @media (min-width: 960px) {
   .section > .wrap { display: grid; grid-template-columns: 200px minmax(0, 1fr); column-gap: 40px; }
   .section > .wrap > * { grid-column: 2; }
-  .section > .wrap > .pill, .section > .wrap > .perch { justify-self: start; }
+  .section > .wrap > .pill { justify-self: start; }
   .section > .wrap > .chapter { grid-column: 1; grid-row: 1 / span 3; flex-direction: column; align-items: flex-start; position: sticky; top: 84px; align-self: start; }
   .section > .wrap > .chapter .chapter-rule { width: 100%; flex: none; margin: 10px 0 0; }
 }
@@ -553,7 +547,7 @@ h1 { font-size: clamp(44px, 9.4vw, 96px); letter-spacing: -.035em; line-height: 
 /* hand-off to GSAP: switch off the CSS versions it replaces */
 .has-gsap .chip.is-new { animation: none; }
 /* hero words wait for the intro, never longer than the app's safety timeout */
-.split-line { overflow: clip; padding-bottom: .06em; margin-bottom: -.06em; }
+
 
 .flower .bloom.is-anim { transition: none; transform: rotate(calc(var(--r, 0) * 1deg)) scale(var(--s, 1)); }
 
@@ -564,10 +558,7 @@ h1 { font-size: clamp(44px, 9.4vw, 96px); letter-spacing: -.035em; line-height: 
 @media print { .chapter, .scribble { display: none !important; } }
 @media (max-width: 420px) { .chapter-n { -webkit-text-stroke-width: 1.5px; } }
 
-/* =========================================================
-   Pass 2 (UI/UX Pro Max guidance: editorial grid, storytelling,
-   one pinned scene, drop cap, pull quote, hover preset).
-   ========================================================= */
+/* Pass 2 (UI/UX Pro Max guidance: editorial grid, storytelling, */
 
 /* story: one scene, one idea */
 .story { background: var(--paper); border-bottom: 2px solid var(--ink); padding: 72px 0; }
@@ -613,11 +604,7 @@ h1 { font-size: clamp(44px, 9.4vw, 96px); letter-spacing: -.035em; line-height: 
 .sc:hover { box-shadow: inset 0 0 0 1.5px var(--green), 0 10px 24px -14px rgba(26, 77, 66, .45); }
 @media print { .story, .pull { display: none !important; } }
 
-/* =====================================================================
-   V2: the back of the flyer, marked up by a copy editor.
-   See docs/design-note.md. Mobile (390px) first; 12 columns from 960px.
-   Colour roles: cream = paper, green = text and bands, orange = the pen.
-   ===================================================================== */
+/* V2: the back of the flyer, marked up by a copy editor. */
 @font-face {
   font-family: "DM Sans";
   src: url("../../assets/fonts/dm-sans-latin-wght-normal.woff2") format("woff2");
@@ -673,28 +660,27 @@ em { font-style: normal; }
   padding: 6%; display: flex; flex-direction: column; gap: 4%; overflow: hidden;
   box-shadow: 0 0 0 1px rgba(42, 68, 59, .12), 7px 9px 0 rgba(26, 77, 66, .2);
 }
-.sheet--front { left: 2%; top: 7%; rotate: -6deg; }
-.sheet--back { right: 2%; rotate: 4deg; }
+
+
 .sheet span, .sheet b { display: block; }
-.sh-fict { align-self: flex-start; background: var(--green); color: var(--cream); font-size: 12px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; padding: 1px 6px; }
-.sh-kicker { font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: .06em; color: var(--soft); margin-top: 6%; }
-.sh-fact { font-size: clamp(15px, 4.4vw, 20px); font-weight: 800; line-height: 1.05; letter-spacing: -.02em; }
-.sh-pill { align-self: flex-start; background: var(--pen); color: #fff; font-size: 12px; font-weight: 800; text-transform: uppercase; padding: 2px 7px; }
-.sh-lines i, .sh-qs i, .sh-dns i { display: block; height: 5px; background: rgba(42, 68, 59, .22); margin: 4px 0; }
-.sh-lines i:last-child { width: 70%; }
-.sh-meadow { position: absolute; left: 0; bottom: 0; width: 100%; height: 22%; }
-.sh-h { font-size: 12px; font-weight: 800; text-transform: uppercase; line-height: 1.1; color: var(--green); }
-.sh-qs { list-style: none; margin: 0; padding: 0; display: grid; gap: 3px; }
-.sh-qs li { display: grid; grid-template-columns: 16px 1fr; gap: 6px; align-items: center; }
-.sh-qs b { width: 16px; height: 16px; border-radius: 50%; background: var(--orange); color: #fff; font-size: 12px; line-height: 16px; text-align: center; font-weight: 800; }
-.sh-dns { background: var(--green); padding: 5% 7%; }
-.sh-dns b { font-size: 12px; font-weight: 800; text-transform: uppercase; color: var(--cream); }
-.sh-dns i { background: rgba(244, 237, 228, .35); }
-.sh-qr { margin-top: auto; display: flex !important; align-items: center; gap: 8px; }
-.sh-qr-code { width: 30%; aspect-ratio: 1; flex: none; outline: 3px solid var(--ink); outline-offset: -3px;
-  background: conic-gradient(var(--ink) 25%, transparent 0 50%, var(--ink) 0 75%, transparent 0) 0 0 / 25% 25%; }
-.sh-qr-arrow { font-size: 12px; font-weight: 800; color: var(--pen); }
-.sh-qr-arrow::before { content: "← "; color: var(--orange); }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 .flyer-obj figcaption { margin: 14px auto 0; max-width: 22em; font-size: 16px; font-weight: 700; color: var(--pen); text-align: left; display: flex; gap: 8px; }
 .flyer-obj figcaption::before { content: ""; flex: none; width: 28px; height: 2px; margin-top: .7em; background: var(--orange); }
 
@@ -820,11 +806,11 @@ em { font-style: normal; }
 .q6-n { flex: none; width: 34px; height: 34px; border-radius: 50%; background: var(--orange); color: #fff; font-size: 20px; font-weight: 800; display: grid; place-items: center; }
 
 /* ---------- 09 about: green band with the thesis context ---------- */
-.about-cols { display: grid; gap: 22px; margin: 8px 0 28px; }
-.about-block { border-top: 1.5px solid rgba(244, 237, 228, .55); padding-top: 14px; }
-.about-block h3 { font-size: 22px; margin: 0 0 8px; }
-.about-block p { font-size: 17px; }
-@media (min-width: 720px) { .about-cols { grid-template-columns: 1fr 1fr; gap: 24px; } }
+
+
+
+
+
 
 /* ---------- footer: centred on both pages ---------- */
 .footer-bar p { margin: 0 auto; }
@@ -851,8 +837,8 @@ em { font-style: normal; }
 a.btn { display: inline-flex; align-items: center; text-decoration: none; }
 /* flyer: the two sheets overlap less, so the front can be read */
 .sheet { width: 52%; }
-.sheet--front { left: 0; }
-.sheet--back { right: 0; }
+
+
 
 /* story: struck through word by word (the line follows the text, not the gap between lines) */
 .story-weak { background: none; }
@@ -877,20 +863,15 @@ a.btn { display: inline-flex; align-items: center; text-decoration: none; }
   .sc > * { align-self: center; }
 }
 /* flyer back: everything fits on the sheet */
-.sh-qs { gap: 1px; }
-.sh-qs i { margin: 2px 0; }
-.sh-qr-code { width: 22%; }
+
+
+
 /* about: a readable measure */
 .about .wrap > p, .about .pull, .about li { max-width: 40em; }
 .about h3 { text-transform: none; letter-spacing: -.01em; }
-.sh-fact { overflow-wrap: anywhere; hyphens: auto; }
 
-/* =====================================================================
-   V3: match the flyer, fix the v2 bugs, one orange warning band.
-   Background rhythm, one colour per job: cream (read) · green story (read) ·
-   cream (do) · orange "Do not say" (warn) · cream (do) · green claim card
-   (take away) · cream about · green footer.
-   ===================================================================== */
+
+/* V3: match the flyer, fix the v2 bugs, one orange warning band. */
 :root { --marker: #eeaa70; --on-orange: #13251f; }
 
 /* ---------- banner: one line on phones ---------- */
@@ -1041,7 +1022,7 @@ a.btn { display: inline-flex; align-items: center; text-decoration: none; }
 .about a { color: var(--green); }
 .about .pull { border-block-color: var(--ink); }
 .about .pull::before { color: var(--orange); }
-.about-block { border-top: var(--rule); }
+
 .footer-grass { background: transparent; }
 
 @media print { .dont, .split, .try, .qr-dev { display: none !important; } }
@@ -1156,11 +1137,7 @@ a.btn { display: inline-flex; align-items: center; text-decoration: none; }
 .real-note { margin: 4px 0 0; font-size: 16px; font-style: italic; color: var(--soft); }
 .real-rule { max-width: 46em; font-size: 16px; color: var(--soft); }
 
-/* =====================================================================
-   v7: the three parts that still looked like a standard form.
-   The claim is set like the flyer's headline; the six questions are big editorial rows
-   with answers that fill in (a mark as well as a colour); the guest's view is a larger scene.
-   ===================================================================== */
+/* v7: the three parts that still looked like a standard form. */
 #claim {
   font-size: clamp(26px, 3.2vw, 40px); font-weight: 800; line-height: 1.12; letter-spacing: -.02em; color: var(--ink);
   background: transparent; border: 0; border-bottom: 4px solid var(--ink); border-radius: 0; padding: 6px 0 16px; min-height: 190px;
@@ -1194,11 +1171,7 @@ a.btn { display: inline-flex; align-items: center; text-decoration: none; }
 .mock .m-small { font-size: 12px; }
 #claim { font-size: clamp(24px, 2.6vw, 32px); min-height: 250px; field-sizing: content; }
 
-/* =====================================================================
-   v8: calmer. No margin numerals or copy-editor notes, full-width content, flat panels
-   instead of boxes, less-used tools folded away. (Wilder Land taught us: one big picture,
-   little text, a lot of white.)
-   ===================================================================== */
+/* v8: calmer. No margin numerals or copy-editor notes, full-width content, flat panels */
 .chapter, .margin-note { display: none !important; }
 @media (min-width: 960px) { .section > .wrap > *, .section > .wrap > .hint, .section > .wrap > .title { grid-column: 1 / -1; } }
 .card-box, .anat, .result, .bio-note { background: none; box-shadow: none; border-radius: 0; }
@@ -1273,10 +1246,7 @@ a.btn { display: inline-flex; align-items: center; text-decoration: none; }
   .bio-facts ul { font-size: 22px; }
 }
 
-/* =====================================================================
-   v10: the guest's view on real-looking products (drawn): a milk carton, a sandwich with a
-   menu card, a salad bar. The claim sits on the product itself.
-   ===================================================================== */
+/* v10: the guest's view on real-looking products (drawn): a milk carton, a sandwich with a */
 #guest-stage.stage { position: relative; container-type: inline-size; display: block; aspect-ratio: 8 / 5; min-height: 0; padding: 0; overflow: hidden; border-radius: 18px; background: #efe6d6; }
 @media (max-width: 600px) { #guest-stage.stage { aspect-ratio: 1 / 1; } }
 #guest-stage .scene { position: absolute; inset: 0; background: none; }
@@ -1305,10 +1275,7 @@ a.btn { display: inline-flex; align-items: center; text-decoration: none; }
   #guest-stage.stage { aspect-ratio: 1 / 1.08; }
 }
 
-/* =====================================================================
-   v10: one step at a time. A five step bar, "step n of 5" above each step, a big
-   Next button at the end of each. Every step has room to breathe.
-   ===================================================================== */
+/* v10: one step at a time. A five step bar, "step n of 5" above each step, a big */
 .steps .step-n { display: inline-grid !important; }
 .step-label { margin: 0 0 6px; font-size: 16px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--pen); }
 .section[id="scenarios"], .section[id="anatomy"], .section[id="questions"], .section[id="guest"], .section[id="builder"] { padding-block: 72px 56px; }
@@ -1330,3 +1297,38 @@ html { scroll-padding-top: 116px; }
 @media (min-width: 960px) { .guest { grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); } }
 html { scroll-padding-top: 0; }
 .section[id="scenarios"], .section[id="anatomy"], .section[id="questions"], .section[id="guest"], .section[id="builder"] { padding-block: 40px 56px; }
+
+/* v11: easier to use. "How it works" before step 1; in step 2 the gaps are filled right */
+.howto { padding-block: 56px 48px; }
+.howto-list { list-style: none; margin: 18px 0 0; padding: 0; display: grid; gap: 0; counter-reset: none; }
+.howto-list li { display: grid; grid-template-columns: 52px 1fr; gap: 14px; align-items: start; padding: 16px 0; border-top: 2px solid var(--ink); font-size: clamp(18px, 2vw, 22px); font-weight: 700; color: var(--ink); line-height: 1.3; }
+.howto-n { font-size: 40px; line-height: .9; font-weight: 800; color: var(--orange-dark); }
+@media (min-width: 960px) {
+  .howto-list { grid-template-columns: repeat(5, minmax(0, 1fr)); column-gap: 22px; }
+  .howto-list li { grid-template-columns: 1fr; gap: 10px; }
+  .howto-n { font-size: 56px; }
+}
+.fix { margin: 44px 0 0; padding-top: 22px; border-top: 4px solid var(--ink); }
+.fix-title { font-size: clamp(26px, 3vw, 36px); font-weight: 800; letter-spacing: -.02em; margin: 0 0 6px; color: var(--ink); }
+.fix-lead { margin: 0 0 14px; max-width: 46em; font-size: 17px; }
+.fix .fields { margin-top: 10px; }
+@media (min-width: 760px) { .fix .fields { grid-template-columns: 1fr 1fr; } }
+.field.is-gap input { border-color: var(--orange-dark); border-width: 3px; background: #fff7ee; }
+.gap-tag { display: inline-block; margin-left: 6px; padding: 1px 8px; font-size: 13px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; color: var(--on-orange); background: var(--orange); border-radius: 3px; }
+.better { margin: 22px 0 0; padding: 18px 20px; background: #fffdf9; border-left: 6px solid var(--green); box-shadow: 3px 4px 0 rgba(42, 68, 59, .16); }
+.better-h { margin: 0 0 6px; font-size: 14px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--soft); }
+.better-text { margin: 0 0 12px; font-size: clamp(20px, 2.2vw, 26px); font-weight: 800; line-height: 1.25; color: var(--ink); }
+.better .note { margin: 6px 0 0; }
+.next { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; }
+.next-status { font-weight: 700; color: var(--soft); font-size: 17px; }
+.next-status:empty { display: none; }
+.q-all { align-items: center; gap: 12px; margin: 0 0 8px; }
+.result-now { margin: 6px 0 26px; padding: 18px 20px; background: #fffdf9; border-left: 6px solid var(--orange); box-shadow: 3px 4px 0 rgba(42, 68, 59, .16); }
+.result-claim { margin: 4px 0 8px; font-size: clamp(20px, 2.2vw, 26px); font-weight: 800; line-height: 1.25; color: var(--ink); }
+.result-open { margin: 0; font-weight: 700; color: var(--soft); }
+@media print { .howto, .fix .row, .better .row, .q-all { display: none !important; } }
+.better-need { min-height: 1.5em; }
+/* step 5: the take-away pieces side by side, now that the fields live in step 2 */
+#builder .builder { display: block; }
+#builder .outputs { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; align-items: start; }
+#builder .outputs > .warn, #builder .outputs > .unit-note, #builder .outputs > .status { grid-column: 1 / -1; }

@@ -38,7 +38,7 @@
         <span class="try-row"><input type="text" id="try-claim" autocomplete="off" data-i18n-placeholder="hero.tryPh"><button type="submit" class="btn" data-i18n="hero.tryGo">Check</button></span>
       </form>
       <p class="lead" data-i18n="hero.lead">Type your claim and watch it fall apart into its parts.</p>
-      <p class="hero-actions"><a class="btn" href="#anatomy" data-i18n="hero.cta">Check my claim</a> <a class="hero-link" href="#story" data-i18n="hero.how">See how it works</a> <button type="button" class="hero-link hero-demo" id="demo-hero" data-i18n="demo.hero">Watch the 10-second demo</button></p>
+      <p class="hero-actions"><a class="btn" href="#howto" data-i18n="hero.cta">Start the check</a> <button type="button" class="hero-link hero-demo" id="demo-hero" data-i18n="demo.hero">Watch the 10-second demo</button></p>
     </div>
     <figure class="flyer-obj" aria-labelledby="flyer-cap">
       <div class="sheets">
@@ -157,6 +157,21 @@
   </div>
 </section>
 
+<section id="howto" class="section howto" aria-labelledby="howto-h">
+  <div class="wrap">
+    <h2 class="title" id="howto-h" data-i18n="howto.title">Check your claim in five steps</h2>
+    <p class="hint" data-i18n="howto.lead">About five minutes. Nothing you type is stored or sent.</p>
+    <ol class="howto-list">
+      <li><span class="howto-n" aria-hidden="true">1</span><span data-i18n="howto.s1"></span></li>
+      <li><span class="howto-n" aria-hidden="true">2</span><span data-i18n="howto.s2"></span></li>
+      <li><span class="howto-n" aria-hidden="true">3</span><span data-i18n="howto.s3"></span></li>
+      <li><span class="howto-n" aria-hidden="true">4</span><span data-i18n="howto.s4"></span></li>
+      <li><span class="howto-n" aria-hidden="true">5</span><span data-i18n="howto.s5"></span></li>
+    </ol>
+    <p class="next"><a class="btn next-btn" href="#scenarios" data-i18n="howto.start">Start with step 1</a></p>
+  </div>
+</section>
+
 <!-- SCENARIO CARDS -->
 <section id="scenarios" class="section" aria-labelledby="scenarios-h">
   <div class="wrap">
@@ -198,7 +213,32 @@
         <p class="verify-note" data-i18n="anatomy.cannotVerify">This reads the wording only. It cannot check whether the claim is true.</p>
       </div>
     </div>
-    <p class="next"><a class="btn next-btn" href="#questions" data-i18n="flow.next2">Next</a></p>
+    <div class="fix" id="fix" aria-labelledby="fix-h">
+      <h3 class="fix-title" id="fix-h" data-i18n="fix.title">Fill the gaps</h3>
+      <p class="fix-lead" data-i18n="fix.lead">Fill in what is missing.</p>
+      <div class="row">
+      <button type="button" class="btn btn--ghost" id="b-fill" data-i18n="builder.fill">Fill in from my claim</button>
+      <p class="status" id="b-fill-status" role="status"></p>
+    </div>
+      <div class="fields">
+        <div class="field"><label class="f" for="b-amount" data-i18n="builder.amount">Amount</label><input type="text" id="b-amount" data-i18n-placeholder="builder.amountPh" autocomplete="off"></div>
+        <div class="field"><label class="f" for="b-unit" data-i18n="builder.unit">Per</label><select id="b-unit"></select></div>
+        <div class="field"><label class="f" for="b-product" data-i18n="builder.product">Product</label><input type="text" id="b-product" data-i18n-placeholder="builder.productPh" autocomplete="off"></div>
+        <div class="field"><label class="f" for="b-freq" data-i18n="builder.freq">How often</label><select id="b-freq"></select></div>
+        <div class="field full"><label class="f" for="b-purpose" data-i18n="builder.purpose">Goes to</label><input type="text" id="b-purpose" data-i18n-placeholder="builder.purposePh" autocomplete="off"></div>
+        <div class="field"><label class="f" for="b-checker" data-i18n="builder.checker">Who checks it</label><input type="text" id="b-checker" data-i18n-placeholder="builder.checkerPh" autocomplete="off"></div>
+        <div class="field"><label class="f" for="b-where" data-i18n="builder.where">Where to look</label><input type="text" id="b-where" data-i18n-placeholder="builder.wherePh" autocomplete="off"></div>
+        <div class="field full"><label class="f" for="b-limit" data-i18n="builder.limit">What the proof does not show</label><input type="text" id="b-limit" data-i18n-placeholder="builder.limitPh" autocomplete="off"></div>
+      </div>
+      <div class="better" aria-live="polite">
+        <h3 class="better-h" data-i18n="fix.betterTitle">Your better claim</h3>
+        <p class="better-text" id="better-text"></p>
+        <p class="row"><button type="button" class="btn" id="better-use" data-i18n="fix.use">Use this as my new version</button></p>
+        <p class="note better-need" id="better-need"></p>
+        <p class="status" id="better-status" role="status"></p>
+      </div>
+    </div>
+    <p class="next"><span class="next-status" id="next-status-2" aria-live="polite"></span><a class="btn next-btn" href="#questions" data-i18n="flow.next2">Next</a></p>
   </div>
 </section>
 
@@ -211,12 +251,13 @@
     <h2 class="title" id="questions-h" data-i18n="questions.title">Six questions</h2>
     <p class="hint" data-i18n="questions.hint">Answer honestly. “Not sure” counts as something to look at.</p>
     <div class="q-layout">
-      <div id="questions-list" class="q-list"></div>
+      <p class="row q-all"><button type="button" class="btn btn--ghost" id="q-use-all" data-i18n="questions.useAll">Use the page’s suggestions</button><span class="status" id="q-all-status" role="status"></span></p>
+        <div id="questions-list" class="q-list"></div>
       <aside class="q-side">
         <div class="result card-box" id="results" aria-live="polite"></div>
       </aside>
     </div>
-    <p class="next"><a class="btn next-btn" href="#guest" data-i18n="flow.next3">Next</a></p>
+    <p class="next"><span class="next-status" id="next-status-3" aria-live="polite"></span><a class="btn next-btn" href="#guest" data-i18n="flow.next3">Next</a></p>
   </div>
 </section>
 
@@ -265,21 +306,12 @@
     <p class="chapter" aria-hidden="true"><span class="chapter-n">07</span><span class="chapter-rule"></span></p>
     <h2 class="title" id="builder-h" data-i18n="builder.pill">Make it usable</h2>
     <p class="hint" data-i18n="builder.hint">Fill in the facts.</p>
-    <div class="row">
-      <button type="button" class="btn btn--ghost" id="b-fill" data-i18n="builder.fill">Fill in from my claim</button>
-      <p class="status" id="b-fill-status" role="status"></p>
+    <div class="result-now" aria-live="polite">
+      <h3 class="out-h" data-i18n="result.title">Your claim now</h3>
+      <p class="result-claim" id="r-claim"></p>
+      <p class="result-open" id="r-open"></p>
     </div>
     <div class="builder">
-      <div class="fields">
-        <div class="field"><label class="f" for="b-amount" data-i18n="builder.amount">Amount</label><input type="text" id="b-amount" data-i18n-placeholder="builder.amountPh" autocomplete="off"></div>
-        <div class="field"><label class="f" for="b-unit" data-i18n="builder.unit">Per</label><select id="b-unit"></select></div>
-        <div class="field"><label class="f" for="b-product" data-i18n="builder.product">Product</label><input type="text" id="b-product" data-i18n-placeholder="builder.productPh" autocomplete="off"></div>
-        <div class="field"><label class="f" for="b-freq" data-i18n="builder.freq">How often</label><select id="b-freq"></select></div>
-        <div class="field full"><label class="f" for="b-purpose" data-i18n="builder.purpose">Goes to</label><input type="text" id="b-purpose" data-i18n-placeholder="builder.purposePh" autocomplete="off"></div>
-        <div class="field"><label class="f" for="b-checker" data-i18n="builder.checker">Who checks it</label><input type="text" id="b-checker" data-i18n-placeholder="builder.checkerPh" autocomplete="off"></div>
-        <div class="field"><label class="f" for="b-where" data-i18n="builder.where">Where to look</label><input type="text" id="b-where" data-i18n-placeholder="builder.wherePh" autocomplete="off"></div>
-        <div class="field full"><label class="f" for="b-limit" data-i18n="builder.limit">What the proof does not show</label><input type="text" id="b-limit" data-i18n-placeholder="builder.limitPh" autocomplete="off"></div>
-      </div>
       <div class="outputs" aria-live="polite">
         <p class="warn" id="o-warn" hidden></p>
         <div class="out">

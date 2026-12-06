@@ -27,7 +27,7 @@
     "t1": "Is your claim",
     "t2": "ready",
     "t3": "to show guests?",
-    "cta": "Check my claim",
+    "cta": "Start the check",
     "how": "See how it works",
     "flyerCap": "“Try it on your own claim: scan the QR code on the back.” This page is where that code leads.",
     "tryLabel": "Try it with your own claim",
@@ -39,7 +39,7 @@
   },
   "anatomy": {
     "pill": "Your claim",
-    "hint": "Type or paste the sentence you want to show guests. The page picks out the parts as you type.",
+    "hint": "Type or paste your claim. Coloured parts are what a guest could check. “Check this” means the page did not find it.",
     "label": "Your claim",
     "placeholder": "For example: 2 cents of every litre goes to a nature fund for meadow birds.",
     "examples": "Try a fictional example (names and web addresses are made up):",
@@ -120,7 +120,7 @@
   },
   "questions": {
     "title": "Six questions",
-    "hint": "Answer honestly. “Not sure” counts as something to look at.",
+    "hint": "Answer each question honestly. “Not sure” counts as a point to look at.",
     "extraTitle": "Extra for this type of claim",
     "yes": "Yes",
     "no": "No",
@@ -129,7 +129,9 @@
     "tip": "Tip:",
     "suggested": "Suggested from your claim:",
     "use": "Use this",
-    "suggestNote": "A suggestion only. You decide."
+    "suggestNote": "A suggestion only. You decide.",
+    "useAll": "Use the page’s suggestions",
+    "usedAll": "{n} answers filled in from your claim. Check each one: you know the facts, the page does not."
   },
   "q": {
     "what": {
@@ -243,8 +245,8 @@
     "splitHint": "Drag the orange line to the right to see your first version again."
   },
   "builder": {
-    "pill": "Make it usable",
-    "hint": "Fill in the facts. The page writes one sentence for staff and one line for a menu or counter. It never changes the unit for you.",
+    "pill": "Your result",
+    "hint": "Copy the sentence for staff and the line for the menu. Then fill in the claim card, so someone keeps the claim up to date.",
     "fill": "Fill in from my claim",
     "filled": "Empty fields were filled in from your claim. Check them.",
     "nothingToFill": "Nothing to fill in: type a claim at the top first.",
@@ -384,7 +386,7 @@
   },
   "scenarios": {
     "title": "Start from a situation",
-    "hint": "Three fictional situations for caterers, with the right unit already set. Or start with your own claim.",
+    "hint": "Pick the situation that looks most like yours. Or choose “Add my own” to type your own claim.",
     "use": "Use this situation",
     "own": "Add my own",
     "ownText": "Start with an empty claim and your own facts.",
@@ -650,7 +652,7 @@
     "n2": "Your claim",
     "n3": "Questions",
     "n4": "Guest's view",
-    "n5": "Use it",
+    "n5": "Result",
     "l1": "Step 1 of 5",
     "l2": "Step 2 of 5",
     "l3": "Step 3 of 5",
@@ -659,7 +661,37 @@
     "next1": "Next: check your claim →",
     "next2": "Next: six questions →",
     "next3": "Next: how a guest sees it →",
-    "next4": "Next: make it usable →",
-    "next5": "Last: your claim card →"
+    "next4": "Next: your result →",
+    "next5": "Last: keep it up to date →",
+    "st2": "{n} of {total} parts are in your claim",
+    "st3": "{n} of {total} questions answered"
+  },
+  "howto": {
+    "title": "Check your claim in five steps",
+    "lead": "About five minutes. Nothing you type is stored or sent.",
+    "s1": "Pick a situation, or type your own claim.",
+    "s2": "See what is missing and fill it in. You get a better claim.",
+    "s3": "Answer six short questions from the flyer.",
+    "s4": "See how a guest reads it: on a milk carton, a menu or at the salad bar.",
+    "s5": "Take away a sentence for staff, a line for the menu and a claim card.",
+    "start": "Start with step 1 →"
+  },
+  "fix": {
+    "title": "Fill the gaps",
+    "lead": "Fill in what is missing. Fields marked “not in your claim” are the gaps. Your better claim appears below as you type.",
+    "gap": "not in your claim",
+    "betterTitle": "Your better claim",
+    "use": "Use this as my new version",
+    "used": "Saved as your new version. Step 4 and your claim card now use it.",
+    "needMore": "Fill in the amount, “Goes to” and “Who checks it” first."
+  },
+  "result": {
+    "title": "Your claim now",
+    "open": {
+      "one": "1 point still to look at in the wording.",
+      "other": "{n} points still to look at in the wording."
+    },
+    "none": "No points left in the wording. That does not show the claim is true.",
+    "empty": "No claim yet. Go back to step 1."
   }
 }

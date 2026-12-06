@@ -32,15 +32,16 @@ export function sentences(b, rules) {
     unitPer: withProduct(u.per),
     unitLabel: u.label,
     amount: (b.amount || '').trim() || blank,
-    purpose: (b.purpose || '').trim().replace(/[.!]+$/, '') || blank,
+    // "goes to {purpose}": drop a leading "to" / "naar" / "aan" taken from the claim, so it never reads "goes to to"
+    purpose: (b.purpose || '').trim().replace(/[.!]+$/, '').replace(/^(to|naar|aan)\s+/i, '') || blank,
     checker: (b.checker || '').trim() || blank,
     freq,
     freqCap: cap(freq),
     where
   };
-  const staff = cap(fmt(t(where ? 'sentences.staffWhere' : 'sentences.staff'), vars));
-  const menu = cap(fmt(t(where ? 'sentences.menuWhere' : 'sentences.menu'), vars));
-  const fact = cap(fmt(t('sentences.fact'), vars));
+  const staff = cap(t(where ? 'sentences.staffWhere' : 'sentences.staff', vars));
+  const menu = cap(t(where ? 'sentences.menuWhere' : 'sentences.menu', vars));
+  const fact = cap(t('sentences.fact', vars));
   const clash = unitClash(b.amount, b.unit, rules);
   return {
     staff,

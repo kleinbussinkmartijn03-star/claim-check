@@ -27,7 +27,7 @@
     "t1": "Is je claim",
     "t2": "klaar",
     "t3": "voor je gasten?",
-    "cta": "Check mijn claim",
+    "cta": "Start de check",
     "how": "Zo werkt het",
     "flyerCap": "“Probeer het met je eigen claim: scan de QR-code op de achterkant.” Deze pagina is waar die code naartoe leidt.",
     "tryLabel": "Probeer het met je eigen claim",
@@ -39,7 +39,7 @@
   },
   "anatomy": {
     "pill": "Jouw claim",
-    "hint": "Typ of plak de zin die je aan gasten wilt laten zien. De pagina haalt de onderdelen eruit terwijl je typt.",
+    "hint": "Typ of plak je claim. Gekleurde delen kan een gast nagaan. “Controleer dit” betekent dat de pagina het niet vond.",
     "label": "Jouw claim",
     "placeholder": "Bijvoorbeeld: van elke liter gaat 2 cent naar een natuurfonds voor weidevogels.",
     "examples": "Probeer een fictief voorbeeld (namen en webadressen zijn verzonnen):",
@@ -120,7 +120,7 @@
   },
   "questions": {
     "title": "Zes vragen",
-    "hint": "Antwoord eerlijk. “Weet ik niet” telt als iets om naar te kijken.",
+    "hint": "Beantwoord elke vraag eerlijk. “Weet ik niet” telt als punt om naar te kijken.",
     "extraTitle": "Extra bij dit soort claim",
     "yes": "Ja",
     "no": "Nee",
@@ -129,7 +129,9 @@
     "tip": "Tip:",
     "suggested": "Voorstel op basis van je claim:",
     "use": "Neem over",
-    "suggestNote": "Alleen een voorstel. Jij beslist."
+    "suggestNote": "Alleen een voorstel. Jij beslist.",
+    "useAll": "Gebruik de suggesties van de pagina",
+    "usedAll": "{n} antwoorden ingevuld vanuit je claim. Controleer ze allemaal: jij kent de feiten, de pagina niet."
   },
   "q": {
     "what": {
@@ -243,8 +245,8 @@
     "splitHint": "Sleep de oranje lijn naar rechts om je eerste versie weer te zien."
   },
   "builder": {
-    "pill": "Maak het bruikbaar",
-    "hint": "Vul de feiten in. De pagina schrijft één zin voor het personeel en één regel voor de menukaart of balie. De eenheid verandert hij nooit voor je.",
+    "pill": "Je resultaat",
+    "hint": "Kopieer de zin voor personeel en de regel voor de menukaart. Vul daarna de claimkaart in, zodat iemand de claim actueel houdt.",
     "fill": "Invullen vanuit mijn claim",
     "filled": "Lege velden zijn ingevuld vanuit je claim. Kijk ze even na.",
     "nothingToFill": "Niets om in te vullen: typ eerst bovenaan een claim.",
@@ -384,7 +386,7 @@
   },
   "scenarios": {
     "title": "Begin bij een situatie",
-    "hint": "Drie fictieve situaties voor de horeca, met de juiste eenheid al ingevuld. Of begin met je eigen claim.",
+    "hint": "Kies de situatie die het meest op de jouwe lijkt. Of kies “Mijn eigen claim” om je eigen claim te typen.",
     "use": "Gebruik deze situatie",
     "own": "Mijn eigen claim",
     "ownText": "Begin met een lege claim en je eigen feiten.",
@@ -650,7 +652,7 @@
     "n2": "Je claim",
     "n3": "Vragen",
     "n4": "Gast",
-    "n5": "Gebruik",
+    "n5": "Resultaat",
     "l1": "Stap 1 van 5",
     "l2": "Stap 2 van 5",
     "l3": "Stap 3 van 5",
@@ -659,7 +661,37 @@
     "next1": "Volgende: check je claim →",
     "next2": "Volgende: zes vragen →",
     "next3": "Volgende: zo ziet een gast het →",
-    "next4": "Volgende: maak het bruikbaar →",
-    "next5": "Laatste: je claimkaart →"
+    "next4": "Volgende: je resultaat →",
+    "next5": "Laatste: houd het actueel →",
+    "st2": "{n} van {total} onderdelen staan in je claim",
+    "st3": "{n} van {total} vragen beantwoord"
+  },
+  "howto": {
+    "title": "Check je claim in vijf stappen",
+    "lead": "Ongeveer vijf minuten. Niets van wat je typt wordt bewaard of verstuurd.",
+    "s1": "Kies een situatie, of typ je eigen claim.",
+    "s2": "Zie wat er ontbreekt en vul het aan. Je krijgt een betere claim.",
+    "s3": "Beantwoord zes korte vragen van de flyer.",
+    "s4": "Zie hoe een gast het leest: op een pak melk, een menukaart of bij de saladebar.",
+    "s5": "Neem een zin voor personeel, een regel voor de menukaart en een claimkaart mee.",
+    "start": "Begin met stap 1 →"
+  },
+  "fix": {
+    "title": "Vul de gaten in",
+    "lead": "Vul in wat ontbreekt. Velden met “staat niet in je claim” zijn de gaten. Je betere claim verschijnt eronder terwijl je typt.",
+    "gap": "staat niet in je claim",
+    "betterTitle": "Je betere claim",
+    "use": "Gebruik dit als mijn nieuwe versie",
+    "used": "Bewaard als je nieuwe versie. Stap 4 en je claimkaart gebruiken hem nu.",
+    "needMore": "Vul eerst het bedrag, “Gaat naar” en “Wie controleert het” in."
+  },
+  "result": {
+    "title": "Je claim nu",
+    "open": {
+      "one": "Nog 1 punt om naar te kijken in de formulering.",
+      "other": "Nog {n} punten om naar te kijken in de formulering."
+    },
+    "none": "Geen punten meer in de formulering. Dat laat niet zien dat de claim klopt.",
+    "empty": "Nog geen claim. Ga terug naar stap 1."
   }
 }
