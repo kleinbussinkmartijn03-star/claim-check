@@ -1,5 +1,4 @@
-/* Claim Check · styles matching the printed A4 flyer.
-   Colours can be overridden per organisation in data/site.json ("theme"). */
+/* Claim Check · styles matching the printed A4 flyer */
 :root {
   --cream: #f4ede4;
   --paper: #f8f2ea;
@@ -26,7 +25,7 @@
   --b-limit: #866481;
   --b-frequency: #85803c;
   --radius: 999px;
-  --font: "DM Sans", system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -94,8 +93,6 @@ h1 { font-size: clamp(40px, 8.6vw, 76px); line-height: .98; letter-spacing: -.02
 
 /* ---------- sections ---------- */
 .section { padding: 44px 0 10px; }
-.title { font-size: clamp(28px, 5vw, 40px); line-height: 1; letter-spacing: -.01em; font-weight: 800; text-transform: uppercase; color: var(--green); margin-bottom: 12px; }
-.hint { color: var(--soft); font-size: 17px; max-width: 42em; margin-bottom: 16px; }
 .note { font-size: 15px; color: var(--soft); margin: 10px 0 0; }
 .card-box { background: var(--paper); border: 2px solid var(--line); border-radius: 20px; padding: 20px; }
 
@@ -120,18 +117,6 @@ textarea:focus-visible, input:focus-visible, select:focus-visible { border-color
 ::placeholder { color: #66706b; opacity: 1; font-style: italic; }
 
 /* ---------- buttons ---------- */
-.btn {
-  font: inherit; font-weight: 700; font-size: 19px; line-height: 1.2; color: var(--on-orange); background: var(--orange);
-  border: 2px solid var(--orange); border-radius: var(--radius); padding: 10px 22px; min-height: 48px; cursor: pointer;
-  transition: transform .12s ease, background-color .15s ease, box-shadow .12s ease;
-  box-shadow: 0 3px 0 var(--orange-dark);
-}
-.btn:hover { background: var(--orange-dark); border-color: var(--orange-dark); }
-.btn:active { transform: translateY(3px); box-shadow: 0 0 0 var(--orange-dark); }
-.btn--ghost { background: transparent; color: var(--green); border-color: var(--green); box-shadow: 0 3px 0 var(--green); font-size: 17px; }
-.btn--ghost:hover { background: var(--green); color: var(--cream); border-color: var(--green); }
-.btn--ghost:active { box-shadow: 0 0 0 var(--green); }
-.btn--small { font-size: 15px; min-height: 44px; padding: 8px 16px; }
 .row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin: 0 0 16px; }
 .status { margin: 0; color: var(--green); font-weight: 700; font-size: 16px; min-height: 1.4em; }
 
@@ -262,10 +247,8 @@ details.why p { margin: 6px 0 0; }
 .fields { display: grid; gap: 14px; }
 .field.full, .fields .full { grid-column: 1 / -1; }
 .outputs { display: grid; gap: 12px; align-content: start; }
-.out { background: var(--paper); border: 2px solid var(--line); border-radius: 16px; padding: 14px 16px; }
 .out-h { text-transform: uppercase; font-size: 14px; letter-spacing: .06em; font-weight: 800; color: var(--soft); margin-bottom: 6px; }
 .out-text { font-size: 19px; margin-bottom: 10px; overflow-wrap: anywhere; }
-.out--menu { background: #fffdf9; border-style: dashed; border-color: #b7ab95; }
 .menu-line { font-weight: 700; color: var(--green); }
 .unit-note { font-size: 15.5px; color: var(--ink); background: var(--c-unit); border-radius: 12px; padding: 10px 14px; margin: 0; }
 
@@ -347,7 +330,7 @@ details.why p { margin: 6px 0 0; }
 
 /* PHASE 2 */
 
-/* ---------- living meadow (reacts to process, never to claim quality) ---------- */
+/* ---------- living meadow (reacts to process */
 .meadow-cap { background: var(--green); color: var(--cream); padding: 2px 0 6px; }
 .meadow-cap p { margin: 0; font-size: 14px; }
 .meadow-progress { font-weight: 700; min-height: 1.3em; }
@@ -492,8 +475,6 @@ details.why p { margin: 6px 0 0; }
 .expo-type { display: inline-block; font-size: 13px; font-weight: 800; text-transform: uppercase; letter-spacing: .06em; background: var(--green); color: var(--cream); border-radius: 99px; padding: 3px 12px; margin-bottom: 8px; }
 .expo-better { margin: 10px 0 0; }
 .expo .btn { font-size: 21px; min-height: 56px; padding: 12px 28px; }
-.btn--reset { color: #fff; background: var(--green); border-color: var(--green); box-shadow: 0 3px 0 #0f3129; font-size: 19px; }
-.btn--reset:hover { background: #123b32; border-color: #123b32; }
 .expo-note { font-size: 15px; color: var(--soft); margin-top: 18px; }
 .expo-dots { display: flex; gap: 8px; margin: 0 0 14px; list-style: none; padding: 0; }
 .expo-dots li { width: 14px; height: 14px; border-radius: 50%; background: var(--line); }
@@ -506,7 +487,7 @@ details.why p { margin: 6px 0 0; }
   .flower .bloom { transition: none !important; }
   .stage.is-reading .stage-timer { animation: none !important; transform: scaleX(0); }
 }
-/* timeline: "today" labels sit below the line so they never collide with the review label */
+/* timeline */
 .tl-track { height: 128px; }
 .tl-pt--today { top: 31px; }
 .tl-pt--today::after { order: 0; }
@@ -526,7 +507,6 @@ h1 { font-size: clamp(44px, 9.4vw, 96px); letter-spacing: -.035em; line-height: 
 .chapter { display: flex; align-items: flex-end; gap: 16px; margin: 0 0 6px; line-height: .8; }
 .chapter-n { font-size: clamp(64px, 12vw, 132px); font-weight: 800; letter-spacing: -.05em; color: transparent; -webkit-text-stroke: 2px var(--green); font-variant-numeric: tabular-nums; }
 .chapter-rule { flex: 1; height: 2px; background: var(--ink); margin-bottom: 14px; transform-origin: left center; }
-.title { font-size: clamp(30px, 5.6vw, 52px); letter-spacing: -.02em; }
 .section .pill { margin-top: 4px; }
 @media (min-width: 960px) {
   .section > .wrap { display: grid; grid-template-columns: 200px minmax(0, 1fr); column-gap: 40px; }
@@ -546,7 +526,7 @@ h1 { font-size: clamp(44px, 9.4vw, 96px); letter-spacing: -.035em; line-height: 
 
 /* hand-off to GSAP: switch off the CSS versions it replaces */
 .has-gsap .chip.is-new { animation: none; }
-/* hero words wait for the intro, never longer than the app's safety timeout */
+/* hero words wait for the intro */
 
 
 .flower .bloom.is-anim { transition: none; transform: rotate(calc(var(--r, 0) * 1deg)) scale(var(--s, 1)); }
@@ -563,7 +543,7 @@ h1 { font-size: clamp(44px, 9.4vw, 96px); letter-spacing: -.035em; line-height: 
 /* story: one scene, one idea */
 .story { background: var(--paper); border-bottom: 2px solid var(--ink); padding: 72px 0; }
 .story-in { display: grid; gap: 32px; }
-.story-title { font-size: clamp(36px, 6.4vw, 72px); line-height: .95; letter-spacing: -.035em; font-weight: 800; color: var(--ink); margin: 0 0 18px; text-wrap: balance; }
+.story-title { color: var(--ink); margin: 0 0 18px; text-wrap: balance; }
 .story-lead { font-size: 19px; max-width: 30em; margin: 0 0 18px; }
 .story-honest { font-size: 16px; font-weight: 700; color: var(--green); border-left: 4px solid var(--orange); padding-left: 12px; max-width: 28em; margin: 0; }
 .story-stage { background: var(--cream); border-radius: 24px; padding: 26px; box-shadow: inset 0 0 0 1.5px var(--line); }
@@ -575,7 +555,7 @@ h1 { font-size: clamp(44px, 9.4vw, 96px); letter-spacing: -.035em; line-height: 
 .story-flags li { font-size: 16px; padding-left: 26px; position: relative; }
 .story-flags li::before { content: "?"; position: absolute; left: 0; top: 1px; width: 18px; height: 18px; border-radius: 50%; background: var(--orange); color: var(--on-orange); font-size: 12px; font-weight: 800; display: grid; place-items: center; }
 .story-strong { font-size: clamp(18px, 2vw, 21px); line-height: 2.6; margin: 0; }
-/* in the story the part labels sit above each part, like an editor's notes; --lit is animated by motion.js */
+/* in the story the part labels sit above each part */
 .story-strong .chip { position: relative; padding: 3px 7px;
   background: color-mix(in srgb, var(--c) calc(var(--lit, 1) * 100%), transparent);
   box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--bc) calc(var(--lit, 1) * 100%), transparent); }
@@ -599,16 +579,16 @@ h1 { font-size: clamp(44px, 9.4vw, 96px); letter-spacing: -.035em; line-height: 
 .footer { margin-top: 0; }
 .footer-grass { background: var(--green); }
 
-/* scenario cards: a light lift on hover (motion.js adds a small tilt with a pointer) */
+/* scenario cards */
 .sc { transition: box-shadow .25s ease; }
 .sc:hover { box-shadow: inset 0 0 0 1.5px var(--green), 0 10px 24px -14px rgba(26, 77, 66, .45); }
 @media print { .story, .pull { display: none !important; } }
 
 /* V2: the back of the flyer, marked up by a copy editor. */
 @font-face {
-  font-family: "DM Sans";
-  src: url("../../assets/fonts/dm-sans-latin-wght-normal.woff2") format("woff2");
-  font-weight: 100 1000;
+  font-family: "Inter";
+  src: url("../../assets/fonts/inter-latin-wght-normal.woff2") format("woff2");
+  font-weight: 400 800;
   font-style: normal;
   font-display: swap;
 }
@@ -630,8 +610,6 @@ em { font-style: normal; }
 @media (max-width: 420px) { .banner-text { font-size: 12px; } }
 
 /* ---------- flat, printed controls (no pills) ---------- */
-.btn { border-radius: var(--radius); box-shadow: 0 3px 0 var(--orange-dark); }
-.btn--ghost { box-shadow: 0 3px 0 var(--green); }
 .lang { border-radius: var(--radius); }
 .card-box { background: var(--paper); border-radius: 2px; box-shadow: none; border: 0; border-top: 3px solid var(--ink); }
 
@@ -639,7 +617,6 @@ em { font-style: normal; }
 .hero { padding-top: 26px; }
 .hero-grid { display: grid; gap: 30px; }
 .hero h1 {
-  font-size: clamp(54px, 13vw, 124px); line-height: .88; letter-spacing: -.045em; font-weight: 800;
   max-width: none; margin: 0 0 22px; color: var(--ink); text-wrap: balance;
 }
 .pen-word { position: relative; display: inline-block; color: var(--pen-big); white-space: nowrap; }
@@ -702,8 +679,6 @@ em { font-style: normal; }
 
 /* ---------- chapters on a ruled 12-column grid ---------- */
 .section { padding: 56px 0 8px; }
-.title { font-size: clamp(34px, 7vw, 72px); line-height: .95; letter-spacing: -.035em; text-transform: none; color: var(--ink); margin-bottom: 14px; }
-.hint { font-size: 18px; color: var(--soft); max-width: 36em; }
 .chapter-n { -webkit-text-stroke-width: 2px; }
 .section > .wrap { display: flex; flex-direction: column; }
 .section > .wrap > .chapter, .section > .wrap > .title, .section > .wrap > .hint { order: -1; }
@@ -721,13 +696,13 @@ em { font-style: normal; }
   .section > .wrap > .margin-note .mn-arrow { order: 2; margin-left: auto; transform: rotate(-8deg); }
 }
 
-/* ---------- 01 story: a full-bleed green band, the one signature scene ---------- */
+/* ---------- 01 story */
 .story { background: var(--green); color: var(--cream); padding: 52px 0 60px; border: 0; overflow: clip; }
 .story .kicker { color: #d3e2d6; }
 .story .chapter { margin-bottom: 14px; }
 .story .chapter-n { -webkit-text-stroke-color: var(--cream); font-size: clamp(56px, 10vw, 104px); }
 .story .chapter-rule { background: rgba(244, 237, 228, .6); }
-.story-title { color: var(--cream); font-size: clamp(36px, 7vw, 68px); margin-bottom: 14px; }
+.story-title { color: var(--cream); margin-bottom: 14px; }
 .story-lead { color: var(--cream); font-size: 18px; max-width: 28em; margin: 0; }
 .story-stage { background: none; box-shadow: none; padding: 0; border-radius: 0; display: grid; gap: 30px; }
 .story-label { color: #d3e2d6; font-size: 13px; letter-spacing: .1em; margin: 0 0 10px; }
@@ -840,10 +815,10 @@ a.btn { display: inline-flex; align-items: center; text-decoration: none; }
 
 
 
-/* story: struck through word by word (the line follows the text, not the gap between lines) */
+/* story */
 .story-weak { background: none; }
 .story-weak .sw { background: linear-gradient(var(--pen-on-green), var(--pen-on-green)) 0 58% / calc(var(--strike, 1) * 100%) 5px no-repeat; }
-/* pieces are sized to their words, like strips cut from paper, not equal cards */
+/* pieces are sized to their words */
 .piece { flex: none; align-self: flex-start; max-width: 100%; }
 .slot-box { min-height: 0; }
 
@@ -879,12 +854,12 @@ a.btn { display: inline-flex; align-items: center; text-decoration: none; }
 .banner-short { display: none; }
 @media (max-width: 560px) { .banner-long { display: none; } .banner-short { display: inline; } }
 
-/* ---------- hero word: a marker swash behind it, clear of every letter ---------- */
+/* ---------- hero word */
 .pen-word { color: var(--ink); isolation: isolate; padding: 0 .04em; }
 .pen-word .scribble.swash { position: absolute; left: -1%; width: 104%; top: 44%; bottom: auto; height: 60%; z-index: -1; margin: 0; overflow: visible; }
 .swash path, .scribble.swash path { fill: none; stroke: var(--marker); stroke-width: 46; stroke-linecap: round; vector-effect: none; opacity: 1; }
 
-/* ---------- phones: try your own claim right under the headline ---------- */
+/* ---------- phones */
 .try { margin: 0 0 22px; max-width: 34em; }
 .try-label { display: block; font-size: 16px; font-weight: 800; color: var(--ink); margin: 0 0 8px; }
 .try-row { display: flex; gap: 8px; }
@@ -893,7 +868,7 @@ a.btn { display: inline-flex; align-items: center; text-decoration: none; }
 @media (max-width: 959px) { .hero-actions .btn { display: none; } }
 @media (min-width: 960px) { .try { display: none; } }
 
-/* ---------- the real flyer, front and back, on a soft paper shadow ---------- */
+/* ---------- the real flyer */
 .sheets { position: relative; width: min(100%, 420px); aspect-ratio: 1 / .9; margin: 0 auto; }
 .sheet-img {
   position: absolute; top: 0; width: 55%; height: auto; background: #fbf7f0; border-radius: 1px;
@@ -908,7 +883,7 @@ a.btn { display: inline-flex; align-items: center; text-decoration: none; }
 }
 .flyer-obj figcaption { max-width: 21em; text-wrap: balance; }
 
-/* ---------- 01 story: labels above the slots, the scene centred in the screen ---------- */
+/* ---------- 01 story */
 .slot-box { border: 0; padding: 0; gap: 6px; min-height: 0; }
 .slot-name { position: relative; z-index: 3; align-self: flex-start; background: var(--green); padding-right: 4px; }
 .slot-well { position: relative; z-index: 1; display: flex; align-items: flex-start; min-height: 92px; padding: 10px; border: 1.5px dashed rgba(244, 237, 228, .5); }
@@ -918,7 +893,7 @@ a.btn { display: inline-flex; align-items: center; text-decoration: none; }
   .story > .wrap { width: 100%; }
   .story-after { align-self: center; }
 }
-/* short desktop screens (e.g. 1280 x 700): a tighter scene so it fits while pinned */
+/* short desktop screens (e.g */
 @media (min-width: 960px) and (max-height: 820px) {
   .story { padding: 22px 0; }
   .story .chapter { margin-bottom: 6px; }
@@ -935,10 +910,10 @@ a.btn { display: inline-flex; align-items: center; text-decoration: none; }
   .story-strong { font-size: 16px; line-height: 1.6; margin-bottom: 10px; }
 }
 
-/* ---------- "Do not say": the page's warning, the one orange band ---------- */
+/* ---------- "Do not say" */
 .dont { background: var(--orange); color: var(--on-orange); padding: 60px 0 68px; }
 .dont-kicker { font-size: 13px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; margin: 0 0 10px; color: var(--on-orange); }
-.dont-title { font-size: clamp(48px, 11vw, 128px); line-height: .88; letter-spacing: -.045em; font-weight: 800; color: var(--on-orange); margin: 0 0 26px; }
+.dont-title { color: var(--on-orange); margin: 0 0 26px; }
 .dont-list { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--on-orange); }
 .dont-list li { padding: 18px 0; border-bottom: 2px solid var(--on-orange); font-size: clamp(22px, 3.4vw, 38px); font-weight: 800; line-height: 1.18; letter-spacing: -.02em; color: var(--on-orange); }
 .dont-list li { position: relative; }
@@ -954,7 +929,7 @@ a.btn { display: inline-flex; align-items: center; text-decoration: none; }
   .dont-list { grid-column: 5 / -1; grid-row: 1 / span 2; }
 }
 
-/* ---------- before and after: a split with a pen line you can drag ---------- */
+/* ---------- before and after */
 .split { --split: 0%; position: relative; display: grid; margin: 4px 0 8px; border-block: var(--rule); background: var(--paper); }
 .split-pane { grid-area: 1 / 1; padding: 40px 20px 52px 44px; min-height: 150px; }
 .split-pane--before { background: var(--paper); clip-path: inset(0 calc(100% - var(--split)) 0 0); }
@@ -971,7 +946,7 @@ a.btn { display: inline-flex; align-items: center; text-decoration: none; }
 .split-range { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; }
 .split:has(.split-range:focus-visible) { outline: 3px solid var(--orange-dark); outline-offset: 3px; }
 
-/* ---------- claim anatomy: honest wording, the visitor can overrule the rules ---------- */
+/* ---------- claim anatomy */
 .patterns-note { margin: 16px 0 0; font-size: 16px; color: var(--soft); }
 .slot-soft { color: var(--soft); font-size: 16px; }
 .cover-btn {
@@ -989,7 +964,7 @@ a.btn { display: inline-flex; align-items: center; text-decoration: none; }
 .from-flyer p { font-size: 17px; margin: 0 0 10px; }
 .from-flyer b { display: block; font-size: 13px; letter-spacing: .06em; text-transform: uppercase; color: var(--pen); }
 
-/* ---------- 08 claim card: a green band, the card as a label worth taking back ---------- */
+/* ---------- 08 claim card */
 #card { background: var(--green); color: var(--cream); padding-bottom: 64px; margin-top: 56px; }
 #card .title, #card .stored h3, #card .timeline h3 { color: var(--cream); }
 #card .timeline h3 { color: var(--ink); }
@@ -1042,7 +1017,7 @@ a.btn { display: inline-flex; align-items: center; text-decoration: none; }
   .sheets:hover .sheet-img--back { rotate: 6deg; translate: 14px -6px; }
 }
 @media (prefers-reduced-motion: reduce) { .sheet-img { transition: none; } }
-/* situations: one quiet action per row, so three rows do not read as three adverts */
+/* situations */
 #scenarios .btn { background: transparent; color: var(--ink); border: 0; border-bottom: 3px solid var(--orange); border-radius: 0; box-shadow: none; padding-inline: 2px; }
 #scenarios .btn:hover { background: transparent; border-bottom-color: var(--ink); }
 @media (min-width: 960px) { .meadow { margin-top: -62px; } .hero-grid { position: relative; z-index: 1; } }
@@ -1101,7 +1076,7 @@ a.btn { display: inline-flex; align-items: center; text-decoration: none; }
   body.real-body .banner { position: static; }
 }
 
-/* ---------- printed flyer, matched to the real sheet: cream, green, orange, the painted meadow ---------- */
+/* ---------- printed flyer */
 @media print {
   .fl-page { padding: 10mm 14mm 0; }
   .fl-fict { margin: 0; text-transform: none; font-size: 10pt; }
@@ -1171,7 +1146,7 @@ a.btn { display: inline-flex; align-items: center; text-decoration: none; }
 .mock .m-small { font-size: 12px; }
 #claim { font-size: clamp(24px, 2.6vw, 32px); min-height: 250px; field-sizing: content; }
 
-/* v8: calmer. No margin numerals or copy-editor notes, full-width content, flat panels */
+/* v8 */
 .chapter, .margin-note { display: none !important; }
 @media (min-width: 960px) { .section > .wrap > *, .section > .wrap > .hint, .section > .wrap > .title { grid-column: 1 / -1; } }
 .card-box, .anat, .result, .bio-note { background: none; box-shadow: none; border-radius: 0; }
@@ -1182,13 +1157,13 @@ a.btn { display: inline-flex; align-items: center; text-decoration: none; }
 .more > summary::after { content: "+"; font-size: 34px; line-height: .9; color: var(--orange-dark); }
 .more[open] > summary::after { content: "\2212"; }
 .more > summary:focus-visible { outline: 3px solid var(--orange-dark); outline-offset: -3px; }
-/* on the green claim-card band the timeline stays a paper panel (text on green would not read) */
+/* on the green claim-card band the timeline stays a paper panel (text on */
 #card .card-box, #card .timeline { background: var(--paper); padding: 20px; border-top: 0; border-radius: 4px; }
 .section { scroll-margin-top: 64px; }
 
-/* ---------- same field, two futures: one big drawing, little text ---------- */
+/* ---------- same field */
 .bio-sec { padding: 56px 0 40px; background: var(--cream); }
-.bio-title { font-size: clamp(40px, 7vw, 92px); line-height: .95; letter-spacing: -.04em; font-weight: 800; color: var(--ink); margin: 0 0 28px; max-width: 14em; text-wrap: balance; }
+.bio-title { color: var(--ink); margin: 0 0 28px; max-width: 14em; text-wrap: balance; }
 .bio { --split: 100%; position: relative; margin: 0; aspect-ratio: 12 / 7; max-height: 76vh; width: 100%; overflow: hidden; background: #e9efd8;
   border-radius: 34px 46px 30px 52px / 40px 30px 46px 34px; box-shadow: 0 1px 0 rgba(26, 40, 30, .2), 0 24px 40px -22px rgba(26, 40, 30, .45); touch-action: pan-y; }
 .bio-layer { position: absolute; inset: 0; }
@@ -1205,12 +1180,12 @@ a.btn { display: inline-flex; align-items: center; text-decoration: none; }
 @media (max-width: 600px) { .bio { aspect-ratio: 4 / 5; } .bio-grip { width: 56px; height: 56px; margin: -28px 0 0 -28px; } .bio-tag { bottom: 12px; padding: 4px 10px; } .bio-tag--left { left: 10px; } .bio-tag--right { right: 10px; } }
 @media print { .bio-sec { display: none; } }
 .bio-sec { padding: 40px 0 32px; }
-.bio-title { font-size: clamp(36px, 5.6vw, 72px); margin-bottom: 22px; }
+.bio-title { margin-bottom: 22px; }
 .bio { aspect-ratio: 2 / 1; max-height: 64vh; }
 @media (max-width: 600px) { .bio { aspect-ratio: 4 / 5; max-height: none; } }
 @media (max-width: 600px) { .bio-tag { font-size: 15px; } .bio-tag--left { bottom: 60px; } }
 
-/* found parts as little paper pieces, like in the story: the same idea, now on your own claim */
+/* found parts as little paper pieces */
 .slot.is-found .slot-text, .slot.is-manual .slot-tip:first-of-type { display: inline-block; background: #fffdf9; padding: 6px 12px; border-left: 5px solid var(--soft); box-shadow: 3px 4px 0 rgba(42, 68, 59, .18); rotate: -.7deg; }
 .slot:nth-child(even).is-found .slot-text { rotate: .6deg; }
 .slot--amount .slot-text { border-left-color: var(--b-amount); } .slot--unit .slot-text { border-left-color: var(--b-unit); }
@@ -1232,7 +1207,7 @@ a.btn { display: inline-flex; align-items: center; text-decoration: none; }
 .bio-facts li { margin: 0 0 6px; }
 .bio-credit { margin: 0; font-size: 16px; color: var(--soft); }
 .bio-credit a { color: var(--green); font-weight: 700; }
-/* the Naturalis drawings keep their own proportions; a slight zoom trims the torn white paper edge */
+/* the Naturalis drawings keep their own proportions */
 .bio[data-slide="dairy"] { aspect-ratio: 1395 / 1210; width: min(100%, calc(62vh * 1.153)); margin-inline: auto; max-height: none; }
 .bio-layer img { transform: scale(1.06); transform-origin: left bottom; }
 @media (max-width: 600px) { .bio[data-slide="dairy"] { width: 100%; } }
@@ -1246,7 +1221,7 @@ a.btn { display: inline-flex; align-items: center; text-decoration: none; }
   .bio-facts ul { font-size: 22px; }
 }
 
-/* v10: the guest's view on real-looking products (drawn): a milk carton, a sandwich with a */
+/* v10 */
 #guest-stage.stage { position: relative; container-type: inline-size; display: block; aspect-ratio: 8 / 5; min-height: 0; padding: 0; overflow: hidden; border-radius: 18px; background: #efe6d6; }
 @media (max-width: 600px) { #guest-stage.stage { aspect-ratio: 1 / 1; } }
 #guest-stage .scene { position: absolute; inset: 0; background: none; }
@@ -1275,7 +1250,7 @@ a.btn { display: inline-flex; align-items: center; text-decoration: none; }
   #guest-stage.stage { aspect-ratio: 1 / 1.08; }
 }
 
-/* v10: one step at a time. A five step bar, "step n of 5" above each step, a big */
+/* v10 */
 .steps .step-n { display: inline-grid !important; }
 .step-label { margin: 0 0 6px; font-size: 16px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--pen); }
 .section[id="scenarios"], .section[id="anatomy"], .section[id="questions"], .section[id="guest"], .section[id="builder"] { padding-block: 72px 56px; }
@@ -1298,15 +1273,12 @@ html { scroll-padding-top: 116px; }
 html { scroll-padding-top: 0; }
 .section[id="scenarios"], .section[id="anatomy"], .section[id="questions"], .section[id="guest"], .section[id="builder"] { padding-block: 40px 56px; }
 
-/* v11: easier to use. "How it works" before step 1; in step 2 the gaps are filled right */
-.howto { padding-block: 56px 48px; }
+/* v11 */
 .howto-list { list-style: none; margin: 18px 0 0; padding: 0; display: grid; gap: 0; counter-reset: none; }
 .howto-list li { display: grid; grid-template-columns: 52px 1fr; gap: 14px; align-items: start; padding: 16px 0; border-top: 2px solid var(--ink); font-size: clamp(18px, 2vw, 22px); font-weight: 700; color: var(--ink); line-height: 1.3; }
-.howto-n { font-size: 40px; line-height: .9; font-weight: 800; color: var(--orange-dark); }
 @media (min-width: 960px) {
   .howto-list { grid-template-columns: repeat(5, minmax(0, 1fr)); column-gap: 22px; }
   .howto-list li { grid-template-columns: 1fr; gap: 10px; }
-  .howto-n { font-size: 56px; }
 }
 .fix { margin: 44px 0 0; padding-top: 22px; border-top: 4px solid var(--ink); }
 .fix-title { font-size: clamp(26px, 3vw, 36px); font-weight: 800; letter-spacing: -.02em; margin: 0 0 6px; color: var(--ink); }
@@ -1328,7 +1300,94 @@ html { scroll-padding-top: 0; }
 .result-open { margin: 0; font-weight: 700; color: var(--soft); }
 @media print { .howto, .fix .row, .better .row, .q-all { display: none !important; } }
 .better-need { min-height: 1.5em; }
-/* step 5: the take-away pieces side by side, now that the fields live in step 2 */
+/* step 5 */
 #builder .builder { display: block; }
 #builder .outputs { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; align-items: start; }
 #builder .outputs > .warn, #builder .outputs > .unit-note, #builder .outputs > .status { grid-column: 1 / -1; }
+
+/* v12 design system (docs/design-system.md) */
+:root {
+  --t-label: 14px; --t-small: 16px; --t-body: 18px; --t-lead: 22px; --t-h3: 28px;
+  --t-h2: clamp(40px, 5.2vw, 64px); --t-h1: clamp(52px, 9vw, 112px);
+  --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px; --s-5: 24px; --s-6: 32px; --s-7: 48px; --s-8: 64px; --s-9: 96px;
+  --c-ink: #2a443b; --c-green: #1a4d42; --c-cream: #f4ede4; --c-paper: #fffdf9; --c-orange: #c97b3f; --c-on-orange: #13251f; --c-soft: #506956; --c-rule: #2a443b;
+  --r-ui: 4px; --shadow-paper: 3px 4px 0 rgba(42, 68, 59, .16);
+}
+/* sample: "Check your claim in five steps" */
+#howto { padding-block: var(--s-9); }
+#howto .title { font-size: var(--t-h2); line-height: 1.02; letter-spacing: -.035em; margin: 0 0 var(--s-4); max-width: 14em; }
+#howto .hint { font-size: var(--t-lead); line-height: 1.4; color: var(--c-soft); margin: 0 0 var(--s-6); max-width: 32em; }
+#howto .howto-list { margin: 0; border-bottom: 2px solid var(--c-rule); }
+#howto .howto-list li { border-top: 2px solid var(--c-rule); padding: var(--s-5) 0; font-size: var(--t-body); font-weight: 700; line-height: 1.4; gap: var(--s-4); }
+#howto .howto-n { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--c-orange); color: var(--c-on-orange); font-size: 20px; line-height: 1; }
+#howto .next { margin-top: var(--s-7); }
+#howto .next-btn { min-height: 56px; padding: 0 var(--s-6); display: inline-flex; align-items: center; border-radius: var(--r-ui); font-size: var(--t-body); font-weight: 800; box-shadow: none; border: 0; background: var(--c-orange); color: var(--c-on-orange); transition: background-color .15s ease, transform .1s ease; }
+#howto .next-btn:hover { background: #b96d33; }
+#howto .next-btn:active { transform: translateY(1px); }
+#howto .next-btn:focus-visible { outline: 3px solid var(--orange-dark); outline-offset: 3px; }
+@media (min-width: 960px) {
+  #howto .howto-list { border-bottom: 0; column-gap: var(--s-6); }
+  #howto .howto-list li { padding: var(--s-5) 0 var(--s-6); }
+}
+@media (max-width: 600px) {
+  #howto { padding-block: var(--s-8); }
+  #howto .howto-list li { grid-template-columns: 40px 1fr; align-items: center; }
+}
+#howto .howto-list li { align-content: start; }
+
+/* v12 design system */
+:root { --font-display: var(--font); }
+.hero h1, .title, .bio-title, .story-title, .dont-title { font-family: var(--font-display); font-weight: 750; letter-spacing: -.038em; text-transform: none; }
+.title { font-size: clamp(38px, 4.8vw, 60px); line-height: 1.02; color: var(--c-ink); margin: 0 0 var(--s-4); max-width: 16em; text-wrap: balance; }
+.hint { font-size: 20px; line-height: 1.45; color: var(--c-soft); max-width: 34em; margin: 0 0 var(--s-6); }
+.hero h1 { font-size: clamp(48px, 8vw, 104px); line-height: .98; letter-spacing: -.045em; }
+.bio-title { font-size: clamp(38px, 5.2vw, 68px); line-height: 1.02; }
+.story-title { font-size: clamp(38px, 5.2vw, 64px); line-height: 1.02; }
+.dont-title { font-size: clamp(52px, 9vw, 120px); line-height: .94; letter-spacing: -.05em; }
+#howto .title { font-size: clamp(38px, 4.8vw, 60px); letter-spacing: -.038em; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--s-2); min-height: 48px; padding: 0 var(--s-5); font: inherit; font-size: var(--t-body); font-weight: 800; line-height: 1.2; text-align: center; text-decoration: none; cursor: pointer;
+  color: var(--c-on-orange); background: var(--c-orange); border: 2px solid var(--c-orange); border-radius: var(--r-ui); box-shadow: none; transition: background-color .15s ease, border-color .15s ease, color .15s ease, transform .1s ease; }
+.btn:hover { background: #b96d33; border-color: #b96d33; }
+.btn:active { transform: translateY(1px); }
+.btn:focus-visible { outline: 3px solid var(--orange-dark); outline-offset: 3px; }
+.btn:disabled { opacity: .5; cursor: not-allowed; transform: none; }
+.btn--ghost { color: var(--c-ink); background: transparent; border-color: var(--c-ink); }
+.btn--ghost:hover { color: var(--c-cream); background: var(--c-ink); border-color: var(--c-ink); }
+.btn--small { min-height: 44px; padding: 0 var(--s-4); font-size: var(--t-small); }
+.btn--reset { color: #fff; background: var(--c-green); border-color: var(--c-green); }
+.btn--reset:hover { background: #123b32; border-color: #123b32; }
+#card .btn--ghost { color: var(--c-cream); border-color: var(--c-cream); box-shadow: none; }
+#card .btn--ghost:hover { color: var(--c-green); background: var(--c-cream); }
+.out { background: transparent; border: 0; border-top: 2px solid var(--c-rule); border-radius: 0; padding: var(--s-4) 0 0; }
+textarea, input[type="text"], input[type="date"], select { border-radius: var(--r-ui); }
+#guest-stage.stage, .seg label, .bio-tab, .type-btn, .demo-btn, .cover-btn { border-radius: var(--r-ui); }
+.section { padding-block: var(--s-9); }
+@media (max-width: 600px) { .section { padding-block: var(--s-8); } }
+#card .claim-label { padding-top: 44px; }
+.slot.is-unclear::before { background: repeating-linear-gradient(to bottom, var(--c-orange) 0 6px, transparent 6px 10px); }
+.slot.is-unclear .slot-state { color: var(--pen); font-weight: 700; }
+.result-cols { display: grid; gap: var(--s-5); margin-top: var(--s-5); padding-top: var(--s-4); border-top: 1px solid var(--line); }
+@media (min-width: 760px) { .result-cols { grid-template-columns: 1fr 1fr; } }
+.result-cols h4 { margin: 0 0 var(--s-2); font-size: var(--t-label); font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--c-soft); }
+.result-cols ul { margin: 0; padding-left: 20px; font-size: var(--t-small); }
+.result-cols li { margin: 0 0 var(--s-1); }
+.q-kicker { order: -2; margin: 0 0 var(--s-2); }
+
+/* v13 type: Inter throughout (as on the Naturalis info cards). Three weights in use:
+   400 text, 600 interface, 750 headings. Small labels are 700, never 800. */
+html { font-feature-settings: "cv11" 1, "ss01" 1; text-rendering: optimizeLegibility; -webkit-font-smoothing: antialiased; }
+body { font-weight: 400; line-height: 1.55; }
+p, li { text-wrap: pretty; }
+h2, h3, h4 { letter-spacing: -.02em; }
+.kicker, .step-label, .q-kicker, .slot-label, .out-h, .better-h, .result-cols h4, .bio-facts h3, .split-tag, .stage-tag,
+.dont-kicker, .story-label, .sc-unit, .gap-tag, .chip-tag, .ex-label, .slots-title, .notes-title, .claim-tab, .real-row h2 { font-weight: 700; letter-spacing: .07em; }
+.btn, .next-btn, .bio-tab, .demo-btn, .type-btn, .hero-link, .hero-demo { font-weight: 650; letter-spacing: -.005em; }
+label.f, .seg label, .cover-btn, .guest-formats legend { font-weight: 600; }
+.q-text, .fix-title, .out-text.menu-line, .result-claim, .better-text, .sc h3, .dont-list li, .story-weak { font-weight: 700; letter-spacing: -.02em; }
+.hint, .fix-lead, .bio-note, .bio-facts ul { font-weight: 400; }
+.dont-list li { font-weight: 650; }
+.hero .lead { font-size: clamp(18px, 1.8vw, 21px); line-height: 1.5; }
+#claim { font-weight: 650; letter-spacing: -.02em; }
+.howto-list li { font-weight: 600; }
+.step-n, .howto-n, .badge, .fl-badge, .q6-n { font-variant-numeric: tabular-nums; }
+.q-layout > .q-all { grid-column: 1 / -1; }

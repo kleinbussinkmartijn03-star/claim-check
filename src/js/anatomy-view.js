@@ -60,8 +60,11 @@ export function slots(res, type, opts = {}) {
     const info = res.parts[part];
     const manual = Boolean(info.manual);
     const found = info.found;
-    const li = el('li', { class: `slot slot--${part}${found ? ' is-found' : ' is-missing'}${manual ? ' is-manual' : ''}${optional.has(part) ? ' is-optional' : ''}` });
-    const state = manual ? t('anatomy.covered') : found ? t('anatomy.found') : (optional.has(part) ? t('anatomy.optional') : t('anatomy.missing'));
+    // a checker that is found but has no name, is the seller itself, or has no place to look:
+    // it is in the wording, but a guest still cannot check it
+    const unclear = found && !manual && part === 'checker' && (info.self || !info.named || !res.parts.where.found);
+    const li = el('li', { class: `slot slot--${part}${found ? ' is-found' : ' is-missing'}${unclear ? ' is-unclear' : ''}${manual ? ' is-manual' : ''}${optional.has(part) ? ' is-optional' : ''}` });
+    const state = manual ? t('anatomy.covered') : unclear ? t('anatomy.unclear') : found ? t('anatomy.found') : (optional.has(part) ? t('anatomy.optional') : t('anatomy.missing'));
     li.append(el('span', { class: 'slot-head' },
       el('span', { class: 'slot-label' }, t(`parts.${part}.label`)),
       el('span', { class: 'slot-state' }, state)));

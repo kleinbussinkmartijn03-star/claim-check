@@ -28,7 +28,6 @@
     "t2": "ready",
     "t3": "to show guests?",
     "cta": "Start the check",
-    "how": "See how it works",
     "flyerCap": "“Try it on your own claim: scan the QR code on the back.” This page is where that code leads.",
     "tryLabel": "Try it with your own claim",
     "tryPh": "Paste or type your claim",
@@ -63,7 +62,8 @@
     "uncover": "Undo",
     "patterns": "These checks are word patterns. They will miss things and flag things that are fine.",
     "softNote": "Not counted as a point to fix: the patterns for this part are not reliable enough.",
-    "fictionalAddr": "(fictional address)"
+    "fictionalAddr": "(fictional address)",
+    "unclear": "found, but a guest cannot check it"
   },
   "parts": {
     "amount": {
@@ -135,7 +135,7 @@
   },
   "q": {
     "what": {
-      "q": "Is it clear what was done and how much?",
+      "q": "Is it clear what was done, and how much per unit sold?",
       "why": "Guests trust a specific fact more than a general promise.",
       "tip": "Add the amount and what it is for, for example “2 cents per litre to a nest fund”."
     },
@@ -219,7 +219,7 @@
   "dns": {
     "title": "Do not say",
     "items": [
-      "“Good for nature” with nothing behind it.",
+      "“Good for nature” or a story with no proof.",
       "“Independent” if it is not.",
       "A well-known name as the checker if that organisation does not do the check.",
       "That nature improved, if only the amount is proven."
@@ -367,13 +367,7 @@
       "The rules and questions come from interviews, a small survey and a simulated panel (Het Volksportret), and are not validated.",
       "Not tested with consumers: nothing here shows that guests trust a claim more."
     ],
-    "privacyTitle": "Privacy",
-    "pull": "A count of yes answers is itself a claim. That is why this page shows points to fix, never a score.",
-    "whyTitle": "Why six questions",
-    "why": "The six questions come from interviews, a small survey and a simulated panel built with Het Volksportret.",
-    "whyNot": "They have not been validated, and they have not been tested with real guests.",
-    "forTitle": "Who it is for",
-    "for": "For a retailer or caterer who has to explain a claim to staff and guests."
+    "pull": "A count of yes answers is itself a claim. That is why this page shows points to fix, never a score."
   },
   "footer": "Fictional: the organisation, farmer and figures are illustrative. Based on interviews and a simulated panel (Het Volksportret). Not yet tested with consumers. Nothing you type is sent or stored on a server.",
   "meadow": {
@@ -431,15 +425,16 @@
     "staffLine": "For every litre, 2 cents goes to a fund that helps farmers mark meadow-bird nests, and an independent organisation, separate from the fund, checks it and reports every year.",
     "menuLine": "Made with milk from a programme that gives 2 cents per litre to a meadow-bird nest fund, checked yearly by an independent organisation, separate from the fund.",
     "footer": "Fictional: the organisation, farmer and figures are illustrative. Based on interviews and a simulated panel (Het Volksportret). Not yet tested with consumers.",
-    "storyLine": "The fund pays farmers like {farmer} to mark nests, so the mower drives around them.",
+    "storyLine": "Story: the fund pays farmers like {farmer} to mark nests, so the mower drives around them.",
     "fromFlyer": "On the printed flyer",
     "staffLabel": "For staff",
     "menuLabel": "On a menu",
     "qrLine": "Try it on your own claim: scan the QR code on the back.",
     "onMenu": "On a menu:",
-    "scan": "Scan: check your own claim",
+    "scan": "Scan to check your own claim",
     "report": "Read the report:",
-    "reportPh": "[link]"
+    "reportPh": "[link]",
+    "backKicker": "Prove it first, then write the claim"
   },
   "timeline": {
     "title": "Claim timeline",
@@ -545,13 +540,6 @@
       ]
     ],
     "fictionalAddr": "{domain}/nests is a made-up address on the reserved .example domain. It does not exist."
-  },
-  "notes": {
-    "anatomy": "Each coloured part is something a guest could check.",
-    "questions": "The six questions from the back of the flyer.",
-    "compare": "Your first version stays on the left, so you can see what changed.",
-    "guest": "In this simulation, big text is read first and small print last.",
-    "card": "A claim without an owner goes out of date."
   },
   "bannerShort": "Fictional example",
   "dont": {
@@ -692,6 +680,8 @@
       "other": "{n} points still to look at in the wording."
     },
     "none": "No points left in the wording. That does not show the claim is true.",
-    "empty": "No claim yet. Go back to step 1."
+    "empty": "No claim yet. Go back to step 1.",
+    "strongTitle": "In your claim",
+    "attnTitle": "Still to look at"
   }
 }

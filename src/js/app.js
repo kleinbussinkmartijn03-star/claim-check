@@ -8,7 +8,7 @@ import { $, $$, el, loadJSON, debounce, download, copyText, flash } from './util
 import { loadLocale, t, tn, applyDom, setGlobals, fill } from './i18n.js';
 import { state, load, save, UNITS, FREQS, TYPES, FORMATS } from './state.js';
 import { analyse, suggest } from './anatomy.js';
-import { annotated, slots, notes, statusLine } from './anatomy-view.js';
+import { annotated, slots, notes, statusLine, issueText } from './anatomy-view.js';
 import { questionList, renderQuestions, renderSuggestions, renderResults } from './questions.js';
 import { renderPointsFixed } from './compare.js';
 import { sentences, fillFromAnalysis } from './builder.js';
@@ -366,8 +366,17 @@ function renderResult() {
   const now = state.improved !== null && state.improved.trim() ? state.improved : state.claim;
   $('#r-claim').textContent = now.trim() ? now : t('result.empty');
   const res = cardAnalysis() || analysis;
+  const strong = $('#r-strong');
+  const attn = $('#r-attn');
+  strong.textContent = '';
+  attn.textContent = '';
+  $('#r-cols').hidden = !res || !res.text.trim();
   if (!res || !res.text.trim()) { $('#r-open').textContent = ''; return; }
   $('#r-open').textContent = res.issues.length ? tn('result.open', res.issues.length) : t('result.none');
+  for (const part of typeCfg().parts) if (res.parts[part].found) strong.append(el('li', {}, t(`parts.${part}.label`)));
+  if (!strong.children.length) strong.append(el('li', { class: 'note' }, '—'));
+  for (const i of res.issues) attn.append(el('li', {}, issueText(i)));
+  if (!attn.children.length) attn.append(el('li', { class: 'note' }, '—'));
 }
 
 function renderBuilder() {

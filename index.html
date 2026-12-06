@@ -10,7 +10,7 @@
 <meta name="theme-color" content="#1a4d42">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="preload" href="assets/fonts/dm-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="src/css/main.css">
 <link rel="modulepreload" href="src/js/app.js">
 <script type="module" src="src/js/app.js"></script>
@@ -128,7 +128,6 @@
 <section id="story" class="story" aria-labelledby="story-h">
   <div class="wrap story-in">
     <div class="story-copy">
-      <p class="chapter" aria-hidden="true"><span class="chapter-n">01</span><span class="chapter-rule"></span></p>
       <p class="kicker" data-i18n="story.kicker">Same milk, two sentences</p>
       <h2 class="story-title" id="story-h" data-i18n="story.title">Watch a claim fall apart</h2>
       <p class="story-lead" data-i18n="story.lead">Guests cannot check “good for nature”.</p>
@@ -176,7 +175,6 @@
 <section id="scenarios" class="section" aria-labelledby="scenarios-h">
   <div class="wrap">
     <p class="step-label" data-i18n="flow.l1">Step 1 of 5</p>
-    <p class="chapter" aria-hidden="true"><span class="chapter-n">02</span><span class="chapter-rule"></span></p>
     <h2 class="title" id="scenarios-h" data-i18n="scenarios.title">Start from a situation</h2>
     <p class="hint" data-i18n="scenarios.hint">Three fictional situations for caterers.</p>
     <div class="scenarios" id="scenario-list"></div>
@@ -189,8 +187,6 @@
 <section id="anatomy" class="section" aria-labelledby="anatomy-h">
   <div class="wrap">
     <p class="step-label" data-i18n="flow.l2">Step 2 of 5</p>
-    <p class="chapter" aria-hidden="true"><span class="chapter-n">03</span><span class="chapter-rule"></span></p>
-    <p class="margin-note"><svg class="mn-arrow" viewBox="0 0 60 40" aria-hidden="true" focusable="false"><path d="M4 6 C 20 4 40 12 50 30"/><path d="M40 28 L51 32 L53 20"/></svg><span data-i18n="notes.anatomy"></span></p>
     <h2 class="title" id="anatomy-h" data-i18n="anatomy.pill">Your claim</h2>
     <p class="hint" data-i18n="anatomy.hint">Type or paste the sentence you want to show guests.</p>
     <div class="claim-grid">
@@ -246,8 +242,7 @@
 <section id="questions" class="section" aria-labelledby="questions-h">
   <div class="wrap">
     <p class="step-label" data-i18n="flow.l3">Step 3 of 5</p>
-    <p class="chapter" aria-hidden="true"><span class="chapter-n">04</span><span class="chapter-rule"></span></p>
-    <p class="margin-note"><svg class="mn-arrow" viewBox="0 0 60 40" aria-hidden="true" focusable="false"><path d="M4 6 C 20 4 40 12 50 30"/><path d="M40 28 L51 32 L53 20"/></svg><span data-i18n="notes.questions"></span></p>
+    <p class="kicker q-kicker" data-i18n="flyer.backKicker">Prove it first, then write the claim</p>
     <h2 class="title" id="questions-h" data-i18n="questions.title">Six questions</h2>
     <p class="hint" data-i18n="questions.hint">Answer honestly. “Not sure” counts as something to look at.</p>
     <div class="q-layout">
@@ -275,8 +270,6 @@
 <section id="guest" class="section" aria-labelledby="guest-h">
   <div class="wrap">
     <p class="step-label" data-i18n="flow.l4">Step 4 of 5</p>
-    <p class="chapter" aria-hidden="true"><span class="chapter-n">06</span><span class="chapter-rule"></span></p>
-    <p class="margin-note"><svg class="mn-arrow" viewBox="0 0 60 40" aria-hidden="true" focusable="false"><path d="M4 6 C 20 4 40 12 50 30"/><path d="M40 28 L51 32 L53 20"/></svg><span data-i18n="notes.guest"></span></p>
     <h2 class="title" id="guest-h" data-i18n="guest.title">Guest's eye view</h2>
     <p class="hint" data-i18n="guest.hint">See your claim the way a hurried guest does.</p>
     <div class="guest">
@@ -303,13 +296,16 @@
 <section id="builder" class="section" aria-labelledby="builder-h">
   <div class="wrap">
     <p class="step-label" data-i18n="flow.l5">Step 5 of 5</p>
-    <p class="chapter" aria-hidden="true"><span class="chapter-n">07</span><span class="chapter-rule"></span></p>
     <h2 class="title" id="builder-h" data-i18n="builder.pill">Make it usable</h2>
     <p class="hint" data-i18n="builder.hint">Fill in the facts.</p>
     <div class="result-now" aria-live="polite">
       <h3 class="out-h" data-i18n="result.title">Your claim now</h3>
       <p class="result-claim" id="r-claim"></p>
       <p class="result-open" id="r-open"></p>
+      <div class="result-cols" id="r-cols" hidden>
+        <div><h4 data-i18n="result.strongTitle">In your claim</h4><ul id="r-strong"></ul></div>
+        <div><h4 data-i18n="result.attnTitle">Still to look at</h4><ul id="r-attn"></ul></div>
+      </div>
     </div>
     <div class="builder">
       <div class="outputs" aria-live="polite">
@@ -344,8 +340,6 @@
 <!-- CLAIM CARD -->
 <section id="card" class="section" aria-labelledby="card-h">
   <div class="wrap">
-    <p class="chapter" aria-hidden="true"><span class="chapter-n">08</span><span class="chapter-rule"></span></p>
-    <p class="margin-note"><svg class="mn-arrow" viewBox="0 0 60 40" aria-hidden="true" focusable="false"><path d="M4 6 C 20 4 40 12 50 30"/><path d="M40 28 L51 32 L53 20"/></svg><span data-i18n="notes.card"></span></p>
     <h2 class="title" id="card-h" data-i18n="card.title">Claim card</h2>
     <p class="hint" data-i18n="card.hint">A claim is only as good as the person who keeps it up to date.</p>
     <p class="q6-link"><span class="q6-n" aria-hidden="true">6</span><span data-i18n="card.q6"></span></p>
@@ -384,8 +378,6 @@
 <!-- C. BEFORE AND AFTER -->
 <section id="compare" class="section" aria-labelledby="compare-h">
   <div class="wrap">
-    <p class="chapter" aria-hidden="true"><span class="chapter-n">05</span><span class="chapter-rule"></span></p>
-    <p class="margin-note"><svg class="mn-arrow" viewBox="0 0 60 40" aria-hidden="true" focusable="false"><path d="M4 6 C 20 4 40 12 50 30"/><path d="M40 28 L51 32 L53 20"/></svg><span data-i18n="notes.compare"></span></p>
     <h2 class="title" id="compare-h" data-i18n="compare.title">Before and after</h2>
     <p class="hint" data-i18n="compare.hint">Keep your first version on the left. Improve it on the right.</p>
     <div class="split" id="split" hidden>
@@ -433,7 +425,6 @@
 <!-- ABOUT -->
 <section id="about" class="section about" aria-labelledby="about-h">
   <div class="wrap">
-    <p class="chapter" aria-hidden="true"><span class="chapter-n">09</span><span class="chapter-rule"></span></p>
     <h2 class="title" id="about-h" data-i18n="about.title">About this page</h2>
     <p id="about-p1"></p>
     <blockquote class="pull" data-i18n="about.pull">A count of yes answers is itself a claim. That is why this page shows points to fix, never a score.</blockquote>

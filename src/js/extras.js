@@ -128,6 +128,7 @@ export function renderFlyer(root, { state, analysis, built, demoMode, questions 
 
   const back = el('section', { class: 'fl-page fl-page--back' },
     fict.cloneNode(true),
+    el('p', { class: 'fl-kicker fl-kicker--back' }, t('flyer.backKicker')),
     el('h2', { class: 'fl-h' }, t('flyer.backTitle')),
     el('ol', { class: 'fl-qs' }, questions.map((q, i) => el('li', {}, el('span', { class: 'fl-badge' }, String(i + 1)), t(`q.${q.id}.q`)))),
     el('div', { class: 'fl-dns' }, el('h3', {}, t('dns.title')), el('ul', {}, t('dns.items').map((x) => el('li', {}, x)))),

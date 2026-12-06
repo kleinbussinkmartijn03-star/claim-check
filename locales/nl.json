@@ -28,7 +28,6 @@
     "t2": "klaar",
     "t3": "voor je gasten?",
     "cta": "Start de check",
-    "how": "Zo werkt het",
     "flyerCap": "“Probeer het met je eigen claim: scan de QR-code op de achterkant.” Deze pagina is waar die code naartoe leidt.",
     "tryLabel": "Probeer het met je eigen claim",
     "tryPh": "Plak of typ je claim",
@@ -63,7 +62,8 @@
     "uncover": "Ongedaan maken",
     "patterns": "Deze checks zijn woordpatronen. Ze missen dingen en markeren soms iets wat prima is.",
     "softNote": "Telt niet als punt om te verbeteren: de patronen voor dit onderdeel zijn niet betrouwbaar genoeg.",
-    "fictionalAddr": "(fictief adres)"
+    "fictionalAddr": "(fictief adres)",
+    "unclear": "gevonden, maar een gast kan het niet nagaan"
   },
   "parts": {
     "amount": {
@@ -135,7 +135,7 @@
   },
   "q": {
     "what": {
-      "q": "Is duidelijk wat er is gedaan en hoeveel?",
+      "q": "Is duidelijk wat er is gedaan, en hoeveel per verkochte eenheid?",
       "why": "Gasten vertrouwen een concreet feit meer dan een algemene belofte.",
       "tip": "Noem het bedrag en waar het voor is, bijvoorbeeld “2 cent per liter voor een nestenfonds”."
     },
@@ -219,7 +219,7 @@
   "dns": {
     "title": "Niet zeggen",
     "items": [
-      "“Goed voor de natuur” zonder iets erachter.",
+      "“Goed voor de natuur” of een verhaal zonder bewijs.",
       "“Onafhankelijk” als het dat niet is.",
       "Een bekende naam als controleur als die organisatie de controle niet doet.",
       "Dat de natuur is verbeterd, als alleen het bedrag is bewezen."
@@ -367,13 +367,7 @@
       "De regels en vragen komen uit interviews, een kleine enquête en een gesimuleerd panel (Het Volksportret) en zijn niet gevalideerd.",
       "Niet getest met consumenten: niets hier laat zien dat gasten een claim meer vertrouwen."
     ],
-    "privacyTitle": "Privacy",
-    "pull": "Een telling van ja-antwoorden is zelf ook een claim. Daarom toont deze pagina verbeterpunten, nooit een score.",
-    "whyTitle": "Waarom zes vragen",
-    "why": "De zes vragen komen uit interviews, een kleine enquête en een gesimuleerd panel, gemaakt met Het Volksportret.",
-    "whyNot": "Ze zijn niet gevalideerd en niet getest met echte gasten.",
-    "forTitle": "Voor wie",
-    "for": "Voor een retailer of cateraar die een claim moet uitleggen aan personeel en gasten."
+    "pull": "Een telling van ja-antwoorden is zelf ook een claim. Daarom toont deze pagina verbeterpunten, nooit een score."
   },
   "footer": "Fictief: de organisatie, de boer en de cijfers zijn ter illustratie. Gebaseerd op interviews en een gesimuleerd panel (Het Volksportret). Nog niet getest met consumenten. Niets van wat je typt wordt naar een server gestuurd of opgeslagen.",
   "meadow": {
@@ -431,15 +425,16 @@
     "staffLine": "Van elke liter gaat 2 cent naar een fonds dat boeren helpt weidevogelnesten te markeren, en een onafhankelijke organisatie, los van het fonds, controleert dat en rapporteert er elk jaar over.",
     "menuLine": "Gemaakt met melk uit een programma dat 2 cent per liter geeft aan een fonds voor weidevogelnesten, elk jaar gecontroleerd door een onafhankelijke organisatie, los van het fonds.",
     "footer": "Fictief: de organisatie, de boer en de cijfers zijn ter illustratie. Gebaseerd op interviews en een gesimuleerd panel (Het Volksportret). Nog niet getest met consumenten.",
-    "storyLine": "Het fonds betaalt boeren zoals {farmer} om nesten te markeren, zodat de maaier eromheen rijdt.",
+    "storyLine": "Verhaal: het fonds betaalt boeren zoals {farmer} om nesten te markeren, zodat de maaier eromheen rijdt.",
     "fromFlyer": "Op de gedrukte flyer",
     "staffLabel": "Voor personeel",
     "menuLabel": "Op een menukaart",
     "qrLine": "Probeer het met je eigen claim: scan de QR-code op de achterkant.",
     "onMenu": "Op een menukaart:",
-    "scan": "Scan: check je eigen claim",
+    "scan": "Scan om je eigen claim te checken",
     "report": "Lees het rapport:",
-    "reportPh": "[link]"
+    "reportPh": "[link]",
+    "backKicker": "Eerst bewijzen, dan de claim schrijven"
   },
   "timeline": {
     "title": "Tijdlijn van de claim",
@@ -545,13 +540,6 @@
       ]
     ],
     "fictionalAddr": "{domain}/nests is een verzonnen adres op het gereserveerde domein .example. Het bestaat niet."
-  },
-  "notes": {
-    "anatomy": "Elk gekleurd deel is iets wat een gast kan controleren.",
-    "questions": "De zes vragen van de achterkant van de flyer.",
-    "compare": "Je eerste versie blijft links staan, zodat je ziet wat er veranderde.",
-    "guest": "In deze simulatie wordt grote tekst eerst gelezen en kleine letters als laatste.",
-    "card": "Een claim zonder eigenaar raakt verouderd."
   },
   "bannerShort": "Fictief voorbeeld",
   "dont": {
@@ -692,6 +680,8 @@
       "other": "Nog {n} punten om naar te kijken in de formulering."
     },
     "none": "Geen punten meer in de formulering. Dat laat niet zien dat de claim klopt.",
-    "empty": "Nog geen claim. Ga terug naar stap 1."
+    "empty": "Nog geen claim. Ga terug naar stap 1.",
+    "strongTitle": "In je claim",
+    "attnTitle": "Nog om naar te kijken"
   }
 }
