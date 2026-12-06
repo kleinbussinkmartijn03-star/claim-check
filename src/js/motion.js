@@ -69,7 +69,6 @@ async function setupMotion() {
     intro(gsap);
     story(gsap, desktop);
     dont(gsap);
-    navCurrent(ScrollTrigger);
     off.push(watchChips(gsap), watchFlowers(gsap), watchFixed(gsap));
     return () => { off.forEach((f) => f && f()); root.classList.remove('has-gsap'); };
   });

@@ -77,13 +77,11 @@
 
 <nav class="steps" aria-label="Steps" data-i18n-aria-label="nav.label">
   <ol class="wrap">
-    <li><a href="#story"><span class="step-n" aria-hidden="true">01</span><span data-i18n="nav.story">story</span></a></li>
-    <li><a href="#scenarios"><span class="step-n" aria-hidden="true">02</span><span data-i18n="nav.scenarios">scenarios</span></a></li>
-    <li><a href="#anatomy"><span class="step-n" aria-hidden="true">03</span><span data-i18n="nav.anatomy">anatomy</span></a></li>
-    <li><a href="#questions"><span class="step-n" aria-hidden="true">04</span><span data-i18n="nav.questions">questions</span></a></li>
-    <li><a href="#builder"><span class="step-n" aria-hidden="true">07</span><span data-i18n="nav.builder">builder</span></a></li>
-    <li><a href="#card"><span class="step-n" aria-hidden="true">08</span><span data-i18n="nav.card">card</span></a></li>
-    <li><a href="#about"><span class="step-n" aria-hidden="true">09</span><span data-i18n="nav.about">about</span></a></li>
+    <li><a href="#scenarios"><span class="step-n" aria-hidden="true">1</span><span data-i18n="flow.n1">flow.n1</span></a></li>
+    <li><a href="#anatomy"><span class="step-n" aria-hidden="true">2</span><span data-i18n="flow.n2">flow.n2</span></a></li>
+    <li><a href="#questions"><span class="step-n" aria-hidden="true">3</span><span data-i18n="flow.n3">flow.n3</span></a></li>
+    <li><a href="#guest"><span class="step-n" aria-hidden="true">4</span><span data-i18n="flow.n4">flow.n4</span></a></li>
+    <li><a href="#builder"><span class="step-n" aria-hidden="true">5</span><span data-i18n="flow.n5">flow.n5</span></a></li>
   </ol>
 </nav>
 
@@ -162,17 +160,20 @@
 <!-- SCENARIO CARDS -->
 <section id="scenarios" class="section" aria-labelledby="scenarios-h">
   <div class="wrap">
+    <p class="step-label" data-i18n="flow.l1">Step 1 of 5</p>
     <p class="chapter" aria-hidden="true"><span class="chapter-n">02</span><span class="chapter-rule"></span></p>
     <h2 class="title" id="scenarios-h" data-i18n="scenarios.title">Start from a situation</h2>
     <p class="hint" data-i18n="scenarios.hint">Three fictional situations for caterers.</p>
     <div class="scenarios" id="scenario-list"></div>
     <p class="status" id="scenario-status" role="status"></p>
+    <p class="next"><a class="btn next-btn" href="#anatomy" data-i18n="flow.next1">Next</a></p>
   </div>
 </section>
 
 <!-- A. CLAIM ANATOMY -->
 <section id="anatomy" class="section" aria-labelledby="anatomy-h">
   <div class="wrap">
+    <p class="step-label" data-i18n="flow.l2">Step 2 of 5</p>
     <p class="chapter" aria-hidden="true"><span class="chapter-n">03</span><span class="chapter-rule"></span></p>
     <p class="margin-note"><svg class="mn-arrow" viewBox="0 0 60 40" aria-hidden="true" focusable="false"><path d="M4 6 C 20 4 40 12 50 30"/><path d="M40 28 L51 32 L53 20"/></svg><span data-i18n="notes.anatomy"></span></p>
     <h2 class="title" id="anatomy-h" data-i18n="anatomy.pill">Your claim</h2>
@@ -197,12 +198,14 @@
         <p class="verify-note" data-i18n="anatomy.cannotVerify">This reads the wording only. It cannot check whether the claim is true.</p>
       </div>
     </div>
+    <p class="next"><a class="btn next-btn" href="#questions" data-i18n="flow.next2">Next</a></p>
   </div>
 </section>
 
 <!-- B. SIX QUESTIONS -->
 <section id="questions" class="section" aria-labelledby="questions-h">
   <div class="wrap">
+    <p class="step-label" data-i18n="flow.l3">Step 3 of 5</p>
     <p class="chapter" aria-hidden="true"><span class="chapter-n">04</span><span class="chapter-rule"></span></p>
     <p class="margin-note"><svg class="mn-arrow" viewBox="0 0 60 40" aria-hidden="true" focusable="false"><path d="M4 6 C 20 4 40 12 50 30"/><path d="M40 28 L51 32 L53 20"/></svg><span data-i18n="notes.questions"></span></p>
     <h2 class="title" id="questions-h" data-i18n="questions.title">Six questions</h2>
@@ -213,6 +216,7 @@
         <div class="result card-box" id="results" aria-live="polite"></div>
       </aside>
     </div>
+    <p class="next"><a class="btn next-btn" href="#guest" data-i18n="flow.next3">Next</a></p>
   </div>
 </section>
 
@@ -225,50 +229,11 @@
   </div>
 </section>
 
-<!-- LESS-USED TOOLS, folded away so the page stays calm: before and after, and the guest's view -->
-<details class="more" id="more-tools">
-<summary data-i18n="more.summary">More tools: before and after, and the guest's view</summary>
-
-<!-- C. BEFORE AND AFTER -->
-<section id="compare" class="section" aria-labelledby="compare-h">
-  <div class="wrap">
-    <p class="chapter" aria-hidden="true"><span class="chapter-n">05</span><span class="chapter-rule"></span></p>
-    <p class="margin-note"><svg class="mn-arrow" viewBox="0 0 60 40" aria-hidden="true" focusable="false"><path d="M4 6 C 20 4 40 12 50 30"/><path d="M40 28 L51 32 L53 20"/></svg><span data-i18n="notes.compare"></span></p>
-    <h2 class="title" id="compare-h" data-i18n="compare.title">Before and after</h2>
-    <p class="hint" data-i18n="compare.hint">Keep your first version on the left. Improve it on the right.</p>
-    <div class="split" id="split" hidden>
-      <div class="split-pane split-pane--before"><span class="split-tag" data-i18n="compare.before">Before</span><p class="split-text" id="split-before"></p></div>
-      <div class="split-pane split-pane--after" aria-hidden="true"><span class="split-tag" data-i18n="compare.after">After</span><p class="split-text" id="split-after"></p></div>
-      <span class="split-pen" aria-hidden="true"></span>
-      <input type="range" class="split-range" id="split-range" min="0" max="100" value="0" aria-label="" data-i18n-aria-label="compare.splitLabel">
-    </div>
-    <p class="split-hint" data-i18n="compare.splitHint">Drag the orange line to the right to see your first version again.</p>
-    <p class="split-after-sr visually-hidden" id="split-after-sr"></p>
-    <div class="ba">
-      <div class="ba-col card-box">
-        <h3 class="ba-h" data-i18n="compare.before">Before</h3>
-        <div id="ba-before"></div>
-      </div>
-      <div class="ba-col card-box ba-after">
-        <h3 class="ba-h" data-i18n="compare.after">After</h3>
-        <div id="ba-start-wrap">
-          <button type="button" class="btn" id="ba-start" data-i18n="compare.start">Start improving my claim</button>
-        </div>
-        <div id="ba-edit" hidden>
-          <label class="visually-hidden" for="improved" data-i18n="compare.afterLabel">Improved version of your claim</label>
-          <textarea id="improved" rows="4" autocomplete="off"></textarea>
-          <div id="ba-after"></div>
-          <button type="button" class="btn btn--ghost btn--small" id="ba-reset" data-i18n="compare.reset">Start again from my claim</button>
-        </div>
-      </div>
-    </div>
-    <div id="points-fixed" class="pf card-box" aria-live="polite" hidden></div>
-  </div>
-</section>
 
 <!-- GUEST'S EYE VIEW -->
 <section id="guest" class="section" aria-labelledby="guest-h">
   <div class="wrap">
+    <p class="step-label" data-i18n="flow.l4">Step 4 of 5</p>
     <p class="chapter" aria-hidden="true"><span class="chapter-n">06</span><span class="chapter-rule"></span></p>
     <p class="margin-note"><svg class="mn-arrow" viewBox="0 0 60 40" aria-hidden="true" focusable="false"><path d="M4 6 C 20 4 40 12 50 30"/><path d="M40 28 L51 32 L53 20"/></svg><span data-i18n="notes.guest"></span></p>
     <h2 class="title" id="guest-h" data-i18n="guest.title">Guest's eye view</h2>
@@ -289,14 +254,14 @@
         <p class="guest-explain" data-i18n="guest.explain">This is a simple simulation of reading order.</p>
       </div>
     </div>
+    <p class="next"><a class="btn next-btn" href="#builder" data-i18n="flow.next4">Next</a></p>
   </div>
 </section>
-
-</details>
 
 <!-- D. SENTENCE BUILDER -->
 <section id="builder" class="section" aria-labelledby="builder-h">
   <div class="wrap">
+    <p class="step-label" data-i18n="flow.l5">Step 5 of 5</p>
     <p class="chapter" aria-hidden="true"><span class="chapter-n">07</span><span class="chapter-rule"></span></p>
     <h2 class="title" id="builder-h" data-i18n="builder.pill">Make it usable</h2>
     <p class="hint" data-i18n="builder.hint">Fill in the facts.</p>
@@ -340,6 +305,7 @@
       <p><b data-i18n="flyer.staffLabel">For staff</b> <span data-i18n="flyer.staffLine"></span></p>
       <p><b data-i18n="flyer.menuLabel">On a menu</b> <span data-i18n="flyer.menuLine"></span></p>
     </aside>
+    <p class="next"><a class="btn next-btn" href="#card" data-i18n="flow.next5">Next</a></p>
   </div>
 </section>
 
@@ -378,6 +344,50 @@
     </div>
   </div>
 </section>
+
+<!-- LESS-USED TOOLS, folded away so the page stays calm: before and after, and the guest's view -->
+<details class="more" id="more-tools">
+<summary data-i18n="more.summary">More tools: before and after</summary>
+
+<!-- C. BEFORE AND AFTER -->
+<section id="compare" class="section" aria-labelledby="compare-h">
+  <div class="wrap">
+    <p class="chapter" aria-hidden="true"><span class="chapter-n">05</span><span class="chapter-rule"></span></p>
+    <p class="margin-note"><svg class="mn-arrow" viewBox="0 0 60 40" aria-hidden="true" focusable="false"><path d="M4 6 C 20 4 40 12 50 30"/><path d="M40 28 L51 32 L53 20"/></svg><span data-i18n="notes.compare"></span></p>
+    <h2 class="title" id="compare-h" data-i18n="compare.title">Before and after</h2>
+    <p class="hint" data-i18n="compare.hint">Keep your first version on the left. Improve it on the right.</p>
+    <div class="split" id="split" hidden>
+      <div class="split-pane split-pane--before"><span class="split-tag" data-i18n="compare.before">Before</span><p class="split-text" id="split-before"></p></div>
+      <div class="split-pane split-pane--after" aria-hidden="true"><span class="split-tag" data-i18n="compare.after">After</span><p class="split-text" id="split-after"></p></div>
+      <span class="split-pen" aria-hidden="true"></span>
+      <input type="range" class="split-range" id="split-range" min="0" max="100" value="0" aria-label="" data-i18n-aria-label="compare.splitLabel">
+    </div>
+    <p class="split-hint" data-i18n="compare.splitHint">Drag the orange line to the right to see your first version again.</p>
+    <p class="split-after-sr visually-hidden" id="split-after-sr"></p>
+    <div class="ba">
+      <div class="ba-col card-box">
+        <h3 class="ba-h" data-i18n="compare.before">Before</h3>
+        <div id="ba-before"></div>
+      </div>
+      <div class="ba-col card-box ba-after">
+        <h3 class="ba-h" data-i18n="compare.after">After</h3>
+        <div id="ba-start-wrap">
+          <button type="button" class="btn" id="ba-start" data-i18n="compare.start">Start improving my claim</button>
+        </div>
+        <div id="ba-edit" hidden>
+          <label class="visually-hidden" for="improved" data-i18n="compare.afterLabel">Improved version of your claim</label>
+          <textarea id="improved" rows="4" autocomplete="off"></textarea>
+          <div id="ba-after"></div>
+          <button type="button" class="btn btn--ghost btn--small" id="ba-reset" data-i18n="compare.reset">Start again from my claim</button>
+        </div>
+      </div>
+    </div>
+    <div id="points-fixed" class="pf card-box" aria-live="polite" hidden></div>
+  </div>
+</section>
+
+
+</details>
 
 <!-- OPTIONAL FEEDBACK: off unless data/site.json "feedback" is true or the address has ?feedback=1 -->
 <section id="feedback" class="section feedback" aria-labelledby="feedback-h" hidden>

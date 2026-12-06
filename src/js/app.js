@@ -1,6 +1,7 @@
 // Claim Check: page wiring. Content lives in /data and /locales.
 import { initDemo, repaintDemo } from './demo.js';
 import { initBio, repaintBio } from './bio.js';
+import { initStepBar } from './stepbar.js';
 import { loadReal } from './realclaims.js';
 import { feedbackOn, renderFeedback } from './feedback.js';
 import { $, $$, el, loadJSON, debounce, download, copyText, flash } from './util.js';
@@ -475,6 +476,7 @@ async function boot() {
   bind();
   initDemo();
   initBio();
+  initStepBar();
   // the link to the real-claims page only shows when that data file exists
   loadReal().then((d) => { $('#real-link-box').hidden = !d; });
   await switchLang(state.lang);

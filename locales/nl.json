@@ -393,12 +393,12 @@
   },
   "guest": {
     "title": "Door de ogen van een gast",
-    "hint": "Zie je claim zoals een gast met haast hem ziet: op een etiket, een menukaart of een display op de balie.",
+    "hint": "Zie je claim zoals een gast met haast hem ziet: op een pak melk, op de menukaart of bij de saladebar.",
     "formatLabel": "Laat zien als",
     "formats": {
-      "label": "Etiket in schap of saladebar",
-      "menu": "Regel op de menukaart",
-      "counter": "Display op de balie"
+      "label": "Op een pak melk",
+      "menu": "Op de menukaart, bij een broodje",
+      "counter": "Bij de saladebar"
     },
     "play": "Lees als een gast (5 seconden)",
     "replay": "Nog een keer lezen",
@@ -625,7 +625,7 @@
     "stored": "Alleen als je akkoord gaat bij de vrijwillige vraag: een telling van ja, nee en weet ik niet blijft in deze browser."
   },
   "more": {
-    "summary": "Meer hulpmiddelen: voor en na, en het gastperspectief"
+    "summary": "Meer hulpmiddelen: voor en na"
   },
   "bio": {
     "title": "Hetzelfde land, twee toekomsten",
@@ -644,5 +644,22 @@
     "f3": "Keurmerken en certificeringen verschillen sterk in hun eisen, en dus ook in hun effect op de biodiversiteit.",
     "credit": "Tekeningen en feiten (ingekort): Naturalis Biodiversity Center, infokaart “Koemelkproducten”, serie “Biodiversiteit op je bord”, juli 2026. Onderzoek: Melissa Ramdayal. Illustraties: Marit Moerman. Bijgesneden en naast elkaar gezet. De tekeningen laten een contrast zien, geen realistisch beeld. Licentie:",
     "license": "CC BY 4.0"
+  },
+  "flow": {
+    "n1": "Situatie",
+    "n2": "Je claim",
+    "n3": "Vragen",
+    "n4": "Gast",
+    "n5": "Gebruik",
+    "l1": "Stap 1 van 5",
+    "l2": "Stap 2 van 5",
+    "l3": "Stap 3 van 5",
+    "l4": "Stap 4 van 5",
+    "l5": "Stap 5 van 5",
+    "next1": "Volgende: check je claim →",
+    "next2": "Volgende: zes vragen →",
+    "next3": "Volgende: zo ziet een gast het →",
+    "next4": "Volgende: maak het bruikbaar →",
+    "next5": "Laatste: je claimkaart →"
   }
 }

@@ -4,6 +4,7 @@
 import { el } from './util.js';
 import { t } from './i18n.js';
 import { PARTS } from './anatomy.js';
+import { sceneSvg, placeOnProduct } from './products.js';
 
 /** Split the claim into a large headline and small print. */
 export function layout(text) {
@@ -69,7 +70,11 @@ export function renderMock(stage, res, format, type) {
   rest.append(textWithBold(res.text, order.head[1], res.text.length, order.bold));
   if (rest.textContent.trim()) mock.append(el('span', { class: 'ro ro--2' }, '2'), rest);
   stage.dataset.format = format;
-  stage.append(el('div', { class: `scene scene--${format}`, 'aria-hidden': 'true' }), mock, el('span', { class: 'stage-timer', 'aria-hidden': 'true' }));
+  const scene = el('div', { class: `scene scene--${format}`, 'aria-hidden': 'true' });
+  scene.innerHTML = sceneSvg(format); // our own drawing, never visitor text
+  stage.append(scene, mock, el('span', { class: 'stage-timer', 'aria-hidden': 'true' }));
+  placeOnProduct(stage, mock, format);
+  if (!stage._placed) { stage._placed = true; matchMedia('(max-width: 600px)').addEventListener('change', () => { const m = stage.querySelector('.mock'); if (m) placeOnProduct(stage, m, stage.dataset.format); }); }
   stage.append(el('p', { class: 'ro-key' }, el('span', { class: 'ro' }, '1'), ' ', t('guest.ro1'), ' ', el('span', { class: 'ro ro--2' }, '2'), ' ', t('guest.ro2')));
   return order;
 }

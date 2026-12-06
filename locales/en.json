@@ -393,12 +393,12 @@
   },
   "guest": {
     "title": "Guest's eye view",
-    "hint": "See your claim the way a hurried guest does: on a label, a menu or a counter display.",
+    "hint": "See your claim the way a hurried guest does: on a milk carton, on the menu or at the salad bar.",
     "formatLabel": "Show it as",
     "formats": {
-      "label": "Shelf or salad bar label",
-      "menu": "Menu line",
-      "counter": "Counter display"
+      "label": "On a milk carton",
+      "menu": "On the menu, with a sandwich",
+      "counter": "At the salad bar"
     },
     "play": "Read it like a guest (5 seconds)",
     "replay": "Read it again",
@@ -625,7 +625,7 @@
     "stored": "Only if you agree in the optional question: a count of yes, no and not sure is kept in this browser."
   },
   "more": {
-    "summary": "More tools: before and after, and the guest’s view"
+    "summary": "More tools: before and after"
   },
   "bio": {
     "title": "Same field, two futures",
@@ -644,5 +644,22 @@
     "f3": "Labels and certifications differ a lot in what they require, so their effect on biodiversity differs too.",
     "credit": "Drawings and facts (translated, shortened): Naturalis Biodiversity Center, info card “Koemelkproducten”, series “Biodiversiteit op je bord”, July 2026. Research: Melissa Ramdayal. Illustrations: Marit Moerman. Cropped and set side by side. The drawings show a contrast, not a realistic picture. Licence:",
     "license": "CC BY 4.0"
+  },
+  "flow": {
+    "n1": "Situation",
+    "n2": "Your claim",
+    "n3": "Questions",
+    "n4": "Guest's view",
+    "n5": "Use it",
+    "l1": "Step 1 of 5",
+    "l2": "Step 2 of 5",
+    "l3": "Step 3 of 5",
+    "l4": "Step 4 of 5",
+    "l5": "Step 5 of 5",
+    "next1": "Next: check your claim →",
+    "next2": "Next: six questions →",
+    "next3": "Next: how a guest sees it →",
+    "next4": "Next: make it usable →",
+    "next5": "Last: your claim card →"
   }
 }

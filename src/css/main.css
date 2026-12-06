@@ -1199,7 +1199,7 @@ a.btn { display: inline-flex; align-items: center; text-decoration: none; }
    instead of boxes, less-used tools folded away. (Wilder Land taught us: one big picture,
    little text, a lot of white.)
    ===================================================================== */
-.chapter, .margin-note, .step-n { display: none !important; }
+.chapter, .margin-note { display: none !important; }
 @media (min-width: 960px) { .section > .wrap > *, .section > .wrap > .hint, .section > .wrap > .title { grid-column: 1 / -1; } }
 .card-box, .anat, .result, .bio-note { background: none; box-shadow: none; border-radius: 0; }
 .card-box, .result { border-top: 2px solid var(--ink); padding-left: 0; padding-right: 0; }
@@ -1272,3 +1272,61 @@ a.btn { display: inline-flex; align-items: center; text-decoration: none; }
   .bio-facts { grid-column: 2; margin: 0; }
   .bio-facts ul { font-size: 22px; }
 }
+
+/* =====================================================================
+   v10: the guest's view on real-looking products (drawn): a milk carton, a sandwich with a
+   menu card, a salad bar. The claim sits on the product itself.
+   ===================================================================== */
+#guest-stage.stage { position: relative; container-type: inline-size; display: block; aspect-ratio: 8 / 5; min-height: 0; padding: 0; overflow: hidden; border-radius: 18px; background: #efe6d6; }
+@media (max-width: 600px) { #guest-stage.stage { aspect-ratio: 1 / 1; } }
+#guest-stage .scene { position: absolute; inset: 0; background: none; }
+#guest-stage .scene svg { display: block; width: 100%; height: 100%; }
+#guest-stage .mock { position: absolute; margin: 0; z-index: 1; box-sizing: border-box; padding: calc(var(--u, 30cqw) * .05); }
+#guest-stage .mock--label { border-top-width: 0; border-radius: 3px; background: #fffdf9; box-shadow: none; }
+#guest-stage .mock--menu { border-radius: 2px; background: transparent; box-shadow: none; padding: calc(var(--u, 30cqw) * .04); }
+#guest-stage .mock--counter { border-radius: 4px; background: transparent; box-shadow: none; color: var(--cream); }
+#guest-stage .mock--counter::after { display: none; }
+#guest-stage .mock .m-big { font-size: max(15px, calc(var(--u, 30cqw) * .105)); line-height: 1.08; }
+#guest-stage .mock .m-small { font-size: max(12px, calc(var(--u, 30cqw) * .05)); margin-top: calc(var(--u, 30cqw) * .035); }
+#guest-stage .mock .m-dish, #guest-stage .mock .m-ctitle { font-size: max(12px, calc(var(--u, 30cqw) * .05)); }
+#guest-stage .mock .ro { left: calc(var(--u, 30cqw) * -.11); }
+@media (max-width: 600px) { #guest-stage .mock .ro { left: -2px; top: -20px; } }
+#guest-stage .note { position: absolute; inset: 0; display: grid; place-items: center; margin: 0; z-index: 1; font-weight: 700; }
+#guest-stage .ro-key { position: absolute; left: 12px; bottom: 10px; z-index: 2; background: #fffdf9; padding: 4px 10px; border-radius: 3px; }
+#guest-stage .stage-tag { z-index: 3; }
+#guest-stage .mock .m-small { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 5; overflow: hidden; }
+#guest-stage .mock--counter .m-small { color: #e6ede7; }
+#guest-stage .mock--counter .m-ctitle { display: none; }
+#guest-stage .mock--counter .m-small { -webkit-line-clamp: 3; }
+@media (max-width: 600px) {
+  #guest-stage .mock .ro { display: none; }
+  #guest-stage .mock .m-small { -webkit-line-clamp: 3; }
+  #guest-stage .ro-key { left: 8px; right: 8px; bottom: 8px; font-size: 14px; gap: 4px 6px; }
+  #guest-stage.stage { aspect-ratio: 1 / 1.08; }
+}
+
+/* =====================================================================
+   v10: one step at a time. A five step bar, "step n of 5" above each step, a big
+   Next button at the end of each. Every step has room to breathe.
+   ===================================================================== */
+.steps .step-n { display: inline-grid !important; }
+.step-label { margin: 0 0 6px; font-size: 16px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--pen); }
+.section[id="scenarios"], .section[id="anatomy"], .section[id="questions"], .section[id="guest"], .section[id="builder"] { padding-block: 72px 56px; }
+.next { margin: 40px 0 0; }
+.next-btn { font-size: 20px; padding: 14px 28px; }
+@media print { .next, .step-label, .steps { display: none !important; } }
+
+/* the step bar is a fixed bar under the top bar, shown only on the steps */
+.steps { position: fixed; top: var(--banner-h, 60px); left: 0; right: 0; z-index: 49; box-shadow: 0 1px 0 rgba(244, 237, 228, .25); transition: transform .25s ease, visibility .25s; }
+.steps:not(.is-on) { transform: translateY(-110%); visibility: hidden; }
+.steps ol { justify-content: center; }
+.steps a { font-size: 16px; }
+.section { scroll-margin-top: 116px; }
+html { scroll-padding-top: 116px; }
+@media (prefers-reduced-motion: reduce) { .steps { transition: none; } }
+.step-label { order: -2; }
+/* the guest's view: formats on one row, a wider picture */
+.guest-formats .seg label { min-height: 44px; padding: 6px 14px; font-size: 16px; }
+@media (min-width: 960px) { .guest { grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); } }
+html { scroll-padding-top: 0; }
+.section[id="scenarios"], .section[id="anatomy"], .section[id="questions"], .section[id="guest"], .section[id="builder"] { padding-block: 40px 56px; }
