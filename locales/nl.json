@@ -332,11 +332,9 @@
     "downloaded": "Bestand opgeslagen op je apparaat",
     "storedTitle": "Wat wel en niet wordt bewaard",
     "stored": [
-      "Niets van wat je typt gaat naar een server. Er zijn geen cookies, geen statistieken en geen trackers.",
-      "Je antwoorden staan in het adres van de pagina (na het #-teken). Dat deel van het adres verlaat je browser nooit, maar komt wel in je browsergeschiedenis.",
-      "“Kopieer link naar deze check” kopieert dat adres. Iedereen met de link ziet wat je hebt getypt, dus deel hem alleen als je dat wilt.",
-      "Downloads (JSON, CSV, PDF) worden in je browser gemaakt en alleen op je eigen apparaat opgeslagen.",
-      "Het lettertype DM Sans staat op deze site zelf. De pagina vraagt niets op bij andere websites."
+      "Niets van wat je typt wordt naar een server gestuurd. Geen cookies, geen analyse, geen trackers.",
+      "Je antwoorden staan in het paginaadres en in je browsergeschiedenis. Iedereen met wie je de link deelt kan ze lezen.",
+      "Downloads worden in je browser gemaakt en alleen op je apparaat bewaard."
     ],
     "q6": "Deze velden horen bij vraag 6: “Kan de leverancier het waarmaken, kan het personeel het uitleggen, en wie houdt het actueel?” Het contact bij de leverancier gaat over de levering. De eigenaar legt de claim uit aan het personeel. De twee datums houden hem actueel.",
     "tab": "Claimkaart"
@@ -358,16 +356,14 @@
   },
   "about": {
     "title": "Over deze pagina",
-    "p1": "Dit is een studentenprototype. Het is de interactieve versie van de achterkant van een flyer die retail en horeca helpt biodiversiteitsclaims te schrijven die standhouden.",
-    "p2": "Alle voorbeelden zijn fictief: {org}, boer {farmer} en alle cijfers zijn verzonnen. Webadressen gebruiken het gereserveerde domein {domain}, dat niet bestaat. In het echt moet een claim onderbouwd zijn met een echt, onafhankelijk gecontroleerd rapport, dat openbaar is en regelmatig wordt bijgewerkt.",
-    "p3": "De verwachte uitkomst is dat mensen gaten in de formulering van een claim vinden voordat gasten hem zien. Of dat lukt, en of het verandert wat gasten geloven, is niet getest.",
+    "p1": "Een studentenprototype: de interactieve versie van de achterkant van een flyer die retail en horeca helpt natuurclaims te schrijven die standhouden.",
+    "p2": "Elk voorbeeld is fictief: {org}, boer {farmer} en {domain} bestaan niet. De pagina leest alleen de formulering. Ze kan niet controleren of een claim klopt, en het is geen AI.",
+    "p3": "Het verwachte resultaat is dat mensen gaten in een claim vinden voordat gasten dat doen. Dat is niet getest.",
     "limitsTitle": "Beperkingen",
     "limits": [
-      "De checks zijn gebaseerd op regels: gewone woordenlijsten en patronen, geen AI en geen taalmodel. Ze missen dingen en markeren soms iets wat prima is.",
-      "De regels en vragen zijn niet gevalideerd. Ze komen uit interviews, een kleine enquête en een gesimuleerd panel (Het Volksportret).",
-      "De pagina is niet getest met consumenten. Hij laat niet zien dat claims geloofwaardiger worden of dat gasten ze meer vertrouwen.",
-      "De pagina kan een claim niet verifiëren. Hij ziet je bewijs niet en zegt niets over wat er met de natuur gebeurt.",
-      "Alle voorbeelden zijn fictief."
+      "De checks zijn woordpatronen. Ze missen dingen en markeren dingen die prima zijn.",
+      "De regels en vragen komen uit interviews, een kleine enquête en een gesimuleerd panel (Het Volksportret) en zijn niet gevalideerd.",
+      "Niet getest met consumenten: niets hier laat zien dat gasten een claim meer vertrouwen."
     ],
     "privacyTitle": "Privacy",
     "pull": "Een telling van ja-antwoorden is zelf ook een claim. Daarom toont deze pagina verbeterpunten, nooit een score.",
@@ -560,11 +556,11 @@
     "kicker": "Van de achterkant van de flyer"
   },
   "demo": {
-    "play": "Speel de demo van 30 seconden",
+    "play": "Speel de demo van 10 seconden",
     "replay": "Speel de demo opnieuw",
     "stop": "Stop",
     "next": "Volgende stap",
-    "hero": "Bekijk de demo van 30 seconden",
+    "hero": "Bekijk de demo van 10 seconden",
     "notFound": "✗ niet gevonden",
     "start": "“Goed voor de natuur”: geen van de zes onderdelen staat erin.",
     "part": "Toegevoegd: {part}.",
@@ -627,5 +623,26 @@
     "nextVisitor": "Volgende bezoeker",
     "failed": "Deze browser staat opslaan niet toe, dus er is niets geteld.",
     "stored": "Alleen als je akkoord gaat bij de vrijwillige vraag: een telling van ja, nee en weet ik niet blijft in deze browser."
+  },
+  "more": {
+    "summary": "Meer hulpmiddelen: voor en na, en het gastperspectief"
+  },
+  "bio": {
+    "title": "Hetzelfde land, twee toekomsten",
+    "without": "Zonder biodiversiteit",
+    "with": "Met biodiversiteit",
+    "label": "Vergelijk hetzelfde land zonder en met biodiversiteit",
+    "note": "Biodiversiteit is waar een natuurclaim over gaat: meer planten, insecten en vogels op hetzelfde land. Dit is een illustratie, geen meting.",
+    "value": "{n} procent met biodiversiteit zichtbaar",
+    "tabsLabel": "Kies een plaatje",
+    "tabDairy": "Zuivelweide",
+    "tabField": "Akker",
+    "labelDairy": "Vergelijk een Nederlandse zuivelweide zonder en met biodiversiteit",
+    "factsTitle": "Uit de Naturalis-infokaart over zuivel",
+    "f1": "Strengere eisen aan het weidebeheer en minder kunstmest geven het bodemleven een gezonde basis.",
+    "f2": "Daardoor ontstaat kruidenrijk grasland waar insecten en weidevogels floreren.",
+    "f3": "Keurmerken en certificeringen verschillen sterk in hun eisen, en dus ook in hun effect op de biodiversiteit.",
+    "credit": "Tekeningen en feiten (ingekort): Naturalis Biodiversity Center, infokaart “Koemelkproducten”, serie “Biodiversiteit op je bord”, juli 2026. Onderzoek: Melissa Ramdayal. Illustraties: Marit Moerman. Bijgesneden en naast elkaar gezet. De tekeningen laten een contrast zien, geen realistisch beeld. Licentie:",
+    "license": "CC BY 4.0"
   }
 }

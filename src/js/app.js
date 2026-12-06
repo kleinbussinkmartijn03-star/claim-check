@@ -1,5 +1,6 @@
 // Claim Check: page wiring. Content lives in /data and /locales.
 import { initDemo, repaintDemo } from './demo.js';
+import { initBio, repaintBio } from './bio.js';
 import { loadReal } from './realclaims.js';
 import { feedbackOn, renderFeedback } from './feedback.js';
 import { $, $$, el, loadJSON, debounce, download, copyText, flash } from './util.js';
@@ -121,6 +122,7 @@ function renderStatic() {
   list($('#stored-list'), $('#feedback').hidden ? t('card.stored') : [...t('card.stored'), t('feedback.stored')]);
   renderFeedback();
   repaintDemo();
+  repaintBio();
   list($('#limits-list'), t('about.limits'));
   const vars = { org: D.site.checkerName, farmer: D.site.exampleFarmer, domain: D.site.exampleDomain };
   $('#about-p1').textContent = t('about.p1', vars);
@@ -286,6 +288,13 @@ function useScenario(sc) {
   $('#o-note').textContent = loc.unitNote;
   save();
   flash($('#scenario-status'), t('scenarios.loaded', { title: loc.title }), 6000);
+  goToClaim();
+}
+
+/** After choosing a situation the visitor lands on the claim, ready to edit. */
+function goToClaim() {
+  $('#anatomy').scrollIntoView({ behavior: reducedMotion() ? 'auto' : 'smooth', block: 'start' });
+  $('#claim').focus({ preventScroll: true });
 }
 function ownClaim() {
   const hasContent = state.claim.trim() || Object.values(state.b).some((v) => v && !['litre', 'year'].includes(v));
@@ -296,7 +305,7 @@ function ownClaim() {
   fillInputs();
   refresh();
   save();
-  $('#claim').focus();
+  goToClaim();
 }
 
 function renderBuilder() {
@@ -465,6 +474,7 @@ async function boot() {
   $('#feedback').hidden = !feedbackOn(site);
   bind();
   initDemo();
+  initBio();
   // the link to the real-claims page only shows when that data file exists
   loadReal().then((d) => { $('#real-link-box').hidden = !d; });
   await switchLang(state.lang);

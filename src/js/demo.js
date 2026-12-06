@@ -1,5 +1,5 @@
 // The guided demo: "good for nature" with all six parts failing, then rebuilt one part at a
-// time into the flyer's claim, inside the story band. About 30 seconds. Replayable.
+// time into the flyer's claim, inside the story band. About 10 seconds. Replayable.
 // With reduced motion nothing moves by itself: the visitor presses "Next step".
 // It only shows and hides what the story already contains. It checks nothing and stores nothing.
 import { $, $$ } from './util.js';
@@ -10,7 +10,7 @@ const ORDER = ['amount', 'unit', 'purpose', 'checker', 'frequency', 'limit'];
 const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 // step 0: weak sentence, six failures. Steps 1-6: one part each. Step 7: the whole sentence.
 const LAST = ORDER.length + 1;
-const WAIT = [5000, 3400, 3400, 3400, 3400, 3400, 3400]; // ms before the next step (25.4 s + the last read)
+const WAIT = [2000, 1300, 1300, 1300, 1300, 1300, 1300]; // ms before the next step: about 10 s in all
 let step = -1;
 let timer = null;
 

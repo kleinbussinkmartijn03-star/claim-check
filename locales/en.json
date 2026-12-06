@@ -332,11 +332,9 @@
     "downloaded": "File saved to your device",
     "storedTitle": "What is and is not stored",
     "stored": [
-      "Nothing you type is sent to a server. There are no cookies, no analytics and no trackers.",
-      "Your answers are kept in the page address (after the # sign). That part of the address never leaves your browser, but it is saved in your browser history.",
-      "“Copy link to this check” copies that address. Anyone with the link can see what you typed, so only share it if you want to.",
-      "Downloads (JSON, CSV, PDF) are made in your browser and saved only on your own device.",
-      "The DM Sans font is part of this site. The page makes no requests to other websites."
+      "Nothing you type is sent to a server. No cookies, no analytics, no trackers.",
+      "Your answers stay in the page address and in your browser history. Anyone you share the link with can read them.",
+      "Downloads are made in your browser and saved on your device only."
     ],
     "q6": "These fields answer question 6: “Can the supplier deliver it, can staff explain it, and who keeps it up to date?” The supplier contact is about delivery. The claim owner explains it to staff. The two dates keep it up to date.",
     "tab": "Claim card"
@@ -358,16 +356,14 @@
   },
   "about": {
     "title": "About this page",
-    "p1": "This is a student prototype. It is the interactive version of the back of a flyer that helps retailers and caterers write biodiversity claims that hold up.",
-    "p2": "Every example is fictional: {org}, the farmer {farmer} and all figures are made up. Addresses use the reserved domain {domain}, which does not exist. In real use, a claim must be backed by a real, independently verified report, and that report should be public and updated regularly.",
-    "p3": "The anticipated outcome is that people find gaps in how a claim is written before guests see it. Whether that happens, and whether it changes what guests believe, has not been tested.",
+    "p1": "A student prototype: the interactive version of the back of a flyer that helps retailers and caterers write nature claims that hold up.",
+    "p2": "Every example is fictional: {org}, the farmer {farmer} and {domain} do not exist. The page reads wording only. It cannot check whether a claim is true, and it is not AI.",
+    "p3": "The expected result is that people find gaps in a claim before guests do. That has not been tested.",
     "limitsTitle": "Limitations",
     "limits": [
-      "The checks are rule-based: plain word lists and patterns, not AI and not a language model. They miss things and sometimes flag things that are fine.",
-      "The rules and questions are not validated. They come from interviews, a small survey and a simulated panel (Het Volksportret).",
-      "The page has not been tested with consumers. It does not show that claims become more credible or that guests trust them more.",
-      "The page cannot verify a claim. It does not see your evidence and it says nothing about what happens to nature.",
-      "All examples are fictional."
+      "The checks are word patterns. They miss things and flag things that are fine.",
+      "The rules and questions come from interviews, a small survey and a simulated panel (Het Volksportret), and are not validated.",
+      "Not tested with consumers: nothing here shows that guests trust a claim more."
     ],
     "privacyTitle": "Privacy",
     "pull": "A count of yes answers is itself a claim. That is why this page shows points to fix, never a score.",
@@ -560,11 +556,11 @@
     "kicker": "From the back of the flyer"
   },
   "demo": {
-    "play": "Play the 30-second demo",
+    "play": "Play the 10-second demo",
     "replay": "Replay the demo",
     "stop": "Stop",
     "next": "Next step",
-    "hero": "Watch the 30-second demo",
+    "hero": "Watch the 10-second demo",
     "notFound": "✗ not found",
     "start": "“Good for nature”: none of the six parts is there.",
     "part": "Added: {part}.",
@@ -627,5 +623,26 @@
     "nextVisitor": "Next visitor",
     "failed": "This browser does not allow storing, so nothing was counted.",
     "stored": "Only if you agree in the optional question: a count of yes, no and not sure is kept in this browser."
+  },
+  "more": {
+    "summary": "More tools: before and after, and the guest’s view"
+  },
+  "bio": {
+    "title": "Same field, two futures",
+    "without": "Without biodiversity",
+    "with": "With biodiversity",
+    "label": "Compare the same field without and with biodiversity",
+    "note": "Biodiversity is what a nature claim is about: more plants, insects and birds on the same land. This is an illustration, not a measurement.",
+    "value": "{n} percent shown with biodiversity",
+    "tabsLabel": "Choose a picture",
+    "tabDairy": "Dairy meadow",
+    "tabField": "Arable field",
+    "labelDairy": "Compare a Dutch dairy meadow without and with biodiversity",
+    "factsTitle": "From the Naturalis info card on dairy",
+    "f1": "Stricter rules for grassland management and less artificial fertiliser give soil life a healthy base.",
+    "f2": "That produces herb-rich grassland where insects and meadow birds do well.",
+    "f3": "Labels and certifications differ a lot in what they require, so their effect on biodiversity differs too.",
+    "credit": "Drawings and facts (translated, shortened): Naturalis Biodiversity Center, info card “Koemelkproducten”, series “Biodiversiteit op je bord”, July 2026. Research: Melissa Ramdayal. Illustrations: Marit Moerman. Cropped and set side by side. The drawings show a contrast, not a realistic picture. Licence:",
+    "license": "CC BY 4.0"
   }
 }

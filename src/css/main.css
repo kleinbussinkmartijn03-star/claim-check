@@ -1193,3 +1193,82 @@ a.btn { display: inline-flex; align-items: center; text-decoration: none; }
 .mock--counter .m-big { font-size: clamp(26px, 3vw, 32px); }
 .mock .m-small { font-size: 12px; }
 #claim { font-size: clamp(24px, 2.6vw, 32px); min-height: 250px; field-sizing: content; }
+
+/* =====================================================================
+   v8: calmer. No margin numerals or copy-editor notes, full-width content, flat panels
+   instead of boxes, less-used tools folded away. (Wilder Land taught us: one big picture,
+   little text, a lot of white.)
+   ===================================================================== */
+.chapter, .margin-note, .step-n { display: none !important; }
+@media (min-width: 960px) { .section > .wrap > *, .section > .wrap > .hint, .section > .wrap > .title { grid-column: 1 / -1; } }
+.card-box, .anat, .result, .bio-note { background: none; box-shadow: none; border-radius: 0; }
+.card-box, .result { border-top: 2px solid var(--ink); padding-left: 0; padding-right: 0; }
+.more { border-top: 2px solid var(--ink); border-bottom: 2px solid var(--ink); margin: 40px 0; }
+.more > summary { list-style: none; cursor: pointer; padding: 22px 0; font-size: clamp(20px, 2.4vw, 26px); font-weight: 800; color: var(--ink); max-width: 1180px; margin: 0 auto; padding-inline: 20px; display: flex; justify-content: space-between; gap: 16px; }
+.more > summary::-webkit-details-marker { display: none; }
+.more > summary::after { content: "+"; font-size: 34px; line-height: .9; color: var(--orange-dark); }
+.more[open] > summary::after { content: "\2212"; }
+.more > summary:focus-visible { outline: 3px solid var(--orange-dark); outline-offset: -3px; }
+/* on the green claim-card band the timeline stays a paper panel (text on green would not read) */
+#card .card-box, #card .timeline { background: var(--paper); padding: 20px; border-top: 0; border-radius: 4px; }
+.section { scroll-margin-top: 64px; }
+
+/* ---------- same field, two futures: one big drawing, little text ---------- */
+.bio-sec { padding: 56px 0 40px; background: var(--cream); }
+.bio-title { font-size: clamp(40px, 7vw, 92px); line-height: .95; letter-spacing: -.04em; font-weight: 800; color: var(--ink); margin: 0 0 28px; max-width: 14em; text-wrap: balance; }
+.bio { --split: 100%; position: relative; margin: 0; aspect-ratio: 12 / 7; max-height: 76vh; width: 100%; overflow: hidden; background: #e9efd8;
+  border-radius: 34px 46px 30px 52px / 40px 30px 46px 34px; box-shadow: 0 1px 0 rgba(26, 40, 30, .2), 0 24px 40px -22px rgba(26, 40, 30, .45); touch-action: pan-y; }
+.bio-layer { position: absolute; inset: 0; }
+.bio-layer svg { display: block; width: 100%; height: 100%; }
+.bio-layer--with { clip-path: inset(0 0 0 var(--split)); }
+.bio-line { position: absolute; top: 0; bottom: 0; left: var(--split); width: 3px; margin-left: -1.5px; background: var(--cream); box-shadow: 0 0 0 1px rgba(26, 46, 39, .35); pointer-events: none; }
+.bio-grip { position: absolute; top: 50%; left: var(--split); width: 64px; height: 64px; margin: -32px 0 0 -32px; border-radius: 50%; background: var(--cream); color: var(--ink); display: grid; place-items: center; box-shadow: 0 0 0 3px var(--ink), 0 8px 18px rgba(0, 0, 0, .3); pointer-events: none; }
+.bio-grip svg { width: 34px; height: 22px; }
+.bio-tag { position: absolute; bottom: 18px; font-weight: 800; font-size: clamp(16px, 2vw, 22px); letter-spacing: .02em; color: var(--ink); background: var(--cream); padding: 6px 14px; border: 2px solid var(--ink); pointer-events: none; }
+.bio-tag--left { left: 18px; } .bio-tag--right { right: 18px; }
+.bio-range { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; }
+.bio:has(.bio-range:focus-visible) { outline: 4px solid var(--orange-dark); outline-offset: 4px; }
+.bio-note { margin: 16px 0 0; max-width: 40em; font-size: 16px; color: var(--soft); }
+@media (max-width: 600px) { .bio { aspect-ratio: 4 / 5; } .bio-grip { width: 56px; height: 56px; margin: -28px 0 0 -28px; } .bio-tag { bottom: 12px; padding: 4px 10px; } .bio-tag--left { left: 10px; } .bio-tag--right { right: 10px; } }
+@media print { .bio-sec { display: none; } }
+.bio-sec { padding: 40px 0 32px; }
+.bio-title { font-size: clamp(36px, 5.6vw, 72px); margin-bottom: 22px; }
+.bio { aspect-ratio: 2 / 1; max-height: 64vh; }
+@media (max-width: 600px) { .bio { aspect-ratio: 4 / 5; max-height: none; } }
+@media (max-width: 600px) { .bio-tag { font-size: 15px; } .bio-tag--left { bottom: 60px; } }
+
+/* found parts as little paper pieces, like in the story: the same idea, now on your own claim */
+.slot.is-found .slot-text, .slot.is-manual .slot-tip:first-of-type { display: inline-block; background: #fffdf9; padding: 6px 12px; border-left: 5px solid var(--soft); box-shadow: 3px 4px 0 rgba(42, 68, 59, .18); rotate: -.7deg; }
+.slot:nth-child(even).is-found .slot-text { rotate: .6deg; }
+.slot--amount .slot-text { border-left-color: var(--b-amount); } .slot--unit .slot-text { border-left-color: var(--b-unit); }
+.slot--purpose .slot-text { border-left-color: var(--b-purpose); } .slot--checker .slot-text { border-left-color: var(--b-checker); }
+.slot--limit .slot-text { border-left-color: var(--b-limit); } .slot--frequency .slot-text { border-left-color: var(--b-frequency); }
+.bio-grip { left: clamp(32px, var(--split), calc(100% - 32px)); }
+@media (max-width: 600px) { .bio-grip { left: clamp(28px, var(--split), calc(100% - 28px)); } }
+
+/* the slideshow: tabs, the Naturalis drawing, three facts and the credit */
+.bio-tabs { display: flex; gap: 10px; margin: 0 0 16px; flex-wrap: wrap; }
+.bio-tab { font: inherit; font-size: 17px; font-weight: 800; min-height: 48px; padding: 8px 20px; cursor: pointer; color: var(--ink); background: transparent; border: 2.5px solid var(--ink); border-radius: 4px; }
+.bio-tab[aria-pressed="true"] { background: var(--ink); color: var(--cream); }
+.bio-tab:focus-visible { outline: 3px solid var(--orange-dark); outline-offset: 3px; }
+.bio[hidden], .bio-note[hidden], .bio-facts[hidden] { display: none; }
+.bio-layer img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.bio-facts { margin: 22px 0 0; max-width: 54em; }
+.bio-facts h3 { font-size: 16px; font-weight: 800; text-transform: uppercase; letter-spacing: .06em; color: var(--soft); margin: 0 0 8px; }
+.bio-facts ul { margin: 0 0 12px; padding-left: 20px; font-size: 19px; font-weight: 700; color: var(--ink); }
+.bio-facts li { margin: 0 0 6px; }
+.bio-credit { margin: 0; font-size: 16px; color: var(--soft); }
+.bio-credit a { color: var(--green); font-weight: 700; }
+/* the Naturalis drawings keep their own proportions; a slight zoom trims the torn white paper edge */
+.bio[data-slide="dairy"] { aspect-ratio: 1395 / 1210; width: min(100%, calc(62vh * 1.153)); margin-inline: auto; max-height: none; }
+.bio-layer img { transform: scale(1.06); transform-origin: left bottom; }
+@media (max-width: 600px) { .bio[data-slide="dairy"] { width: 100%; } }
+.bio-layer img { transform: scale(1.1); transform-origin: 50% 42%; }
+@media (min-width: 960px) {
+  .bio-sec .wrap { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); column-gap: 56px; align-items: center; }
+  .bio-title, .bio-tabs, .bio-note { grid-column: 1 / -1; }
+  .bio[data-slide="dairy"] { grid-column: 1; width: 100%; margin: 0; }
+  .bio[data-slide="field"] { grid-column: 1 / -1; }
+  .bio-facts { grid-column: 2; margin: 0; }
+  .bio-facts ul { font-size: 22px; }
+}

@@ -1,0 +1,6 @@
+dairy-with.webp and dairy-without.webp
+Source: Naturalis Biodiversity Center, info card "Koemelkproducten", series "Biodiversiteit op je bord" (infokaarten), 15 July 2026.
+Research: Melissa Ramdayal. Illustrations and design: Marit Moerman.
+Licence: Creative Commons Attribution 4.0 International (CC BY 4.0), https://creativecommons.org/licenses/by/4.0/
+Changes made: the two drawings were cut out of the card, cropped, converted to WebP and placed side by side in a compare slider. They are not endorsed by Naturalis.
+The card itself says its drawings show a contrast and are not a realistic picture.
