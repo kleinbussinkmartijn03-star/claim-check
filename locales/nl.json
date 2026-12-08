@@ -1,11 +1,11 @@
 {
   "_help": "Alle Nederlandse tekst op de pagina. Woorden tussen {accolades} vult de pagina zelf in: laat die staan. Sleutels die eindigen op .one / .other zijn enkelvoud / meervoud.",
   "meta": {
-    "title": "Claimcheck · fictief voorbeeld",
+    "title": "Claimcheck: fictief voorbeeld",
     "description": "Controleer hoe een biodiversiteitsclaim is geschreven voordat gasten hem zien. Studentenprototype. Fictief voorbeeld."
   },
-  "banner": "Fictief voorbeeld · geen geverifieerde claim",
-  "bannerLive": "Deze pagina checkt alleen de tekst · hij kan een claim niet verifiëren",
+  "banner": "Fictief voorbeeld. Geen geverifieerde claim.",
+  "bannerLive": "Deze pagina controleert alleen de formulering. Ze kan een claim niet verifiëren.",
   "skip": "Naar de inhoud",
   "langLabel": "Taal",
   "nav": {
@@ -21,24 +21,18 @@
     "guest": "Als gast"
   },
   "hero": {
-    "kicker": "Het verhaal achter je melk · voor retail en horeca",
-    "lead": "Typ je claim en zie hem uiteenvallen in zijn onderdelen. Beantwoord zes korte vragen, pas aan wat aandacht vraagt en neem een claimkaart mee naar je team.",
+    "lead": "Zie wat je claim zegt, wat een gast kan nagaan en wat nog ontbreekt. Voor retail en horeca. Claim Check leest alleen de formulering: het controleert niet of de claim klopt.",
     "art": "Illustratie: een weiland met gras, kleine oranje bloemen en een kievit op een houten paal.",
-    "t1": "Is je claim",
-    "t2": "klaar",
-    "t3": "voor je gasten?",
-    "cta": "Start de check",
+    "cta": "Controleer een claim",
     "flyerCap": "“Probeer het met je eigen claim: scan de QR-code op de achterkant.” Deze pagina is waar die code naartoe leidt.",
-    "tryLabel": "Probeer het met je eigen claim",
-    "tryPh": "Plak of typ je claim",
-    "tryGo": "Check",
     "flyerFrontAlt": "Voorkant van de gedrukte flyer: “2 cents of every litre goes to a nature fund for meadow birds.” Wie controleert dit: de Meadow Nest Foundation, een onafhankelijke natuurorganisatie, los van het fonds, die de uitkomst elk jaar publiceert op meadownest.example/nests (een verzonnen adres). Daaronder een weiland met een kievit op een paal.",
     "flyerBackAlt": "Achterkant van de gedrukte flyer: hoe je een claim schrijft die standhoudt, zes vragen, een lijst Niet zeggen, en een zin voor personeel en voor de menukaart.",
-    "qrDev": "Hier komt de QR-code (alleen te zien op een lokale testserver)"
+    "qrDev": "Hier komt de QR-code (alleen te zien op een lokale testserver)",
+    "title": "Maak biodiversiteitsclaims die een gast kan nagaan."
   },
   "anatomy": {
     "pill": "Jouw claim",
-    "hint": "Typ of plak je claim. Gekleurde delen kan een gast nagaan. “Controleer dit” betekent dat de pagina het niet vond.",
+    "hint": "Typ of plak je claim. Gekleurde delen kan een gast nagaan.",
     "label": "Jouw claim",
     "placeholder": "Bijvoorbeeld: van elke liter gaat 2 cent naar een natuurfonds voor weidevogels.",
     "examples": "Probeer een fictief voorbeeld (namen en webadressen zijn verzonnen):",
@@ -63,7 +57,11 @@
     "patterns": "Deze checks zijn woordpatronen. Ze missen dingen en markeren soms iets wat prima is.",
     "softNote": "Telt niet als punt om te verbeteren: de patronen voor dit onderdeel zijn niet betrouwbaar genoeg.",
     "fictionalAddr": "(fictief adres)",
-    "unclear": "gevonden, maar een gast kan het niet nagaan"
+    "unclear": "gevonden, maar een gast kan het niet nagaan",
+    "count": {
+      "one": "1 teken",
+      "other": "{n} tekens"
+    }
   },
   "parts": {
     "amount": {
@@ -120,7 +118,7 @@
   },
   "questions": {
     "title": "Zes vragen",
-    "hint": "Beantwoord elke vraag eerlijk. “Weet ik niet” telt als punt om naar te kijken.",
+    "hint": "‘Weet ik niet’ telt als een punt om naar te kijken.",
     "extraTitle": "Extra bij dit soort claim",
     "yes": "Ja",
     "no": "Nee",
@@ -246,7 +244,7 @@
   },
   "builder": {
     "pill": "Je resultaat",
-    "hint": "Kopieer de zin voor personeel en de regel voor de menukaart. Vul daarna de claimkaart in, zodat iemand de claim actueel houdt.",
+    "hint": "Kopieer wat je nodig hebt en vul daarna de claimkaart in.",
     "fill": "Invullen vanuit mijn claim",
     "filled": "Lege velden zijn ingevuld vanuit je claim. Kijk ze even na.",
     "nothingToFill": "Niets om in te vullen: typ eerst bovenaan een claim.",
@@ -275,7 +273,9 @@
       "portion": "Zeg alleen “per portie” als je leverancier echt per portie betaalt. Vraag het schriftelijk na.",
       "item": "Zeg om welk product het gaat, zodat gasten weten wat “per product” betekent."
     },
-    "amountUnitWarn": "Je bedrag noemt “{w}”, maar de eenheid staat op “{unit}”. Een bijdrage per liter is niet hetzelfde als een bijdrage per portie. Kies er één."
+    "amountUnitWarn": "Je bedrag noemt “{w}”, maar de eenheid staat op “{unit}”. Een bijdrage per liter is niet hetzelfde als een bijdrage per portie. Kies er één.",
+    "copiedBtn": "Gekopieerd",
+    "readyTitle": "Klaar voor gebruik"
   },
   "units": {
     "litre": {
@@ -310,13 +310,13 @@
     "staff": "Van {unitEvery} gaat {amount} naar {purpose}, en {checker} controleert dat {freq}.",
     "staffWhere": "Van {unitEvery} gaat {amount} naar {purpose}, en {checker} controleert dat {freq} (zie {where}).",
     "menu": "{amount} {unitPer} gaat naar {purpose}. {freqCap} gecontroleerd door {checker}.",
-    "menuWhere": "{amount} {unitPer} gaat naar {purpose}. {freqCap} gecontroleerd door {checker} · {where}",
+    "menuWhere": "{amount} {unitPer} gaat naar {purpose}. {freqCap} gecontroleerd door {checker}. Zie {where}.",
     "blank": "…",
     "fact": "{amount} {unitPer} gaat naar {purpose}."
   },
   "card": {
     "title": "Claimkaart",
-    "hint": "Een claim is zo goed als de persoon die hem actueel houdt. Vul dit in voor je claimregister.",
+    "hint": "Iemand moet de claim actueel houden. Vul dit in voor je claimregister.",
     "owner": "Eigenaar van de claim",
     "ownerPh": "Naam en functie",
     "last": "Bewijs laatst gecontroleerd",
@@ -330,7 +330,7 @@
     "json": "Download JSON",
     "csv": "Download CSV",
     "share": "Kopieer link naar deze check",
-    "linkCopied": "Link gekopieerd",
+    "linkCopied": "Link gekopieerd. Je antwoorden zitten in de link, dus iedereen die hem opent kan ze lezen.",
     "downloaded": "Bestand opgeslagen op je apparaat",
     "storedTitle": "Wat wel en niet wordt bewaard",
     "stored": [
@@ -339,7 +339,9 @@
       "Downloads worden in je browser gemaakt en alleen op je apparaat bewaard."
     ],
     "q6": "Deze velden horen bij vraag 6: “Kan de leverancier het waarmaken, kan het personeel het uitleggen, en wie houdt het actueel?” Het contact bij de leverancier gaat over de levering. De eigenaar legt de claim uit aan het personeel. De twee datums houden hem actueel.",
-    "tab": "Claimkaart"
+    "tab": "Claimkaart",
+    "exportTitle": "Bewaar en exporteer je werk",
+    "printHint": "De claimkaart op één A4."
   },
   "print": {
     "fictional": "Fictief voorbeeld",
@@ -380,7 +382,7 @@
   },
   "scenarios": {
     "title": "Begin bij een situatie",
-    "hint": "Kies de situatie die het meest op de jouwe lijkt. Of kies “Mijn eigen claim” om je eigen claim te typen.",
+    "hint": "Kies de situatie die het meest op de jouwe lijkt, of voeg je eigen toe.",
     "use": "Gebruik deze situatie",
     "own": "Mijn eigen claim",
     "ownText": "Begin met een lege claim en je eigen feiten.",
@@ -389,7 +391,7 @@
   },
   "guest": {
     "title": "Door de ogen van een gast",
-    "hint": "Zie je claim zoals een gast met haast hem ziet: op een pak melk, op de menukaart of bij de saladebar.",
+    "hint": "Zo leest een gast met haast je claim.",
     "formatLabel": "Laat zien als",
     "formats": {
       "label": "Op een pak melk",
@@ -405,7 +407,7 @@
     "tipMissed": "Staat de controleur of de grens alleen in de kleine letters? Dan zien veel gasten hem niet. Overweeg hem naar voren te halen.",
     "explain": "Dit is een eenvoudige simulatie van leesvolgorde: grote en vette tekst wordt eerst gelezen, kleine letters als laatste. Het voorspelt niet of gasten de claim geloven of vertrouwen.",
     "mockLabel": "Voorbeeld",
-    "menuDish": "Kaasplankje · Koffie · Salade",
+    "menuDish": "Kaasplank, koffie, salade",
     "counterTitle": "Onze melk",
     "ro1": "Eerst gelezen",
     "ro2": "Kleine letters, als laatste gelezen of helemaal niet"
@@ -420,13 +422,12 @@
     "staff": "Voor personeel, en op de menukaart",
     "fictional": "VOORBEELD (fictief)",
     "notVerified": "Gemaakt met Claimcheck, een studentenprototype. Deze flyer verifieert de claim niet.",
-    "missing": "— nog niet ingevuld —",
+    "missing": "(nog niet ingevuld)",
     "label": "HET VERHAAL ACHTER JE MELK · FICTIEF VOORBEELD, GEEN GEVERIFIEERDE CLAIM",
     "staffLine": "Van elke liter gaat 2 cent naar een fonds dat boeren helpt weidevogelnesten te markeren, en een onafhankelijke organisatie, los van het fonds, controleert dat en rapporteert er elk jaar over.",
     "menuLine": "Gemaakt met melk uit een programma dat 2 cent per liter geeft aan een fonds voor weidevogelnesten, elk jaar gecontroleerd door een onafhankelijke organisatie, los van het fonds.",
     "footer": "Fictief: de organisatie, de boer en de cijfers zijn ter illustratie. Gebaseerd op interviews en een gesimuleerd panel (Het Volksportret). Nog niet getest met consumenten.",
     "storyLine": "Verhaal: het fonds betaalt boeren zoals {farmer} om nesten te markeren, zodat de maaier eromheen rijdt.",
-    "fromFlyer": "Op de gedrukte flyer",
     "staffLabel": "Voor personeel",
     "menuLabel": "Op een menukaart",
     "qrLine": "Probeer het met je eigen claim: scan de QR-code op de achterkant.",
@@ -434,7 +435,8 @@
     "scan": "Scan om je eigen claim te checken",
     "report": "Lees het rapport:",
     "reportPh": "[link]",
-    "backKicker": "Eerst bewijzen, dan de claim schrijven"
+    "backKicker": "Eerst bewijzen, dan de claim schrijven",
+    "compare": "Vergelijk met de gedrukte flyer"
   },
   "timeline": {
     "title": "Tijdlijn van de claim",
@@ -449,7 +451,7 @@
     "order": "De herzieningsdatum ligt vóór de datum waarop het bewijs is gecontroleerd. Kijk de datums na."
   },
   "expo": {
-    "pageTitle": "Vind de zwakke plek · Claimcheck",
+    "pageTitle": "Vind de zwakke claim | Claimcheck",
     "title": "Vind de zwakke plek",
     "lead": "Acht fictieve claims. Tik in elke claim op het deel dat zwak is.",
     "start": "Start",
@@ -478,7 +480,7 @@
   },
   "story": {
     "kicker": "Dezelfde melk, twee zinnen",
-    "title": "Kijk hoe een claim uit elkaar valt",
+    "title": "Wat een gast echt kan nagaan",
     "lead": "Gasten kunnen “goed voor de natuur” niet controleren. Wel een bedrag, een eenheid, een doel, een controleur, hoe vaak en wat het niet laat zien.",
     "honest": "Deze pagina controleert de tekst. Alleen het bewijs laat zien of het klopt.",
     "before": "Voor",
@@ -558,15 +560,15 @@
     "link": "Test met echte claims"
   },
   "real": {
-    "pageTitle": "Test met echte claims · Claimcheck",
-    "banner": "Fictief voorbeeldinstrument · de claims hieronder zijn gescande claims, niet geverifieerd",
+    "pageTitle": "Test met echte claims | Claimcheck",
+    "banner": "Fictief voorbeeldinstrument. De claims hieronder zijn gescande claims, niet geverifieerd.",
     "bannerShort": "Fictief voorbeeld",
     "title": "Test met echte claims",
     "lead": "Wat de woordpatronen markeren, naast de eigen codering van de maker.",
     "caveat": "Dit is geen validatie. Deze claims zijn niet voor het instrument geschreven en één persoon heeft ze gecodeerd. “Gelijk” betekent alleen dat instrument en codering dezelfde kant op wijzen.",
     "missing": "Het bestand data/claims.json is er nog niet, dus er valt niets te vergelijken.",
     "missingHelp": "Voeg het bestand toe in het formaat van data/claims.example.json.",
-    "summary": "{total} claims · het instrument markeerde iets bij {flagged} · gelijk: {agree} · verschillend: {differ} · niet vergeleken: {none}",
+    "summary": "{total} claims. Het instrument markeerde iets bij {flagged}. Gelijk: {agree}, verschillend: {differ}, niet vergeleken: {none}.",
     "claim": "Claim {n}",
     "tool": "Het instrument markeerde",
     "nothing": "Niets gemarkeerd.",
@@ -607,7 +609,7 @@
     "unsure": "Weet ik niet",
     "declined": "Er is niets bewaard.",
     "thanks": "Geteld op dit apparaat.",
-    "tally": "Geteld op dit apparaat: ja {yes} · nee {no} · weet ik niet {unsure}",
+    "tally": "Geteld op dit apparaat: ja {yes}, nee {no}, weet ik niet {unsure}",
     "clear": "Wis de telling",
     "cleared": "De telling is gewist.",
     "nextVisitor": "Volgende bezoeker",
@@ -646,27 +648,27 @@
     "l3": "Stap 3 van 5",
     "l4": "Stap 4 van 5",
     "l5": "Stap 5 van 5",
-    "next1": "Volgende: check je claim →",
-    "next2": "Volgende: zes vragen →",
-    "next3": "Volgende: zo ziet een gast het →",
-    "next4": "Volgende: je resultaat →",
-    "next5": "Laatste: houd het actueel →",
+    "next1": "Volgende: check je claim",
+    "next2": "Volgende: zes vragen",
+    "next3": "Volgende: zo ziet een gast het",
+    "next4": "Volgende: je resultaat",
+    "next5": "Laatste: houd het actueel",
     "st2": "{n} van {total} onderdelen staan in je claim",
     "st3": "{n} van {total} vragen beantwoord"
   },
   "howto": {
     "title": "Check je claim in vijf stappen",
-    "lead": "Ongeveer vijf minuten. Niets van wat je typt wordt bewaard of verstuurd.",
+    "lead": "Ongeveer vijf minuten. Er gaat niets naar een server: je antwoorden staan alleen in het adres van deze pagina.",
     "s1": "Kies een situatie, of typ je eigen claim.",
-    "s2": "Zie wat er ontbreekt en vul het aan. Je krijgt een betere claim.",
+    "s2": "Vul aan wat ontbreekt voor een betere claim.",
     "s3": "Beantwoord zes korte vragen van de flyer.",
-    "s4": "Zie hoe een gast het leest: op een pak melk, een menukaart of bij de saladebar.",
-    "s5": "Neem een zin voor personeel, een regel voor de menukaart en een claimkaart mee.",
-    "start": "Begin met stap 1 →"
+    "s4": "Zie hoe een gast hem leest.",
+    "s5": "Kopieer de teksten en vul een claimkaart in.",
+    "start": "Begin met stap 1"
   },
   "fix": {
     "title": "Vul de gaten in",
-    "lead": "Vul in wat ontbreekt. Velden met “staat niet in je claim” zijn de gaten. Je betere claim verschijnt eronder terwijl je typt.",
+    "lead": "Vul aan wat ontbreekt. Je betere claim verandert mee terwijl je typt.",
     "gap": "staat niet in je claim",
     "betterTitle": "Je betere claim",
     "use": "Gebruik dit als mijn nieuwe versie",
@@ -674,14 +676,24 @@
     "needMore": "Vul eerst het bedrag, “Gaat naar” en “Wie controleert het” in."
   },
   "result": {
-    "title": "Je claim nu",
+    "title": "Wat de check vond",
     "open": {
       "one": "Nog 1 punt om naar te kijken in de formulering.",
       "other": "Nog {n} punten om naar te kijken in de formulering."
     },
     "none": "Geen punten meer in de formulering. Dat laat niet zien dat de claim klopt.",
     "empty": "Nog geen claim. Ga terug naar stap 1.",
-    "strongTitle": "In je claim",
-    "attnTitle": "Nog om naar te kijken"
+    "checkTitle": "Wat een gast kan nagaan",
+    "missingTitle": "Wat ontbreekt",
+    "improveTitle": "Zo verbeter je het",
+    "supplier": "Controleer het bewijs bij je leverancier voordat je publiceert. Deze pagina leest alleen de formulering.",
+    "askSupplier": "vraag de naam en het rapport na bij je leverancier",
+    "nothing": "Niets"
+  },
+  "tabs": {
+    "label": "Teksten om te kopiëren",
+    "claim": "Verbeterde claim",
+    "menu": "Menuregel",
+    "staff": "Voor personeel"
   }
 }

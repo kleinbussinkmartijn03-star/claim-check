@@ -55,7 +55,7 @@ function textWithBold(text, from, to, bold) {
 export function renderMock(stage, res, format, type) {
   stage.textContent = '';
   stage.classList.remove('is-reading');
-  stage.append(el('span', { class: 'stage-tag' }, t('guest.mockLabel'), ' · ', t(`guest.formats.${format}`)));
+  stage.append(el('span', { class: 'stage-tag' }, t('guest.mockLabel'), ': ', t(`guest.formats.${format}`)));
   if (!res.text.trim()) {
     stage.append(el('p', { class: 'note' }, t('guest.empty')));
     return null;

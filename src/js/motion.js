@@ -29,6 +29,9 @@ let vendor;
 let storyTl = null;
 
 /** Finish and unpin the scroll story, so the guided demo can use the same elements. */
+// the guided demo calls this (it no longer imports this file, so motion stays optional)
+window.claimCheckStopStory = () => stopStory();
+
 export function stopStory() {
   const sec = document.getElementById('story');
   if (!storyTl || !sec) return;
@@ -74,12 +77,11 @@ async function setupMotion() {
   });
 }
 
-/* ---------- hero: the editor's pen underlines the one orange word, once ---------- */
+/* ---------- hero: show the page once motion is ready (the headline has no animation since v14) ---------- */
 function intro(gsap) {
   const waiting = root.classList.contains('motion-wait');
   root.classList.remove('motion-wait');
   if (!waiting) return; // the safety timeout already showed the page: do not replay
-  gsap.from('.scribble path', { drawSVG: '0%', duration: 0.9, stagger: 0.2, ease: 'power2.inOut', delay: 0.25 });
 }
 
 /* ---------- story: "watch a claim fall apart".
@@ -133,28 +135,13 @@ function story(gsap, desktop) {
   if (pin) tl.to({}, { duration: 0.5 }); // a short hold before the pin releases
 }
 
-/* ---------- "Do not say": each phrase is crossed out with a marker as it reaches the middle
-   of the screen, like an editor striking it. Reduced motion: shown crossed out at once. ---------- */
+/* ---------- "Do not say": the strike through each phrase fades in as it reaches the middle
+   of the screen. Reduced motion: shown crossed out at once. ---------- */
 function dont(gsap) {
   $$('#dns-list li').forEach((li) => {
     gsap.fromTo(li, { '--strike': 0 }, {
       '--strike': 1, ease: 'none',
       scrollTrigger: { trigger: li, start: 'top 82%', end: 'top 50%', scrub: 0.4 }
-    });
-  });
-}
-
-/* ---------- step nav shows where you are ---------- */
-function navCurrent(ScrollTrigger) {
-  $$('.steps a[href^="#"]').forEach((a) => {
-    const sec = $(a.getAttribute('href'));
-    if (!sec) return;
-    ScrollTrigger.create({
-      trigger: sec, start: 'top 45%', end: 'bottom 45%',
-      onToggle: (self) => {
-        a.classList.toggle('is-current', self.isActive);
-        if (self.isActive) a.setAttribute('aria-current', 'step'); else a.removeAttribute('aria-current');
-      }
     });
   });
 }

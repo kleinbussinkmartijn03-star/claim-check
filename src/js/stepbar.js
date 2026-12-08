@@ -23,6 +23,8 @@ export function initStepBar() {
     }
     // between two steps (the "Do not say" band), keep the last one that was passed
     if (!current) for (const { a, sec } of links) if (sec.getBoundingClientRect().bottom <= mid) current = a;
+    // a thin line under the bar shows how far along the five steps the visitor is
+    bar.style.setProperty('--p', current ? (links.findIndex((x) => x.a === current) + 1) / links.length : 0);
     for (const { a } of links) {
       a.classList.toggle('is-current', a === current);
       if (a === current) a.setAttribute('aria-current', 'step'); else a.removeAttribute('aria-current');

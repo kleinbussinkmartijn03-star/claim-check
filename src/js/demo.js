@@ -4,7 +4,6 @@
 // It only shows and hides what the story already contains. It checks nothing and stores nothing.
 import { $, $$ } from './util.js';
 import { t } from './i18n.js';
-import { stopStory } from './motion.js';
 
 const ORDER = ['amount', 'unit', 'purpose', 'checker', 'frequency', 'limit'];
 const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -50,7 +49,7 @@ function schedule() {
 
 export function playDemo() {
   clearTimeout(timer);
-  stopStory(); // the scroll animation and the demo must not move the same pieces
+  window.claimCheckStopStory?.(); // the scroll animation (if loaded) and the demo must not move the same pieces
   step = 0;
   sec().classList.add('is-demo');
   const banner = $('.banner')?.offsetHeight || 0;

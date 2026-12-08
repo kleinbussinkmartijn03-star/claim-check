@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Claim Check · fictional example</title>
+<title>Claim Check: fictional example</title>
 <meta name="description" content="Check how a biodiversity claim is written before you show it to guests. Student prototype. Fictional example.">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#1a4d42">
+<meta name="theme-color" content="#1f3d32">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -20,7 +20,7 @@
 
 <div class="banner" role="region" aria-labelledby="banner-text">
   <div class="wrap banner-in">
-    <p class="banner-text"><span class="logo-slot" id="logo-slot" hidden></span><span id="banner-text" class="banner-long" data-i18n="banner">Fictional example · not a verified claim</span><span class="banner-short" data-i18n="bannerShort">Fictional example</span></p>
+    <p class="banner-text"><span class="logo-slot" id="logo-slot" hidden></span><span id="banner-text" class="banner-long" data-i18n="banner">Fictional example. Not a verified claim.</span><span class="banner-short" data-i18n="bannerShort">Fictional example</span></p>
     <div class="lang" role="group" aria-label="Language" data-i18n-aria-label="langLabel">
       <button type="button" data-lang="en" aria-pressed="true" lang="en">EN</button>
       <button type="button" data-lang="nl" aria-pressed="false" lang="nl">NL</button>
@@ -31,14 +31,9 @@
 <header class="hero">
   <div class="wrap hero-grid">
     <div class="hero-txt">
-      <p class="kicker" data-i18n="hero.kicker">The story behind your milk · for retailers and caterers</p>
-      <h1 id="hero-h"><span data-i18n="hero.t1">Is your claim</span> <em class="pen-word"><svg class="scribble swash" viewBox="0 0 300 60" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M6 38 C 70 26 170 24 294 32"/></svg><span data-i18n="hero.t2">ready</span></em> <span data-i18n="hero.t3">to show guests?</span></h1>
-      <form class="try" id="try-form" novalidate>
-        <label class="try-label" for="try-claim" data-i18n="hero.tryLabel">Try it with your own claim</label>
-        <span class="try-row"><input type="text" id="try-claim" autocomplete="off" data-i18n-placeholder="hero.tryPh"><button type="submit" class="btn" data-i18n="hero.tryGo">Check</button></span>
-      </form>
+      <h1 id="hero-h" data-i18n="hero.title">Make biodiversity claims a guest can check.</h1>
       <p class="lead" data-i18n="hero.lead">Type your claim and watch it fall apart into its parts.</p>
-      <p class="hero-actions"><a class="btn" href="#howto" data-i18n="hero.cta">Start the check</a> <button type="button" class="hero-link hero-demo" id="demo-hero" data-i18n="demo.hero">Watch the 10-second demo</button></p>
+      <p class="hero-actions"><a class="btn" id="hero-cta" href="#anatomy" data-i18n="hero.cta">Check a claim</a> <button type="button" class="hero-link hero-demo" id="demo-hero" data-i18n="demo.hero">Watch the 10-second demo</button></p>
     </div>
     <figure class="flyer-obj" aria-labelledby="flyer-cap">
       <div class="sheets">
@@ -174,6 +169,7 @@
 <!-- SCENARIO CARDS -->
 <section id="scenarios" class="section" aria-labelledby="scenarios-h">
   <div class="wrap">
+    <p class="step-num" aria-hidden="true">01<span>/05</span></p>
     <p class="step-label" data-i18n="flow.l1">Step 1 of 5</p>
     <h2 class="title" id="scenarios-h" data-i18n="scenarios.title">Start from a situation</h2>
     <p class="hint" data-i18n="scenarios.hint">Three fictional situations for caterers.</p>
@@ -186,6 +182,7 @@
 <!-- A. CLAIM ANATOMY -->
 <section id="anatomy" class="section" aria-labelledby="anatomy-h">
   <div class="wrap">
+    <p class="step-num" aria-hidden="true">02<span>/05</span></p>
     <p class="step-label" data-i18n="flow.l2">Step 2 of 5</p>
     <h2 class="title" id="anatomy-h" data-i18n="anatomy.pill">Your claim</h2>
     <p class="hint" data-i18n="anatomy.hint">Type or paste the sentence you want to show guests.</p>
@@ -193,6 +190,7 @@
       <div class="claim-input">
         <label class="f" for="claim" data-i18n="anatomy.label">Your claim</label>
         <textarea id="claim" rows="4" autocomplete="off" spellcheck="true" data-i18n-placeholder="anatomy.placeholder"></textarea>
+        <p class="claim-count" id="claim-count" aria-live="off"></p>
         <label class="f f--small" for="claim-type" data-i18n="anatomy.typeLabel">What kind of claim is it?</label>
         <select id="claim-type"></select>
         <p class="ex-label" id="ex-label" data-i18n="anatomy.examples">Try a fictional example (names and web addresses are made up):</p>
@@ -226,7 +224,7 @@
         <div class="field"><label class="f" for="b-where" data-i18n="builder.where">Where to look</label><input type="text" id="b-where" data-i18n-placeholder="builder.wherePh" autocomplete="off"></div>
         <div class="field full"><label class="f" for="b-limit" data-i18n="builder.limit">What the proof does not show</label><input type="text" id="b-limit" data-i18n-placeholder="builder.limitPh" autocomplete="off"></div>
       </div>
-      <div class="better" aria-live="polite">
+      <div class="better">
         <h3 class="better-h" data-i18n="fix.betterTitle">Your better claim</h3>
         <p class="better-text" id="better-text"></p>
         <p class="row"><button type="button" class="btn" id="better-use" data-i18n="fix.use">Use this as my new version</button></p>
@@ -241,6 +239,7 @@
 <!-- B. SIX QUESTIONS -->
 <section id="questions" class="section" aria-labelledby="questions-h">
   <div class="wrap">
+    <p class="step-num" aria-hidden="true">03<span>/05</span></p>
     <p class="step-label" data-i18n="flow.l3">Step 3 of 5</p>
     <p class="kicker q-kicker" data-i18n="flyer.backKicker">Prove it first, then write the claim</p>
     <h2 class="title" id="questions-h" data-i18n="questions.title">Six questions</h2>
@@ -257,6 +256,7 @@
 </section>
 
 <!-- DO NOT SAY: the page's warning, the one orange band -->
+<div class="ribbon" aria-hidden="true"><div class="ribbon-band"><div class="ribbon-track" id="ribbon-track"></div></div></div>
 <section id="dont" class="dont" aria-labelledby="dont-h">
   <div class="wrap">
     <p class="dont-kicker" data-i18n="dont.kicker">From the back of the flyer</p>
@@ -269,6 +269,7 @@
 <!-- GUEST'S EYE VIEW -->
 <section id="guest" class="section" aria-labelledby="guest-h">
   <div class="wrap">
+    <p class="step-num" aria-hidden="true">04<span>/05</span></p>
     <p class="step-label" data-i18n="flow.l4">Step 4 of 5</p>
     <h2 class="title" id="guest-h" data-i18n="guest.title">Guest's eye view</h2>
     <p class="hint" data-i18n="guest.hint">See your claim the way a hurried guest does.</p>
@@ -295,30 +296,23 @@
 <!-- D. SENTENCE BUILDER -->
 <section id="builder" class="section" aria-labelledby="builder-h">
   <div class="wrap">
+    <p class="step-num" aria-hidden="true">05<span>/05</span></p>
     <p class="step-label" data-i18n="flow.l5">Step 5 of 5</p>
     <h2 class="title" id="builder-h" data-i18n="builder.pill">Make it usable</h2>
     <p class="hint" data-i18n="builder.hint">Fill in the facts.</p>
-    <div class="result-now" aria-live="polite">
-      <h3 class="out-h" data-i18n="result.title">Your claim now</h3>
-      <p class="result-claim" id="r-claim"></p>
-      <p class="result-open" id="r-open"></p>
-      <div class="result-cols" id="r-cols" hidden>
-        <div><h4 data-i18n="result.strongTitle">In your claim</h4><ul id="r-strong"></ul></div>
-        <div><h4 data-i18n="result.attnTitle">Still to look at</h4><ul id="r-attn"></ul></div>
-      </div>
-    </div>
     <div class="builder">
-      <div class="outputs" aria-live="polite">
+      <div class="outputs">
+        <h3 class="ready-h" data-i18n="builder.readyTitle">Ready to use</h3>
         <p class="warn" id="o-warn" hidden></p>
-        <div class="out">
-          <h3 class="out-h" data-i18n="builder.staff">For staff, in one sentence</h3>
-          <p id="o-staff" class="out-text"></p>
-          <button type="button" class="btn btn--ghost btn--small" data-copy="o-staff" data-i18n="builder.copy">Copy</button>
-        </div>
-        <div class="out out--menu">
-          <h3 class="out-h" data-i18n="builder.menu">On a menu or counter</h3>
-          <p id="o-menu" class="out-text menu-line"></p>
-          <button type="button" class="btn btn--ghost btn--small" data-copy="o-menu" data-i18n="builder.copy">Copy</button>
+        <div class="tabs" id="out-tabs">
+          <div class="tablist" role="tablist" aria-label="Texts to copy" data-i18n-aria-label="tabs.label">
+            <button type="button" role="tab" id="tab-claim" aria-controls="panel-claim" aria-selected="true"><svg class="ico" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-file-text"></use></svg><span data-i18n="tabs.claim">Improved claim</span></button>
+            <button type="button" role="tab" id="tab-menu" aria-controls="panel-menu" aria-selected="false" tabindex="-1"><svg class="ico" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-utensils"></use></svg><span data-i18n="tabs.menu">Menu line</span></button>
+            <button type="button" role="tab" id="tab-staff" aria-controls="panel-staff" aria-selected="false" tabindex="-1"><svg class="ico" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-users"></use></svg><span data-i18n="tabs.staff">For staff</span></button>
+          </div>
+          <div class="tabpanel" role="tabpanel" id="panel-claim" aria-labelledby="tab-claim"><p id="o-claim" class="out-text out-text--claim"></p><button type="button" class="btn btn--small" data-copy="o-claim" data-i18n="builder.copy">Copy</button></div>
+          <div class="tabpanel" role="tabpanel" id="panel-menu" aria-labelledby="tab-menu" hidden><p id="o-menu" class="out-text menu-line"></p><button type="button" class="btn btn--small" data-copy="o-menu" data-i18n="builder.copy">Copy</button></div>
+          <div class="tabpanel" role="tabpanel" id="panel-staff" aria-labelledby="tab-staff" hidden><p id="o-staff" class="out-text"></p><button type="button" class="btn btn--small" data-copy="o-staff" data-i18n="builder.copy">Copy</button></div>
         </div>
         <div class="out" id="o-limit-box" hidden>
           <h3 class="out-h" data-i18n="builder.ifAsked">If a guest asks what it does not show</h3>
@@ -328,11 +322,22 @@
         <p class="status" id="copy-status" role="status"></p>
       </div>
     </div>
-    <aside class="from-flyer" aria-labelledby="from-flyer-h">
-      <h3 id="from-flyer-h" data-i18n="flyer.fromFlyer">On the printed flyer</h3>
+    <div class="result-now">
+      <h3 class="out-h" data-i18n="result.title">Your claim now</h3>
+      <p class="result-claim" id="r-claim" hidden></p>
+      <p class="result-open" id="r-open" role="status" aria-atomic="true"></p>
+      <div class="result-sections" id="r-cols" hidden>
+        <section class="rs rs-check"><h4><svg class="ico" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-circle-check"></use></svg><span data-i18n="result.checkTitle">What a guest can check</span></h4><ul id="r-check"></ul></section>
+        <section class="rs rs-missing"><h4><svg class="ico" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-circle-dashed"></use></svg><span data-i18n="result.missingTitle">What is missing</span></h4><ul id="r-missing"></ul></section>
+        <section class="rs rs-improve"><h4><svg class="ico" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-pencil-line"></use></svg><span data-i18n="result.improveTitle">How to improve it</span></h4><ul id="r-improve"></ul></section>
+      </div>
+      <p class="rs-supplier"><svg class="ico" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-truck"></use></svg><span data-i18n="result.supplier">Before you publish, confirm the evidence with your supplier.</span></p>
+    </div>
+    <details class="from-flyer">
+      <summary data-i18n="flyer.compare">Compare with the printed flyer</summary>
       <p><b data-i18n="flyer.staffLabel">For staff</b> <span data-i18n="flyer.staffLine"></span></p>
       <p><b data-i18n="flyer.menuLabel">On a menu</b> <span data-i18n="flyer.menuLine"></span></p>
-    </aside>
+    </details>
     <p class="next"><a class="btn next-btn" href="#card" data-i18n="flow.next5">Next</a></p>
   </div>
 </section>
@@ -353,15 +358,18 @@
       <p class="warn full" id="k-review-warn" hidden data-i18n="card.reviewPassed"></p>
     </div>
     <div class="timeline card-box" id="timeline"></div>
-    <div class="row actions">
-      <button type="button" class="btn" id="btn-print" data-i18n="card.print">Print or save as PDF</button>
-      <button type="button" class="btn btn--ghost" id="btn-json" data-i18n="card.json">Download JSON</button>
-      <button type="button" class="btn btn--ghost" id="btn-csv" data-i18n="card.csv">Download CSV</button>
-      <button type="button" class="btn btn--ghost" id="btn-share" data-i18n="card.share">Copy link to this check</button>
-    </div>
-    <div class="flyer-row">
-      <button type="button" class="btn" id="btn-flyer" data-i18n="flyer.make">Make a flyer (A4)</button>
-      <p class="flyer-hint" data-i18n="flyer.hint">Two A4 pages in the style of the printed flyer.</p>
+    <div class="export">
+      <h3 class="export-h" data-i18n="card.exportTitle">Save and export your work</h3>
+      <div class="export-main">
+        <button type="button" class="btn" id="btn-print" data-i18n="card.print">Print or save as PDF</button>
+        <p class="export-hint" data-i18n="card.printHint">The claim card on one A4 page.</p>
+      </div>
+      <ul class="export-more">
+        <li><button type="button" class="link-btn" id="btn-json" data-i18n="card.json">Download JSON</button></li>
+        <li><button type="button" class="link-btn" id="btn-csv" data-i18n="card.csv">Download CSV</button></li>
+        <li><button type="button" class="link-btn" id="btn-share" data-i18n="card.share">Copy link to this check</button></li>
+        <li><button type="button" class="link-btn" id="btn-flyer" data-i18n="flyer.make">Make a flyer (A4)</button> <span class="export-note" data-i18n="flyer.hint">Two A4 pages in the style of the printed flyer.</span></li>
+      </ul>
     </div>
     <p class="status" id="card-status" role="status"></p>
     <div class="stored">

@@ -7,6 +7,19 @@ export const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel
  * Build an element safely. Text children are inserted as text nodes, never as HTML,
  * so text typed by a user (or arriving in a shared link) can never inject markup.
  */
+/** A Lucide icon from assets/icons.svg. Icons sit next to words, so screen readers skip them. */
+export function icon(name) {
+  const ns = 'http://www.w3.org/2000/svg';
+  const svg = document.createElementNS(ns, 'svg');
+  svg.setAttribute('class', 'ico');
+  svg.setAttribute('aria-hidden', 'true');
+  svg.setAttribute('focusable', 'false');
+  const use = document.createElementNS(ns, 'use');
+  use.setAttribute('href', `assets/icons.svg#i-${name}`);
+  svg.append(use);
+  return svg;
+}
+
 export function el(tag, attrs = {}, ...children) {
   const node = document.createElement(tag);
   for (const [k, v] of Object.entries(attrs || {})) {

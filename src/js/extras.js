@@ -1,5 +1,7 @@
 // Scenario cards, the A4 flyer and the claim timeline.
-import { el, $ } from './util.js';
+import { el, $, icon } from './util.js';
+
+const SC_ICON = { 'menu-cheese': 'utensils', 'salad-bar': 'salad', 'counter-coffee': 'coffee' };
 import { t, lang } from './i18n.js';
 import { today } from './card.js';
 
@@ -9,7 +11,7 @@ export function renderScenarios(root, scenarios, onUse, onOwn) {
   scenarios.forEach((sc, i) => {
     const loc = sc[lang()] || sc.en;
     root.append(el('article', { class: 'sc', 'data-scenario': sc.id },
-      el('span', { class: 'sc-n', 'aria-hidden': 'true' }, String.fromCharCode(65 + i)),
+      el('span', { class: 'sc-n', 'aria-hidden': 'true' }, icon(SC_ICON[sc.id] || 'sprout')),
       el('div', { class: 'sc-body' },
         el('h3', {}, loc.title),
         el('p', {}, loc.situation)),
@@ -17,7 +19,7 @@ export function renderScenarios(root, scenarios, onUse, onOwn) {
       el('button', { type: 'button', class: 'btn', onclick: () => onUse(sc), 'aria-label': `${t('scenarios.use')}: ${loc.title}` }, t('scenarios.use'))));
   });
   root.append(el('article', { class: 'sc sc--own' },
-    el('span', { class: 'sc-n', 'aria-hidden': 'true' }, '+'),
+    el('span', { class: 'sc-n', 'aria-hidden': 'true' }, icon('pencil-line')),
     el('div', { class: 'sc-body' },
       el('h3', {}, t('scenarios.own')),
       el('p', {}, t('scenarios.ownText'))),

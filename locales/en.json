@@ -1,11 +1,11 @@
 {
   "_help": "All English text on the page. Change any sentence here. Words in {curly brackets} are filled in by the page: keep them. Keys ending in .one / .other are singular / plural.",
   "meta": {
-    "title": "Claim Check · fictional example",
+    "title": "Claim Check: fictional example",
     "description": "Check how a biodiversity claim is written before you show it to guests. Student prototype. Fictional example."
   },
-  "banner": "Fictional example · not a verified claim",
-  "bannerLive": "This page checks wording only · it cannot verify a claim",
+  "banner": "Fictional example. Not a verified claim.",
+  "bannerLive": "This page checks wording only. It cannot verify a claim.",
   "skip": "Skip to content",
   "langLabel": "Language",
   "nav": {
@@ -21,24 +21,18 @@
     "guest": "Guest view"
   },
   "hero": {
-    "kicker": "The story behind your milk · for retailers and caterers",
-    "lead": "Type your claim and watch it fall apart into its parts. Answer six quick questions, fix what needs a look and take a claim card back to your team.",
+    "lead": "See what your claim says, what can be checked and what is still missing. For retailers and caterers. Claim Check reads the wording only: it does not check whether the claim is true.",
     "art": "Illustration: a meadow with grass, small orange flowers and a lapwing on a wooden fence post.",
-    "t1": "Is your claim",
-    "t2": "ready",
-    "t3": "to show guests?",
-    "cta": "Start the check",
+    "cta": "Check a claim",
     "flyerCap": "“Try it on your own claim: scan the QR code on the back.” This page is where that code leads.",
-    "tryLabel": "Try it with your own claim",
-    "tryPh": "Paste or type your claim",
-    "tryGo": "Check",
     "flyerFrontAlt": "Front of the printed flyer: “2 cents of every litre goes to a nature fund for meadow birds.” Who checks this: the Meadow Nest Foundation, an independent nature organisation, separate from the fund, which publishes the result every year at meadownest.example/nests (a made-up address). Below it, a meadow with a lapwing on a fence post.",
     "flyerBackAlt": "Back of the printed flyer: how to write a claim that holds up, six questions, a Do not say list, and a sentence for staff and for the menu.",
-    "qrDev": "QR goes here (only shown on a local test server)"
+    "qrDev": "QR goes here (only shown on a local test server)",
+    "title": "Make biodiversity claims a guest can check."
   },
   "anatomy": {
     "pill": "Your claim",
-    "hint": "Type or paste your claim. Coloured parts are what a guest could check. “Check this” means the page did not find it.",
+    "hint": "Type or paste your claim. Coloured parts are what a guest can check.",
     "label": "Your claim",
     "placeholder": "For example: 2 cents of every litre goes to a nature fund for meadow birds.",
     "examples": "Try a fictional example (names and web addresses are made up):",
@@ -63,7 +57,11 @@
     "patterns": "These checks are word patterns. They will miss things and flag things that are fine.",
     "softNote": "Not counted as a point to fix: the patterns for this part are not reliable enough.",
     "fictionalAddr": "(fictional address)",
-    "unclear": "found, but a guest cannot check it"
+    "unclear": "found, but a guest cannot check it",
+    "count": {
+      "one": "1 character",
+      "other": "{n} characters"
+    }
   },
   "parts": {
     "amount": {
@@ -120,7 +118,7 @@
   },
   "questions": {
     "title": "Six questions",
-    "hint": "Answer each question honestly. “Not sure” counts as a point to look at.",
+    "hint": "“Not sure” counts as a point to look at.",
     "extraTitle": "Extra for this type of claim",
     "yes": "Yes",
     "no": "No",
@@ -246,7 +244,7 @@
   },
   "builder": {
     "pill": "Your result",
-    "hint": "Copy the sentence for staff and the line for the menu. Then fill in the claim card, so someone keeps the claim up to date.",
+    "hint": "Copy what you need, then fill in the claim card.",
     "fill": "Fill in from my claim",
     "filled": "Empty fields were filled in from your claim. Check them.",
     "nothingToFill": "Nothing to fill in: type a claim at the top first.",
@@ -275,7 +273,9 @@
       "portion": "Only say “per portion” if your supplier really pays per portion. Check this in writing.",
       "item": "Say which product this is, so guests know what “per item” means."
     },
-    "amountUnitWarn": "Your amount mentions “{w}”, but the unit is set to “{unit}”. A contribution per litre is not the same as one per portion. Pick one."
+    "amountUnitWarn": "Your amount mentions “{w}”, but the unit is set to “{unit}”. A contribution per litre is not the same as one per portion. Pick one.",
+    "copiedBtn": "Copied",
+    "readyTitle": "Ready to use"
   },
   "units": {
     "litre": {
@@ -310,13 +310,13 @@
     "staff": "For {unitEvery}, {amount} goes to {purpose}, and {checker} checks it {freq}.",
     "staffWhere": "For {unitEvery}, {amount} goes to {purpose}, and {checker} checks it {freq} (see {where}).",
     "menu": "{amount} {unitPer} goes to {purpose}. Checked {freq} by {checker}.",
-    "menuWhere": "{amount} {unitPer} goes to {purpose}. Checked {freq} by {checker} · {where}",
+    "menuWhere": "{amount} {unitPer} goes to {purpose}. Checked {freq} by {checker}. See {where}.",
     "blank": "…",
     "fact": "{amount} {unitPer} goes to {purpose}."
   },
   "card": {
     "title": "Claim card",
-    "hint": "A claim is only as good as the person who keeps it up to date. Fill this in for your claim register.",
+    "hint": "Someone has to keep the claim up to date. Fill this in for your claim register.",
     "owner": "Claim owner",
     "ownerPh": "Name and role",
     "last": "Evidence last checked",
@@ -330,7 +330,7 @@
     "json": "Download JSON",
     "csv": "Download CSV",
     "share": "Copy link to this check",
-    "linkCopied": "Link copied",
+    "linkCopied": "Link copied. Your answers are part of the link, so anyone who opens it can read them.",
     "downloaded": "File saved to your device",
     "storedTitle": "What is and is not stored",
     "stored": [
@@ -339,7 +339,9 @@
       "Downloads are made in your browser and saved on your device only."
     ],
     "q6": "These fields answer question 6: “Can the supplier deliver it, can staff explain it, and who keeps it up to date?” The supplier contact is about delivery. The claim owner explains it to staff. The two dates keep it up to date.",
-    "tab": "Claim card"
+    "tab": "Claim card",
+    "exportTitle": "Save and export your work",
+    "printHint": "The claim card on one A4 page."
   },
   "print": {
     "fictional": "Fictional example",
@@ -380,7 +382,7 @@
   },
   "scenarios": {
     "title": "Start from a situation",
-    "hint": "Pick the situation that looks most like yours. Or choose “Add my own” to type your own claim.",
+    "hint": "Pick the one closest to yours, or add your own.",
     "use": "Use this situation",
     "own": "Add my own",
     "ownText": "Start with an empty claim and your own facts.",
@@ -389,7 +391,7 @@
   },
   "guest": {
     "title": "Guest's eye view",
-    "hint": "See your claim the way a hurried guest does: on a milk carton, on the menu or at the salad bar.",
+    "hint": "How a hurried guest reads your claim.",
     "formatLabel": "Show it as",
     "formats": {
       "label": "On a milk carton",
@@ -405,7 +407,7 @@
     "tipMissed": "If the checker or the limit only sits in the small print, many guests will not see it. Think about moving it up.",
     "explain": "This is a simple simulation of reading order: large and bold text is read first, small print last. It is not a prediction of whether guests will believe or trust the claim.",
     "mockLabel": "Mock-up",
-    "menuDish": "Cheese board · Coffee · Salad",
+    "menuDish": "Cheese board, coffee, salad",
     "counterTitle": "Our milk",
     "ro1": "Read first",
     "ro2": "Small print, read last or not at all"
@@ -420,13 +422,12 @@
     "staff": "For staff, and on the menu",
     "fictional": "EXAMPLE (fictional)",
     "notVerified": "Made with Claim Check, a student prototype. This flyer does not verify the claim.",
-    "missing": "— not filled in yet —",
+    "missing": "(not filled in yet)",
     "label": "THE STORY BEHIND YOUR MILK · FICTIONAL EXAMPLE, NOT A VERIFIED CLAIM",
     "staffLine": "For every litre, 2 cents goes to a fund that helps farmers mark meadow-bird nests, and an independent organisation, separate from the fund, checks it and reports every year.",
     "menuLine": "Made with milk from a programme that gives 2 cents per litre to a meadow-bird nest fund, checked yearly by an independent organisation, separate from the fund.",
     "footer": "Fictional: the organisation, farmer and figures are illustrative. Based on interviews and a simulated panel (Het Volksportret). Not yet tested with consumers.",
     "storyLine": "Story: the fund pays farmers like {farmer} to mark nests, so the mower drives around them.",
-    "fromFlyer": "On the printed flyer",
     "staffLabel": "For staff",
     "menuLabel": "On a menu",
     "qrLine": "Try it on your own claim: scan the QR code on the back.",
@@ -434,7 +435,8 @@
     "scan": "Scan to check your own claim",
     "report": "Read the report:",
     "reportPh": "[link]",
-    "backKicker": "Prove it first, then write the claim"
+    "backKicker": "Prove it first, then write the claim",
+    "compare": "Compare with the printed flyer"
   },
   "timeline": {
     "title": "Claim timeline",
@@ -449,7 +451,7 @@
     "order": "The review date is before the date the evidence was last checked. Check the dates."
   },
   "expo": {
-    "pageTitle": "Spot the weak claim · Claim Check",
+    "pageTitle": "Spot the weak claim | Claim Check",
     "title": "Spot the weak claim",
     "lead": "Eight fictional claims. In each one, tap the part that is weak.",
     "start": "Start",
@@ -478,7 +480,7 @@
   },
   "story": {
     "kicker": "Same milk, two sentences",
-    "title": "Watch a claim fall apart",
+    "title": "What a guest can actually check",
     "lead": "Guests cannot check “good for nature”. They can check an amount, a unit, a purpose, a checker, how often and what it does not show.",
     "honest": "This page checks the writing. Only the evidence shows whether it is true.",
     "before": "Before",
@@ -558,15 +560,15 @@
     "link": "Test with real claims"
   },
   "real": {
-    "pageTitle": "Test with real claims · Claim Check",
-    "banner": "Fictional example tool · the claims below are scanned claims, not verified",
+    "pageTitle": "Test with real claims | Claim Check",
+    "banner": "Fictional example tool. The claims below are scanned claims, not verified.",
     "bannerShort": "Fictional example tool",
     "title": "Test with real claims",
     "lead": "What the word patterns flag, next to the builder’s own coding.",
     "caveat": "This is not a validation. These claims were not written for the tool, and one person coded them. “Agree” only means the tool and the coding point the same way.",
     "missing": "The file data/claims.json is not there yet, so there is nothing to compare.",
     "missingHelp": "Add the file in the format of data/claims.example.json.",
-    "summary": "{total} claims · the tool flagged something in {flagged} · agree: {agree} · differ: {differ} · not compared: {none}",
+    "summary": "{total} claims. The tool flagged something in {flagged}. Agree: {agree}, differ: {differ}, not compared: {none}.",
     "claim": "Claim {n}",
     "tool": "The tool flagged",
     "nothing": "Nothing flagged.",
@@ -607,7 +609,7 @@
     "unsure": "Not sure",
     "declined": "Nothing was stored.",
     "thanks": "Counted on this device.",
-    "tally": "Counted on this device: yes {yes} · no {no} · not sure {unsure}",
+    "tally": "Counted on this device: yes {yes}, no {no}, not sure {unsure}",
     "clear": "Delete the count",
     "cleared": "The count is deleted.",
     "nextVisitor": "Next visitor",
@@ -646,27 +648,27 @@
     "l3": "Step 3 of 5",
     "l4": "Step 4 of 5",
     "l5": "Step 5 of 5",
-    "next1": "Next: check your claim →",
-    "next2": "Next: six questions →",
-    "next3": "Next: how a guest sees it →",
-    "next4": "Next: your result →",
-    "next5": "Last: keep it up to date →",
+    "next1": "Next: check your claim",
+    "next2": "Next: six questions",
+    "next3": "Next: how a guest sees it",
+    "next4": "Next: your result",
+    "next5": "Last: keep it up to date",
     "st2": "{n} of {total} parts are in your claim",
     "st3": "{n} of {total} questions answered"
   },
   "howto": {
     "title": "Check your claim in five steps",
-    "lead": "About five minutes. Nothing you type is stored or sent.",
+    "lead": "About five minutes. Nothing is sent to a server: your answers stay in the address of this page.",
     "s1": "Pick a situation, or type your own claim.",
-    "s2": "See what is missing and fill it in. You get a better claim.",
+    "s2": "Fill in what is missing to get a better claim.",
     "s3": "Answer six short questions from the flyer.",
-    "s4": "See how a guest reads it: on a milk carton, a menu or at the salad bar.",
-    "s5": "Take away a sentence for staff, a line for the menu and a claim card.",
-    "start": "Start with step 1 →"
+    "s4": "See how a guest reads it.",
+    "s5": "Copy the texts and fill in a claim card.",
+    "start": "Start with step 1"
   },
   "fix": {
     "title": "Fill the gaps",
-    "lead": "Fill in what is missing. Fields marked “not in your claim” are the gaps. Your better claim appears below as you type.",
+    "lead": "Fill in what is missing. Your better claim updates as you type.",
     "gap": "not in your claim",
     "betterTitle": "Your better claim",
     "use": "Use this as my new version",
@@ -674,14 +676,24 @@
     "needMore": "Fill in the amount, “Goes to” and “Who checks it” first."
   },
   "result": {
-    "title": "Your claim now",
+    "title": "What the check found",
     "open": {
       "one": "1 point still to look at in the wording.",
       "other": "{n} points still to look at in the wording."
     },
     "none": "No points left in the wording. That does not show the claim is true.",
     "empty": "No claim yet. Go back to step 1.",
-    "strongTitle": "In your claim",
-    "attnTitle": "Still to look at"
+    "checkTitle": "What a guest can check",
+    "missingTitle": "What is missing",
+    "improveTitle": "How to improve it",
+    "supplier": "Before you publish, confirm the evidence with your supplier. This page reads the wording only.",
+    "askSupplier": "check the name and the report with your supplier",
+    "nothing": "Nothing"
+  },
+  "tabs": {
+    "label": "Texts to copy",
+    "claim": "Improved claim",
+    "menu": "Menu line",
+    "staff": "For staff"
   }
 }

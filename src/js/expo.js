@@ -156,7 +156,7 @@ function bump() {
 async function boot() {
   const m = /lang=(en|nl)/.exec(location.hash);
   lang = m ? m[1] : ((navigator.language || '').toLowerCase().startsWith('nl') ? 'nl' : 'en');
-  const [data, site] = await Promise.all([loadJSON('data/claims-examples.json'), loadJSON('data/site.json')]);
+  const [data, site] = await Promise.all([loadJSON('data/expo-game.json'), loadJSON('data/site.json')]);
   const globals = { checker: site.checkerName, farmer: site.exampleFarmer, domain: site.exampleDomain };
   setGlobals(globals);
   game = fill(data.game || [], globals);

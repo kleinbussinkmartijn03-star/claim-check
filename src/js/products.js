@@ -58,7 +58,7 @@ function menu() {
 function counter() {
   let s = `<rect x="0" y="388" width="${W}" height="112" fill="#3c5a4f"/><rect x="0" y="366" width="${W}" height="26" fill="#d2d9d6"/><path d="M0 392 h${W}" stroke-width="3"/>`;
   s += `<rect x="395" y="298" width="12" height="72" fill="#8a8f89"/><rect x="360" y="352" width="82" height="16" fill="#8a8f89"/>`;
-  s += `<rect x="240" y="40" width="320" height="262" rx="6" fill="#1a4d42"/><rect x="250" y="50" width="300" height="242" rx="3" fill="none" stroke="#f4ede4" stroke-width="1.6"/>`;
+  s += `<rect x="240" y="40" width="320" height="262" rx="6" fill="#1a4d42"/><rect x="250" y="50" width="300" height="242" rx="3" fill="none" stroke="#f4f5ef" stroke-width="1.6"/>`;
   const bowl = (cx, topColour, dots) => {
     let b = `<path d="M${cx - 64} 332 h128 q-6 38 -64 38 q-58 0 -64 -38Z" fill="#fbf8f0"/>`;
     b += `<path d="M${cx - 62} 334 q8 -34 62 -34 q54 0 62 34Z" fill="${topColour}"/>`;

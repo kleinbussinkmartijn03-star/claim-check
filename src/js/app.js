@@ -4,7 +4,7 @@ import { initBio, repaintBio } from './bio.js';
 import { initStepBar } from './stepbar.js';
 import { realExists } from './realclaims.js';
 import { feedbackOn, renderFeedback } from './feedback.js';
-import { $, $$, el, loadJSON, debounce, download, copyText, flash } from './util.js';
+import { $, $$, el, loadJSON, debounce, download, copyText, flash, icon } from './util.js';
 import { loadLocale, t, tn, applyDom, setGlobals, fill } from './i18n.js';
 import { state, load, save, UNITS, FREQS, TYPES, FORMATS } from './state.js';
 import { analyse, suggest } from './anatomy.js';
@@ -85,6 +85,8 @@ function list(ul, items) {
   items.forEach((x) => ul.append(el('li', {}, x)));
 }
 
+const GF_ICON = { label: 'milk', menu: 'sandwich', counter: 'salad' };
+
 function renderStatic() {
   const ex = $('#examples');
   ex.textContent = '';
@@ -112,16 +114,18 @@ function renderStatic() {
     const input = el('input', { type: 'radio', name: 'guest-format', id: `gf-${f}`, value: f });
     input.checked = state.guest === f;
     input.addEventListener('change', () => { state.guest = f; renderGuest(); save(); });
-    gf.append(el('span', { class: 'seg-item' }, input, el('label', { for: `gf-${f}` }, t(`guest.formats.${f}`))));
+    gf.append(el('span', { class: 'seg-item' }, input, el('label', { for: `gf-${f}` }, icon(GF_ICON[f]), t(`guest.formats.${f}`))));
   }
   options($('#claim-type'), TYPES, (k) => t(`types.${k}`), state.claimType);
   options($('#b-unit'), UNITS, (k) => t(`units.${k}.label`), state.b.unit);
   options($('#b-freq'), FREQS, (k) => t(`freqs.${k}`), state.b.freq);
   const dns = $('#dns-list');
   dns.textContent = '';
-  t('dns.items').forEach((x) => dns.append(el('li', {}, el('span', { class: 'dont-phrase' }, x),
-      // the strike sits on a copy laid over the text, so the marker crosses the ink, not behind it
-      el('span', { class: 'dont-strike', 'aria-hidden': 'true' }, el('span', {}, x)))));
+  t('dns.items').forEach((x) => dns.append(el('li', {}, el('span', { class: 'dont-phrase' }, x))));
+  // the same phrases as a slow ribbon (twice, so the loop has no seam; hidden from screen readers)
+  const track = $('#ribbon-track');
+  track.textContent = '';
+  for (let k = 0; k < 2; k++) t('dns.items').forEach((x) => track.append(el('span', { class: 'rb-item' }, x.replace(/\.$/, '')), icon('sprout')));
   list($('#stored-list'), $('#feedback').hidden ? t('card.stored') : [...t('card.stored'), t('feedback.stored')]);
   renderFeedback();
   repaintDemo();
@@ -366,17 +370,50 @@ function renderResult() {
   const now = state.improved !== null && state.improved.trim() ? state.improved : state.claim;
   $('#r-claim').textContent = now.trim() ? now : t('result.empty');
   const res = cardAnalysis() || analysis;
-  const strong = $('#r-strong');
-  const attn = $('#r-attn');
-  strong.textContent = '';
-  attn.textContent = '';
-  $('#r-cols').hidden = !res || !res.text.trim();
-  if (!res || !res.text.trim()) { $('#r-open').textContent = ''; return; }
+  const lists = { check: $('#r-check'), missing: $('#r-missing'), improve: $('#r-improve') };
+  Object.values(lists).forEach((u) => { u.textContent = ''; });
+  $('#o-claim').textContent = now.trim() ? now : '';
+  const has = res && res.text.trim();
+  $('#r-cols').hidden = !has;
+  if (!has) { $('#r-open').textContent = ''; return; }
   $('#r-open').textContent = res.issues.length ? tn('result.open', res.issues.length) : t('result.none');
-  for (const part of typeCfg().parts) if (res.parts[part].found) strong.append(el('li', {}, t(`parts.${part}.label`)));
-  if (!strong.children.length) strong.append(el('li', { class: 'note' }, '—'));
-  for (const i of res.issues) attn.append(el('li', {}, issueText(i)));
-  if (!attn.children.length) attn.append(el('li', { class: 'note' }, '—'));
+  for (const part of typeCfg().parts) {
+    const info = res.parts[part];
+    const label = el('strong', {}, t(`parts.${part}.label`));
+    if (info.found) {
+      const unclear = part === 'checker' && !info.manual && (info.self || !info.named || !res.parts.where.found);
+      lists.check.append(el('li', {}, label, `: ${info.manual ? t('anatomy.coveredText') : info.text}`,
+        unclear ? el('span', { class: 'rs-flag' }, ` (${t('result.askSupplier')})`) : null));
+    } else {
+      lists.missing.append(el('li', {}, label, `: ${t(`parts.${part}.tip`)}`));
+    }
+  }
+  for (const i of res.issues) if (i.kind !== 'missing') lists.improve.append(el('li', {}, issueText(i)));
+  for (const u of Object.values(lists)) if (!u.children.length) u.append(el('li', { class: 'note' }, t('result.nothing')));
+}
+
+/** Tabs for the texts to copy: click, or arrow keys, Home and End (WAI-ARIA tabs pattern). */
+function initTabs() {
+  const tabs = $$('#out-tabs [role="tab"]');
+  const select = (tab, focus) => {
+    for (const x of tabs) {
+      const on = x === tab;
+      x.setAttribute('aria-selected', String(on));
+      x.tabIndex = on ? 0 : -1;
+      $(`#${x.getAttribute('aria-controls')}`).hidden = !on;
+    }
+    if (focus) tab.focus();
+  };
+  tabs.forEach((tab, i) => {
+    tab.addEventListener('click', () => select(tab));
+    tab.addEventListener('keydown', (e) => {
+      const n = tabs.length;
+      const j = { ArrowRight: (i + 1) % n, ArrowLeft: (i - 1 + n) % n, Home: 0, End: n - 1 }[e.key];
+      if (j === undefined) return;
+      e.preventDefault();
+      select(tabs[j], true);
+    });
+  });
 }
 
 function renderBuilder() {
@@ -404,6 +441,7 @@ function renderCard() {
 }
 
 function refresh() {
+  $('#claim-count').textContent = state.claim ? tn('anatomy.count', state.claim.length) : '';
   rawAnalysis = analyse(state.claim, D.rules, typeCfg());
   analysis = withCovered(rawAnalysis);
   renderAnatomy();
@@ -480,8 +518,15 @@ function bind() {
   });
   $$('[data-copy]').forEach((btn) => btn.addEventListener('click', async () => {
     const ok = await copyText($(`#${btn.dataset.copy}`).textContent);
-    if (ok) flash($('#copy-status'), t('builder.copied'));
+    if (!ok) return;
+    flash($('#copy-status'), t('builder.copied'));
+    // the button itself confirms, then goes back after two seconds
+    btn.classList.add('is-copied');
+    btn.textContent = t('builder.copiedBtn');
+    clearTimeout(btn._copied);
+    btn._copied = setTimeout(() => { btn.classList.remove('is-copied'); btn.textContent = t('builder.copy'); }, 2000);
   }));
+  initTabs();
 
   K_FIELDS.forEach((f) => $(`#k-${f}`).addEventListener('input', (e) => {
     state.k[f] = e.target.value;
@@ -512,19 +557,8 @@ function bind() {
     flash($('#card-status'), ok ? t('card.linkCopied') : location.href, 4000);
   });
 
-  // hero (phones): try your own claim straight away
-  $('#try-form').addEventListener('submit', (e) => {
-    e.preventDefault();
-    const v = $('#try-claim').value.trim();
-    if (v) {
-      state.claim = v;
-      $('#claim').value = v;
-      refresh();
-      save();
-    }
-    $('#anatomy').scrollIntoView({ behavior: reducedMotion() ? 'auto' : 'smooth', block: 'start' });
-    $('#claim').focus({ preventScroll: true });
-  });
+  // the main action goes straight to the claim box (without moving the answers out of the address)
+  $('#hero-cta').addEventListener('click', (e) => { e.preventDefault(); goToClaim(); });
 
   // before and after: the split follows the range input
   $('#split-range').addEventListener('input', (e) => { $('#split').style.setProperty('--split', `${e.target.value}%`); });
@@ -534,7 +568,7 @@ function bind() {
   document.addEventListener('click', (e) => {
     const a = e.target.closest('a[href^="#"]');
     const id = a && a.getAttribute('href').slice(1);
-    if (!id || id.includes('=')) return;
+    if (e.defaultPrevented || !id || id.includes('=')) return;
     const target = document.getElementById(id);
     if (!target) return;
     e.preventDefault();
@@ -573,6 +607,7 @@ async function boot() {
   await switchLang(state.lang);
   document.documentElement.classList.add('is-ready');
   motion.then((m) => m.start()).catch(() => document.documentElement.classList.remove('motion-wait'));
+  import('./ui-motion.js').then((m) => m.start()).catch(() => {});
 }
 
 boot().catch((err) => {

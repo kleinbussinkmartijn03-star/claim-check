@@ -10,15 +10,15 @@
     "alt": ""
   },
   "theme": {
-    "cream": "#f4ede4",
-    "paper": "#f8f2ea",
+    "cream": "#f4f5ef",
+    "paper": "#fbfbf8",
     "ink": "#2a443b",
     "green": "#1a4d42",
     "soft": "#506956",
     "muted": "#76807b",
-    "orange": "#c97b3f",
-    "orangeDark": "#b4682f",
-    "line": "#e2d8c8"
+    "orange": "#ebb440",
+    "orangeDark": "#7a5500",
+    "line": "#dde3d6"
   },
   "_helpFeedback": "The optional one-question feedback at the end is OFF. Set true to show it (or open the page with ?feedback=1). Answers stay in the visitor's browser.",
   "feedback": false,
