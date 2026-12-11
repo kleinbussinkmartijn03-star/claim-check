@@ -1,7 +1,7 @@
 {
   "_help": "All English text on the page. Change any sentence here. Words in {curly brackets} are filled in by the page: keep them. Keys ending in .one / .other are singular / plural.",
   "meta": {
-    "title": "Claim Check: fictional example",
+    "title": "ClaimCheck: fictional example",
     "description": "Check how a biodiversity claim is written before you show it to guests. Student prototype. Fictional example."
   },
   "banner": "Fictional example. Not a verified claim.",
@@ -9,6 +9,7 @@
   "skip": "Skip to content",
   "langLabel": "Language",
   "nav": {
+    "menu": "Menu",
     "label": "Steps",
     "anatomy": "Claim",
     "questions": "Questions",
@@ -18,17 +19,23 @@
     "about": "About",
     "story": "Story",
     "scenarios": "Situations",
-    "guest": "Guest view"
+    "guest": "Guest view",
+    "main": "Main",
+    "how": "How it works",
+    "tool": "The tool",
+    "project": "About the project"
   },
   "hero": {
-    "lead": "See what your claim says, what can be checked and what is still missing. For retailers and caterers. Claim Check reads the wording only: it does not check whether the claim is true.",
+    "lead": "From a nice-sounding promise to a concrete nature claim, with evidence a guest can find.",
     "art": "Illustration: a meadow with grass, small orange flowers and a lapwing on a wooden fence post.",
     "cta": "Check a claim",
     "flyerCap": "“Try it on your own claim: scan the QR code on the back.” This page is where that code leads.",
     "flyerFrontAlt": "Front of the printed flyer: “2 cents of every litre goes to a nature fund for meadow birds.” Who checks this: the Meadow Nest Foundation, an independent nature organisation, separate from the fund, which publishes the result every year at meadownest.example/nests (a made-up address). Below it, a meadow with a lapwing on a fence post.",
     "flyerBackAlt": "Back of the printed flyer: how to write a claim that holds up, six questions, a Do not say list, and a sentence for staff and for the menu.",
     "qrDev": "QR goes here (only shown on a local test server)",
-    "title": "Make biodiversity claims a guest can check."
+    "title": "Make biodiversity visible and easy to check.",
+    "how": "See how it works",
+    "note": "For retailers and caterers. ClaimCheck reads the wording only: it does not check whether the claim is true."
   },
   "anatomy": {
     "pill": "Your claim",
@@ -240,7 +247,7 @@
     "cannotVerify": "Fixing the wording does not make a claim true. The page cannot verify it.",
     "splitLabel": "Compare before and after: move to show more of either version",
     "splitEmpty": "Your improved version will show here. Press “Start improving my claim” below.",
-    "splitHint": "Drag the orange line to the right to see your first version again."
+    "splitHint": "Drag the line to the right to see your first version again."
   },
   "builder": {
     "pill": "Your result",
@@ -355,13 +362,13 @@
     "points": "Points still to fix",
     "nonePoints": "No points listed. Still check the evidence itself.",
     "register": "Claim register",
-    "generated": "Made with Claim Check on {date}.",
-    "disclaimer": "This card records how a claim is written and who looks after it. It does not verify the claim. Claim Check is a student prototype; its checks are rule-based and not validated."
+    "generated": "Made with ClaimCheck on {date}.",
+    "disclaimer": "This card records how a claim is written and who looks after it. It does not verify the claim. ClaimCheck is a student prototype; its checks are rule-based and not validated."
   },
   "about": {
-    "title": "About this page",
-    "p1": "A student prototype: the interactive version of the back of a flyer that helps retailers and caterers write nature claims that hold up.",
-    "p2": "Every example is fictional: {org}, the farmer {farmer} and {domain} do not exist. The page reads wording only. It cannot check whether a claim is true, and it is not AI.",
+    "title": "About the project",
+    "p1": "ClaimCheck is a student prototype from a research project on biodiversity claims in retail and hospitality. It is the interactive back of a printed flyer that helps retailers and caterers write nature claims that hold up.",
+    "p2": "Every example is fictional: {org}, the farmer {farmer} and {domain} do not exist. They show how a claim can be written, not real evidence.",
     "p3": "The expected result is that people find gaps in a claim before guests do. That has not been tested.",
     "limitsTitle": "Limitations",
     "limits": [
@@ -369,9 +376,14 @@
       "The rules and questions come from interviews, a small survey and a simulated panel (Het Volksportret), and are not validated.",
       "Not tested with consumers: nothing here shows that guests trust a claim more."
     ],
-    "pull": "A count of yes answers is itself a claim. That is why this page shows points to fix, never a score."
+    "pull": "A count of yes answers is itself a claim. That is why this page shows points to fix, never a score.",
+    "limitTitle": "What ClaimCheck can and cannot do",
+    "limit": "ClaimCheck reviews the wording and structure of a claim. It does not independently verify whether the underlying facts or supporting evidence are accurate.",
+    "methodTitle": "Method",
+    "method": "The six questions are the ones on the back of the printed flyer. The page looks for six parts a guest can check: an amount, a unit, a purpose, a checker, how often, and what the proof does not show. It points out what is missing instead of giving a score.",
+    "examplesTitle": "Examples"
   },
-  "footer": "Fictional: the organisation, farmer and figures are illustrative. Based on interviews and a simulated panel (Het Volksportret). Not yet tested with consumers. Nothing you type is sent or stored on a server.",
+  "footer": "Fictional example. Student prototype, not yet tested with consumers. Nothing you type is sent to a server.",
   "meadow": {
     "progress": "You have looked at {n} of {total} questions.",
     "fixed": {
@@ -421,7 +433,7 @@
     "backTitle": "How to write a claim that holds up",
     "staff": "For staff, and on the menu",
     "fictional": "EXAMPLE (fictional)",
-    "notVerified": "Made with Claim Check, a student prototype. This flyer does not verify the claim.",
+    "notVerified": "Made with ClaimCheck, a student prototype. This flyer does not verify the claim.",
     "missing": "(not filled in yet)",
     "label": "THE STORY BEHIND YOUR MILK · FICTIONAL EXAMPLE, NOT A VERIFIED CLAIM",
     "staffLine": "For every litre, 2 cents goes to a fund that helps farmers mark meadow-bird nests, and an independent organisation, separate from the fund, checks it and reports every year.",
@@ -451,7 +463,7 @@
     "order": "The review date is before the date the evidence was last checked. Check the dates."
   },
   "expo": {
-    "pageTitle": "Spot the weak claim | Claim Check",
+    "pageTitle": "Spot the weak claim | ClaimCheck",
     "title": "Spot the weak claim",
     "lead": "Eight fictional claims. In each one, tap the part that is weak.",
     "start": "Start",
@@ -467,7 +479,7 @@
     "reset": "Reset",
     "again": "Start again",
     "nothingStored": "Nothing is stored. No sign-in, no scores, no leaderboard.",
-    "back": "Open Claim Check",
+    "back": "Open ClaimCheck",
     "types": {
       "vague": "Vague word",
       "independent": "“Independent” without a name",
@@ -552,7 +564,7 @@
     "replay": "Replay the demo",
     "stop": "Stop",
     "next": "Next step",
-    "hero": "Watch the 10-second demo",
+    "hero": "See how it works",
     "notFound": "✗ not found",
     "start": "“Good for nature”: none of the six parts is there.",
     "part": "Added: {part}.",
@@ -560,7 +572,7 @@
     "link": "Test with real claims"
   },
   "real": {
-    "pageTitle": "Test with real claims | Claim Check",
+    "pageTitle": "Test with real claims | ClaimCheck",
     "banner": "Fictional example tool. The claims below are scanned claims, not verified.",
     "bannerShort": "Fictional example tool",
     "title": "Test with real claims",
@@ -577,7 +589,7 @@
     "agree": "Agree",
     "differ": "Differ",
     "none": "Not compared",
-    "back": "Open Claim Check",
+    "back": "Open ClaimCheck",
     "expo": "Expo game",
     "lead2": "Which type is this claim?",
     "right": "That matches the coding.",
@@ -635,7 +647,8 @@
     "f2": "That produces herb-rich grassland where insects and meadow birds do well.",
     "f3": "Labels and certifications differ a lot in what they require, so their effect on biodiversity differs too.",
     "credit": "Drawings and facts (translated, shortened): Naturalis Biodiversity Center, info card “Koemelkproducten”, series “Biodiversiteit op je bord”, July 2026. Research: Melissa Ramdayal. Illustrations: Marit Moerman. Cropped and set side by side. The drawings show a contrast, not a realistic picture. Licence:",
-    "license": "CC BY 4.0"
+    "license": "CC BY 4.0",
+    "lead": "Drag the line across the picture to compare. A nature claim is about this difference: more plants, insects and birds on the same land."
   },
   "flow": {
     "n1": "Situation",
@@ -657,8 +670,8 @@
     "st3": "{n} of {total} questions answered"
   },
   "howto": {
-    "title": "Check your claim in five steps",
-    "lead": "About five minutes. Nothing is sent to a server: your answers stay in the address of this page.",
+    "title": "How it works",
+    "lead": "Five short steps, about five minutes. Your answers are not sent to a server: they stay in the address of this page.",
     "s1": "Pick a situation, or type your own claim.",
     "s2": "Fill in what is missing to get a better claim.",
     "s3": "Answer six short questions from the flyer.",
@@ -688,7 +701,9 @@
     "improveTitle": "How to improve it",
     "supplier": "Before you publish, confirm the evidence with your supplier. This page reads the wording only.",
     "askSupplier": "check the name and the report with your supplier",
-    "nothing": "Nothing"
+    "nothing": "Nothing",
+    "emptyLead": "Your result appears here once there is a claim. Type or paste one in step 2.",
+    "emptyGo": "Go to step 2"
   },
   "tabs": {
     "label": "Texts to copy",

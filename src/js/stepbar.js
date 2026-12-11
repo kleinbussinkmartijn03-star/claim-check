@@ -25,10 +25,12 @@ export function initStepBar() {
     if (!current) for (const { a, sec } of links) if (sec.getBoundingClientRect().bottom <= mid) current = a;
     // a thin line under the bar shows how far along the five steps the visitor is
     bar.style.setProperty('--p', current ? (links.findIndex((x) => x.a === current) + 1) / links.length : 0);
-    for (const { a } of links) {
+    const at = links.findIndex((x) => x.a === current);
+    links.forEach(({ a }, i) => {
+      a.classList.toggle('is-done', at > -1 && i < at);
       a.classList.toggle('is-current', a === current);
       if (a === current) a.setAttribute('aria-current', 'step'); else a.removeAttribute('aria-current');
-    }
+    });
     const list = bar.querySelector('ol');
     if (current && bar.classList.contains('is-on') && list.scrollWidth > list.clientWidth) list.scrollLeft = current.offsetLeft - (list.clientWidth - current.offsetWidth) / 2;
   };

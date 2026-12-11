@@ -1,4 +1,4 @@
-// Claim Check: page wiring. Content lives in /data and /locales.
+// ClaimCheck: page wiring. Content lives in /data and /locales.
 import { initDemo, repaintDemo } from './demo.js';
 import { initBio, repaintBio } from './bio.js';
 import { initStepBar } from './stepbar.js';
@@ -122,10 +122,6 @@ function renderStatic() {
   const dns = $('#dns-list');
   dns.textContent = '';
   t('dns.items').forEach((x) => dns.append(el('li', {}, el('span', { class: 'dont-phrase' }, x))));
-  // the same phrases as a slow ribbon (twice, so the loop has no seam; hidden from screen readers)
-  const track = $('#ribbon-track');
-  track.textContent = '';
-  for (let k = 0; k < 2; k++) t('dns.items').forEach((x) => track.append(el('span', { class: 'rb-item' }, x.replace(/\.$/, '')), icon('sprout')));
   list($('#stored-list'), $('#feedback').hidden ? t('card.stored') : [...t('card.stored'), t('feedback.stored')]);
   renderFeedback();
   repaintDemo();
@@ -417,6 +413,11 @@ function initTabs() {
 }
 
 function renderBuilder() {
+  // with no claim and no facts filled in yet, step 2 shows only the box to type in and step 5 points back to it
+  const b = state.b || {};
+  const has = Boolean(state.claim.trim() || (state.improved && state.improved.trim())
+    || ['amount', 'product', 'purpose', 'checker', 'where', 'limit'].some((k) => (b[k] || '').trim()));
+  document.documentElement.classList.toggle('has-claim', has);
   built = sentences(state.b, D.rules);
   $('#o-staff').textContent = built.staff;
   $('#o-menu').textContent = built.menu;
@@ -456,6 +457,14 @@ function refresh() {
 /* ---------- events ---------- */
 function bind() {
   $$('.lang button').forEach((b) => b.addEventListener('click', () => { if (b.dataset.lang !== state.lang) switchLang(b.dataset.lang); }));
+  // the top links fold into a menu on phones and tablets
+  const menu = $('.menu-btn'), bar = $('.banner');
+  const setMenu = (open) => { bar.classList.toggle('is-menu', open); menu.setAttribute('aria-expanded', String(open)); };
+  menu.addEventListener('click', () => setMenu(!bar.classList.contains('is-menu')));
+  $('#topnav').addEventListener('click', (e) => { if (e.target.closest('a')) setMenu(false); });
+  document.addEventListener('click', (e) => { if (!bar.contains(e.target)) setMenu(false); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && bar.classList.contains('is-menu')) { setMenu(false); menu.focus(); } });
+  matchMedia('(min-width: 1061px)').addEventListener('change', () => setMenu(false));
 
   $('#claim').addEventListener('input', (e) => { state.claim = e.target.value; refresh(); saveSoon(); });
   $('#fix').addEventListener('focusin', autoFill);
@@ -607,11 +616,10 @@ async function boot() {
   await switchLang(state.lang);
   document.documentElement.classList.add('is-ready');
   motion.then((m) => m.start()).catch(() => document.documentElement.classList.remove('motion-wait'));
-  import('./ui-motion.js').then((m) => m.start()).catch(() => {});
 }
 
 boot().catch((err) => {
   console.error(err);
   const main = $('#main');
-  if (main) main.prepend(el('p', { class: 'wrap warn' }, 'Claim Check could not load its content files. If you opened index.html straight from disk, run a local web server instead (see README).'));
+  if (main) main.prepend(el('p', { class: 'wrap warn' }, 'ClaimCheck could not load its content files. If you opened index.html straight from disk, run a local web server instead (see README).'));
 });

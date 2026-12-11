@@ -9,6 +9,7 @@
   "skip": "Naar de inhoud",
   "langLabel": "Taal",
   "nav": {
+    "menu": "Menu",
     "label": "Stappen",
     "anatomy": "Claim",
     "questions": "Vragen",
@@ -18,17 +19,23 @@
     "about": "Over",
     "story": "Verhaal",
     "scenarios": "Situaties",
-    "guest": "Als gast"
+    "guest": "Als gast",
+    "main": "Hoofdmenu",
+    "how": "Hoe het werkt",
+    "tool": "De tool",
+    "project": "Over het project"
   },
   "hero": {
-    "lead": "Zie wat je claim zegt, wat een gast kan nagaan en wat nog ontbreekt. Voor retail en horeca. Claim Check leest alleen de formulering: het controleert niet of de claim klopt.",
+    "lead": "Van een mooie belofte naar een concrete natuurclaim met bewijs dat je kunt terugvinden.",
     "art": "Illustratie: een weiland met gras, kleine oranje bloemen en een kievit op een houten paal.",
     "cta": "Controleer een claim",
     "flyerCap": "“Probeer het met je eigen claim: scan de QR-code op de achterkant.” Deze pagina is waar die code naartoe leidt.",
     "flyerFrontAlt": "Voorkant van de gedrukte flyer: “2 cents of every litre goes to a nature fund for meadow birds.” Wie controleert dit: de Meadow Nest Foundation, een onafhankelijke natuurorganisatie, los van het fonds, die de uitkomst elk jaar publiceert op meadownest.example/nests (een verzonnen adres). Daaronder een weiland met een kievit op een paal.",
     "flyerBackAlt": "Achterkant van de gedrukte flyer: hoe je een claim schrijft die standhoudt, zes vragen, een lijst Niet zeggen, en een zin voor personeel en voor de menukaart.",
     "qrDev": "Hier komt de QR-code (alleen te zien op een lokale testserver)",
-    "title": "Maak biodiversiteitsclaims die een gast kan nagaan."
+    "title": "Maak biodiversiteit zichtbaar én controleerbaar.",
+    "how": "Bekijk hoe het werkt",
+    "note": "Voor retail en horeca. ClaimCheck leest alleen de formulering: het controleert niet of de claim klopt."
   },
   "anatomy": {
     "pill": "Jouw claim",
@@ -240,7 +247,7 @@
     "cannotVerify": "Een betere formulering maakt een claim niet waar. De pagina kan hem niet verifiëren.",
     "splitLabel": "Vergelijk voor en na: schuif om meer van een van beide versies te zien",
     "splitEmpty": "Je verbeterde versie komt hier. Druk hieronder op de knop om je claim te verbeteren.",
-    "splitHint": "Sleep de oranje lijn naar rechts om je eerste versie weer te zien."
+    "splitHint": "Sleep de lijn naar rechts om je eerste versie weer te zien."
   },
   "builder": {
     "pill": "Je resultaat",
@@ -359,9 +366,9 @@
     "disclaimer": "Deze kaart legt vast hoe een claim is geschreven en wie hem bijhoudt. Hij verifieert de claim niet. Claimcheck is een studentenprototype; de checks zijn gebaseerd op regels en niet gevalideerd."
   },
   "about": {
-    "title": "Over deze pagina",
-    "p1": "Een studentenprototype: de interactieve versie van de achterkant van een flyer die retail en horeca helpt natuurclaims te schrijven die standhouden.",
-    "p2": "Elk voorbeeld is fictief: {org}, boer {farmer} en {domain} bestaan niet. De pagina leest alleen de formulering. Ze kan niet controleren of een claim klopt, en het is geen AI.",
+    "title": "Over het project",
+    "p1": "ClaimCheck is een studentenprototype uit een onderzoek naar biodiversiteitsclaims in retail en horeca. Het is de interactieve achterkant van een gedrukte flyer die retail en horeca helpt natuurclaims te schrijven die standhouden.",
+    "p2": "Elk voorbeeld is fictief: {org}, boer {farmer} en {domain} bestaan niet. Ze laten zien hoe je een claim kunt schrijven; het is geen echt bewijs.",
     "p3": "Het verwachte resultaat is dat mensen gaten in een claim vinden voordat gasten dat doen. Dat is niet getest.",
     "limitsTitle": "Beperkingen",
     "limits": [
@@ -369,9 +376,14 @@
       "De regels en vragen komen uit interviews, een kleine enquête en een gesimuleerd panel (Het Volksportret) en zijn niet gevalideerd.",
       "Niet getest met consumenten: niets hier laat zien dat gasten een claim meer vertrouwen."
     ],
-    "pull": "Een telling van ja-antwoorden is zelf ook een claim. Daarom toont deze pagina verbeterpunten, nooit een score."
+    "pull": "Een telling van ja-antwoorden is zelf ook een claim. Daarom toont deze pagina verbeterpunten, nooit een score.",
+    "limitTitle": "Wat ClaimCheck wel en niet kan",
+    "limit": "ClaimCheck beoordeelt de formulering en structuur van een claim. De tool controleert niet zelfstandig of de onderliggende feiten en bewijsstukken daadwerkelijk juist zijn.",
+    "methodTitle": "Werkwijze",
+    "method": "De zes vragen zijn die van de achterkant van de gedrukte flyer. De pagina zoekt naar zes onderdelen die een gast kan nagaan: een bedrag, een eenheid, een doel, een controleur, hoe vaak, en wat het bewijs niet laat zien. Ze wijst aan wat ontbreekt in plaats van een score te geven.",
+    "examplesTitle": "Voorbeelden"
   },
-  "footer": "Fictief: de organisatie, de boer en de cijfers zijn ter illustratie. Gebaseerd op interviews en een gesimuleerd panel (Het Volksportret). Nog niet getest met consumenten. Niets van wat je typt wordt naar een server gestuurd of opgeslagen.",
+  "footer": "Fictief voorbeeld. Studentenprototype, nog niet getest met consumenten. Niets van wat je typt gaat naar een server.",
   "meadow": {
     "progress": "Je hebt {n} van de {total} vragen bekeken.",
     "fixed": {
@@ -552,7 +564,7 @@
     "replay": "Speel de demo opnieuw",
     "stop": "Stop",
     "next": "Volgende stap",
-    "hero": "Bekijk de demo van 10 seconden",
+    "hero": "Bekijk hoe het werkt",
     "notFound": "✗ niet gevonden",
     "start": "“Goed voor de natuur”: geen van de zes onderdelen staat erin.",
     "part": "Toegevoegd: {part}.",
@@ -635,7 +647,8 @@
     "f2": "Daardoor ontstaat kruidenrijk grasland waar insecten en weidevogels floreren.",
     "f3": "Keurmerken en certificeringen verschillen sterk in hun eisen, en dus ook in hun effect op de biodiversiteit.",
     "credit": "Tekeningen en feiten (ingekort): Naturalis Biodiversity Center, infokaart “Koemelkproducten”, serie “Biodiversiteit op je bord”, juli 2026. Onderzoek: Melissa Ramdayal. Illustraties: Marit Moerman. Bijgesneden en naast elkaar gezet. De tekeningen laten een contrast zien, geen realistisch beeld. Licentie:",
-    "license": "CC BY 4.0"
+    "license": "CC BY 4.0",
+    "lead": "Sleep de lijn over het beeld om te vergelijken. Een natuurclaim gaat over dit verschil: meer planten, insecten en vogels op hetzelfde land."
   },
   "flow": {
     "n1": "Situatie",
@@ -657,8 +670,8 @@
     "st3": "{n} van {total} vragen beantwoord"
   },
   "howto": {
-    "title": "Check je claim in vijf stappen",
-    "lead": "Ongeveer vijf minuten. Er gaat niets naar een server: je antwoorden staan alleen in het adres van deze pagina.",
+    "title": "Hoe het werkt",
+    "lead": "Vijf korte stappen, ongeveer vijf minuten. Je antwoorden gaan niet naar een server: ze staan alleen in het adres van deze pagina.",
     "s1": "Kies een situatie, of typ je eigen claim.",
     "s2": "Vul aan wat ontbreekt voor een betere claim.",
     "s3": "Beantwoord zes korte vragen van de flyer.",
@@ -688,7 +701,9 @@
     "improveTitle": "Zo verbeter je het",
     "supplier": "Controleer het bewijs bij je leverancier voordat je publiceert. Deze pagina leest alleen de formulering.",
     "askSupplier": "vraag de naam en het rapport na bij je leverancier",
-    "nothing": "Niets"
+    "nothing": "Niets",
+    "emptyLead": "Je resultaat verschijnt hier zodra er een claim is. Typ of plak er een in stap 2.",
+    "emptyGo": "Naar stap 2"
   },
   "tabs": {
     "label": "Teksten om te kopiëren",

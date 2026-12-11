@@ -3,14 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Claim Check: fictional example</title>
+<title>ClaimCheck: fictional example</title>
 <meta name="description" content="Check how a biodiversity claim is written before you show it to guests. Student prototype. Fictional example.">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#1f3d32">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="preload" href="assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/newsreader-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/source-sans-3-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="src/css/main.css">
 <link rel="modulepreload" href="src/js/app.js">
 <script type="module" src="src/js/app.js"></script>
@@ -20,6 +21,9 @@
 
 <div class="banner" role="region" aria-labelledby="banner-text">
   <div class="wrap banner-in">
+    <a class="brand" href="#top"><svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 19c0-8 5-13 14-14-1 9-6 14-14 14Z"/><path d="M5 19 13 11"/></svg>ClaimCheck</a>
+    <button type="button" class="menu-btn" aria-expanded="false" aria-controls="topnav"><span data-i18n="nav.menu">Menu</span></button>
+    <nav class="topnav" id="topnav" aria-label="Main" data-i18n-aria-label="nav.main"><a href="#howto" data-i18n="nav.how">How it works</a><a href="#scenarios" data-i18n="nav.tool">The tool</a><a href="#about" data-i18n="nav.project">About the project</a></nav>
     <p class="banner-text"><span class="logo-slot" id="logo-slot" hidden></span><span id="banner-text" class="banner-long" data-i18n="banner">Fictional example. Not a verified claim.</span><span class="banner-short" data-i18n="bannerShort">Fictional example</span></p>
     <div class="lang" role="group" aria-label="Language" data-i18n-aria-label="langLabel">
       <button type="button" data-lang="en" aria-pressed="true" lang="en">EN</button>
@@ -28,12 +32,13 @@
   </div>
 </div>
 
-<header class="hero">
+<header class="hero" id="top">
   <div class="wrap hero-grid">
     <div class="hero-txt">
       <h1 id="hero-h" data-i18n="hero.title">Make biodiversity claims a guest can check.</h1>
       <p class="lead" data-i18n="hero.lead">Type your claim and watch it fall apart into its parts.</p>
-      <p class="hero-actions"><a class="btn" id="hero-cta" href="#anatomy" data-i18n="hero.cta">Check a claim</a> <button type="button" class="hero-link hero-demo" id="demo-hero" data-i18n="demo.hero">Watch the 10-second demo</button></p>
+      <p class="hero-actions"><a class="btn" id="hero-cta" href="#anatomy" data-i18n="hero.cta">Check a claim</a> <button type="button" class="btn btn--secondary" id="demo-hero" data-i18n="hero.how">See how it works</button></p>
+      <p class="hero-note" data-i18n="hero.note">For retailers and caterers. ClaimCheck reads the wording only: it does not check whether the claim is true.</p>
     </div>
     <figure class="flyer-obj" aria-labelledby="flyer-cap">
       <div class="sheets">
@@ -84,10 +89,9 @@
 
 <section id="bio" class="bio-sec" aria-labelledby="bio-h">
   <div class="wrap">
-    <h2 class="bio-title" id="bio-h" data-i18n="bio.title">Same field, two futures</h2>
-    <div class="bio-tabs" role="group" data-i18n-aria-label="bio.tabsLabel" aria-label="Choose a picture">
-      <button type="button" class="bio-tab" data-slide="dairy" aria-pressed="true" data-i18n="bio.tabDairy">Dairy meadow</button>
-      <button type="button" class="bio-tab" data-slide="field" aria-pressed="false" data-i18n="bio.tabField">Arable field</button>
+    <div class="sec-head bio-head">
+      <h2 class="bio-title" id="bio-h" data-i18n="bio.title">Same field, two futures</h2>
+      <p class="hint bio-lead" data-i18n="bio.lead">Drag the line across the picture.</p>
     </div>
     <figure class="bio" id="bio-dairy" data-slide="dairy">
       <div class="bio-layer bio-layer--without" aria-hidden="true"><img src="assets/naturalis/dairy-without.webp" alt="" width="1395" height="1210" decoding="async"></div>
@@ -107,54 +111,32 @@
       <span class="bio-tag bio-tag--right" aria-hidden="true" data-i18n="bio.with">With biodiversity</span>
       <input type="range" class="bio-range" id="bio-range" min="0" max="100" step="1" value="100" data-i18n-aria-label="bio.label" aria-label="Compare the same field without and with biodiversity">
     </figure>
-    <p class="bio-note" id="bio-note-field" hidden data-i18n="bio.note"></p>
-    <div class="bio-facts" id="bio-facts">
-      <h3 data-i18n="bio.factsTitle">From the Naturalis info card on dairy</h3>
-      <ul>
-        <li data-i18n="bio.f1"></li>
-        <li data-i18n="bio.f2"></li>
-        <li data-i18n="bio.f3"></li>
-      </ul>
-      <p class="bio-credit"><span data-i18n="bio.credit"></span> <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener" data-i18n="bio.license">CC BY 4.0</a></p>
+    <div class="bio-side">
+      <div class="bio-tabs" role="group" data-i18n-aria-label="bio.tabsLabel" aria-label="Choose a picture">
+        <button type="button" class="bio-tab" data-slide="dairy" aria-pressed="true" data-i18n="bio.tabDairy">Dairy meadow</button>
+        <button type="button" class="bio-tab" data-slide="field" aria-pressed="false" data-i18n="bio.tabField">Arable field</button>
+      </div>
+      <div class="bio-facts" id="bio-facts">
+        <h3 data-i18n="bio.factsTitle">From the Naturalis info card on dairy</h3>
+        <ul>
+          <li data-i18n="bio.f1"></li>
+          <li data-i18n="bio.f2"></li>
+          <li data-i18n="bio.f3"></li>
+        </ul>
+        <p class="bio-credit"><span data-i18n="bio.credit"></span> <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener" data-i18n="bio.license">CC BY 4.0</a></p>
+      </div>
     </div>
+    <p class="bio-note" id="bio-note-field" hidden data-i18n="bio.note"></p>
   </div>
 </section>
 
-<section id="story" class="story" aria-labelledby="story-h">
-  <div class="wrap story-in">
-    <div class="story-copy">
-      <p class="kicker" data-i18n="story.kicker">Same milk, two sentences</p>
-      <h2 class="story-title" id="story-h" data-i18n="story.title">Watch a claim fall apart</h2>
-      <p class="story-lead" data-i18n="story.lead">Guests cannot check “good for nature”.</p>
-      <div class="demo-controls">
-        <button type="button" class="demo-btn demo-btn--main" id="demo-play" data-i18n="demo.play">Play the 10-second demo</button>
-        <button type="button" class="demo-btn" id="demo-next" data-i18n="demo.next" hidden>Next step</button>
-        <button type="button" class="demo-btn" id="demo-stop" data-i18n="demo.stop" hidden>Stop</button>
-      </div>
-      <p class="demo-status" id="demo-status" role="status"></p>
-    </div>
-    <div class="story-stage">
-      <div class="story-before">
-        <p class="story-label" data-i18n="story.before">Before</p>
-        <p class="story-weak" id="story-weak"></p>
-        <ul class="story-flags" id="story-flags"></ul>
-      </div>
-      <div class="story-after">
-        <p class="story-label story-label--after" data-i18n="story.after">After</p>
-        <ol class="story-slots" id="story-slots"></ol>
-        <p class="story-strong" id="story-strong"></p>
-        <p class="story-fictional" data-i18n="story.fictionalAddr"></p>
-        <p class="story-farmer" data-i18n="flyer.storyLine"></p>
-        <p class="story-honest" data-i18n="story.honest">This page checks the writing. Only the evidence shows whether it is true.</p>
-      </div>
-    </div>
-  </div>
-</section>
 
 <section id="howto" class="section howto" aria-labelledby="howto-h">
   <div class="wrap">
-    <h2 class="title" id="howto-h" data-i18n="howto.title">Check your claim in five steps</h2>
-    <p class="hint" data-i18n="howto.lead">About five minutes. Nothing you type is stored or sent.</p>
+    <div class="sec-head">
+      <h2 class="title" id="howto-h" data-i18n="howto.title">How it works</h2>
+      <p class="hint" data-i18n="howto.lead">About five minutes.</p>
+    </div>
     <ol class="howto-list">
       <li><span class="howto-n" aria-hidden="true">1</span><span data-i18n="howto.s1"></span></li>
       <li><span class="howto-n" aria-hidden="true">2</span><span data-i18n="howto.s2"></span></li>
@@ -162,6 +144,35 @@
       <li><span class="howto-n" aria-hidden="true">4</span><span data-i18n="howto.s4"></span></li>
       <li><span class="howto-n" aria-hidden="true">5</span><span data-i18n="howto.s5"></span></li>
     </ol>
+    <div id="story" class="story" role="group" aria-labelledby="story-h">
+      <div class="story-in">
+        <div class="story-copy">
+                <h3 class="story-title" id="story-h" data-i18n="story.title">Watch a claim fall apart</h3>
+          <p class="story-lead" data-i18n="story.lead">Guests cannot check “good for nature”.</p>
+          <div class="demo-controls">
+            <button type="button" class="demo-btn demo-btn--main" id="demo-play" data-i18n="demo.play">Play the 10-second demo</button>
+            <button type="button" class="demo-btn" id="demo-next" data-i18n="demo.next" hidden>Next step</button>
+            <button type="button" class="demo-btn" id="demo-stop" data-i18n="demo.stop" hidden>Stop</button>
+          </div>
+          <p class="demo-status" id="demo-status" role="status"></p>
+        </div>
+        <div class="story-stage">
+          <div class="story-before">
+            <p class="story-label" data-i18n="story.before">Before</p>
+            <p class="story-weak" id="story-weak"></p>
+            <ul class="story-flags" id="story-flags"></ul>
+          </div>
+          <div class="story-after">
+            <p class="story-label story-label--after" data-i18n="story.after">After</p>
+            <ol class="story-slots" id="story-slots"></ol>
+            <p class="story-strong" id="story-strong"></p>
+            <p class="story-fictional" data-i18n="story.fictionalAddr"></p>
+            <p class="story-farmer" data-i18n="flyer.storyLine"></p>
+            <p class="story-honest" data-i18n="story.honest">This page checks the writing. Only the evidence shows whether it is true.</p>
+          </div>
+        </div>
+      </div>
+    </div>
     <p class="next"><a class="btn next-btn" href="#scenarios" data-i18n="howto.start">Start with step 1</a></p>
   </div>
 </section>
@@ -169,7 +180,6 @@
 <!-- SCENARIO CARDS -->
 <section id="scenarios" class="section" aria-labelledby="scenarios-h">
   <div class="wrap">
-    <p class="step-num" aria-hidden="true">01<span>/05</span></p>
     <p class="step-label" data-i18n="flow.l1">Step 1 of 5</p>
     <h2 class="title" id="scenarios-h" data-i18n="scenarios.title">Start from a situation</h2>
     <p class="hint" data-i18n="scenarios.hint">Three fictional situations for caterers.</p>
@@ -182,7 +192,6 @@
 <!-- A. CLAIM ANATOMY -->
 <section id="anatomy" class="section" aria-labelledby="anatomy-h">
   <div class="wrap">
-    <p class="step-num" aria-hidden="true">02<span>/05</span></p>
     <p class="step-label" data-i18n="flow.l2">Step 2 of 5</p>
     <h2 class="title" id="anatomy-h" data-i18n="anatomy.pill">Your claim</h2>
     <p class="hint" data-i18n="anatomy.hint">Type or paste the sentence you want to show guests.</p>
@@ -239,9 +248,7 @@
 <!-- B. SIX QUESTIONS -->
 <section id="questions" class="section" aria-labelledby="questions-h">
   <div class="wrap">
-    <p class="step-num" aria-hidden="true">03<span>/05</span></p>
     <p class="step-label" data-i18n="flow.l3">Step 3 of 5</p>
-    <p class="kicker q-kicker" data-i18n="flyer.backKicker">Prove it first, then write the claim</p>
     <h2 class="title" id="questions-h" data-i18n="questions.title">Six questions</h2>
     <p class="hint" data-i18n="questions.hint">Answer honestly. “Not sure” counts as something to look at.</p>
     <div class="q-layout">
@@ -255,21 +262,11 @@
   </div>
 </section>
 
-<!-- DO NOT SAY: the page's warning, the one orange band -->
-<div class="ribbon" aria-hidden="true"><div class="ribbon-band"><div class="ribbon-track" id="ribbon-track"></div></div></div>
-<section id="dont" class="dont" aria-labelledby="dont-h">
-  <div class="wrap">
-    <p class="dont-kicker" data-i18n="dont.kicker">From the back of the flyer</p>
-    <h2 class="dont-title" id="dont-h" data-i18n="dns.title">Do not say</h2>
-    <ul id="dns-list" class="dont-list" role="list"></ul>
-  </div>
-</section>
 
 
 <!-- GUEST'S EYE VIEW -->
 <section id="guest" class="section" aria-labelledby="guest-h">
   <div class="wrap">
-    <p class="step-num" aria-hidden="true">04<span>/05</span></p>
     <p class="step-label" data-i18n="flow.l4">Step 4 of 5</p>
     <h2 class="title" id="guest-h" data-i18n="guest.title">Guest's eye view</h2>
     <p class="hint" data-i18n="guest.hint">See your claim the way a hurried guest does.</p>
@@ -296,10 +293,13 @@
 <!-- D. SENTENCE BUILDER -->
 <section id="builder" class="section" aria-labelledby="builder-h">
   <div class="wrap">
-    <p class="step-num" aria-hidden="true">05<span>/05</span></p>
     <p class="step-label" data-i18n="flow.l5">Step 5 of 5</p>
     <h2 class="title" id="builder-h" data-i18n="builder.pill">Make it usable</h2>
     <p class="hint" data-i18n="builder.hint">Fill in the facts.</p>
+    <div class="empty-result" id="empty-result">
+      <p data-i18n="result.emptyLead">Type a claim in step 2 to see your result here.</p>
+      <a class="btn btn--secondary" href="#anatomy" data-i18n="result.emptyGo">Go to step 2</a>
+    </div>
     <div class="builder">
       <div class="outputs">
         <h3 class="ready-h" data-i18n="builder.readyTitle">Ready to use</h3>
@@ -421,6 +421,17 @@
 
 </details>
 
+<!-- DO NOT SAY: from the back of the flyer, set as a field guide -->
+<section id="dont" class="section dont" aria-labelledby="dont-h">
+  <div class="wrap dont-in">
+    <div class="sec-head">
+      <h2 class="title dont-title" id="dont-h" data-i18n="dns.title">Do not say</h2>
+      <p class="hint dont-kicker" data-i18n="dont.kicker">From the back of the flyer</p>
+    </div>
+    <ol id="dns-list" class="dont-list"></ol>
+  </div>
+</section>
+
 <!-- OPTIONAL FEEDBACK: off unless data/site.json "feedback" is true or the address has ?feedback=1 -->
 <section id="feedback" class="section feedback" aria-labelledby="feedback-h" hidden>
   <div class="wrap">
@@ -432,16 +443,26 @@
 
 <!-- ABOUT -->
 <section id="about" class="section about" aria-labelledby="about-h">
-  <div class="wrap">
-    <h2 class="title" id="about-h" data-i18n="about.title">About this page</h2>
-    <p id="about-p1"></p>
-    <blockquote class="pull" data-i18n="about.pull">A count of yes answers is itself a claim. That is why this page shows points to fix, never a score.</blockquote>
-    <p id="about-p2"></p>
-    <p id="about-p3"></p>
-    <p id="real-link-box" hidden><a href="claims.html" id="real-link" data-i18n="demo.link">Test with real claims</a></p>
-    <h3 data-i18n="about.limitsTitle">Limitations</h3>
-    <ul id="limits-list"></ul>
-    <p><a class="link-expo" href="expo.html" data-i18n="expo.link">Expo: spot the weak claim</a></p>
+  <div class="wrap about-grid">
+    <div class="about-intro">
+      <h2 class="title" id="about-h" data-i18n="about.title">About the project</h2>
+      <p id="about-p1"></p>
+      <blockquote class="pull" data-i18n="about.pull">A count of yes answers is itself a claim. That is why this page shows points to fix, never a score.</blockquote>
+    </div>
+    <div class="about-body">
+      <h3 data-i18n="about.limitTitle">What ClaimCheck can and cannot do</h3>
+      <p class="about-key" data-i18n="about.limit">ClaimCheck reviews the wording and structure of a claim. It does not independently verify whether the underlying facts or supporting evidence are accurate.</p>
+      <ul id="limits-list"></ul>
+      <h3 data-i18n="about.methodTitle">Method</h3>
+      <p data-i18n="about.method"></p>
+      <p id="about-p3"></p>
+      <h3 data-i18n="about.examplesTitle">Examples</h3>
+      <p id="about-p2"></p>
+      <ul class="about-links">
+        <li><a class="link-expo" href="expo.html" data-i18n="expo.link">Expo: spot the weak claim</a></li>
+        <li id="real-link-box" hidden><a href="claims.html" id="real-link" data-i18n="demo.link">Test with real claims</a></li>
+      </ul>
+    </div>
   </div>
 </section>
 

@@ -5,7 +5,7 @@
 // - the story scene: a vague claim breaks apart and six parts snap into six slots (the idea of the page)
 // - the orange underline under the one orange word draws once (the editor's pen)
 // - a chip pops when the checker finds a part; a meadow flower opens when a question is looked at;
-//   sparks when a point is fixed (feedback on what the visitor just did)
+//   (feedback on what the visitor just did)
 // Nothing loops, tilts, drifts or fades in for decoration. Native scrolling, no smooth-scroll library.
 // It watches the page (MutationObserver) instead of reaching into the checking code,
 // so the tool works exactly the same with or without it.
@@ -65,14 +65,13 @@ async function setupMotion() {
   const mm = gsap.matchMedia();
   // re-runs (and reverts cleanly) when reduced motion or the desktop breakpoint changes
   mm.add({ motion: '(prefers-reduced-motion: no-preference)', desktop: '(min-width: 960px)' }, (ctx) => {
-    const { motion, desktop } = ctx.conditions;
+    const { motion } = ctx.conditions;
     if (!motion) return undefined;
     root.classList.add('has-gsap');
     const off = [];
     intro(gsap);
-    story(gsap, desktop);
-    dont(gsap);
-    off.push(watchChips(gsap), watchFlowers(gsap), watchFixed(gsap));
+    story(gsap);
+    off.push(watchChips(gsap), watchFlowers(gsap));
     return () => { off.forEach((f) => f && f()); root.classList.remove('has-gsap'); };
   });
 }
@@ -87,9 +86,8 @@ function intro(gsap) {
 /* ---------- story: "watch a claim fall apart".
    The vague sentence is struck through and its words come loose. Six paper pieces, each one
    part of a claim that holds up, fly out of it and snap into their labelled slots. Then the
-   whole better sentence is shown. Desktop: pinned and scrubbed (the only pin on the page).
-   Phones: plays once. Reduced motion: never runs, the final state is the page. ---------- */
-function story(gsap, desktop) {
+   whole better sentence is shown. Plays once when it comes into view (no pinning since v17). Reduced motion: never runs, the final state is the page. ---------- */
+function story(gsap) {
   const sec = $('#story');
   const stage = $('.story-stage');
   const weak = $('#story-weak');
@@ -106,15 +104,11 @@ function story(gsap, desktop) {
     if (axis === 'x') return a.left + a.width * (0.12 + (0.76 * i) / Math.max(1, pieces.length - 1)) - (b.left + b.width / 2);
     return a.top + a.height / 2 - (b.top + b.height / 2);
   };
-  const banner = () => $('.banner')?.offsetHeight || 0;
-  // pin only when the whole scene fits on the screen; otherwise it plays once, like on phones
-  const pin = desktop && sec.offsetHeight <= innerHeight - banner();
-  if (!pin && inView(stage)) return;
+  // v17: no pinning. The scene plays once when it comes into view (or not at all if it is already there)
+  if (inView(stage)) return;
   const tl = storyTl = gsap.timeline({
     defaults: { ease: 'power2.out', duration: 0.5 },
-    scrollTrigger: pin
-      ? { trigger: sec, start: () => `top ${banner()}px`, end: '+=1500', pin: true, scrub: 0.6, anticipatePin: 1, invalidateOnRefresh: true }
-      : { trigger: stage, start: 'top 75%', once: true }
+    scrollTrigger: { trigger: stage, start: 'top 75%', once: true }
   });
   tl.fromTo(weak, { '--strike': 0 }, { '--strike': 1, duration: 0.7, ease: 'none' })
     .to(words, {
@@ -132,18 +126,6 @@ function story(gsap, desktop) {
     .from('#story-strong', { y: 16, opacity: 0, duration: 0.5 })
     .fromTo(chips, { '--lit': 0 }, { '--lit': 1, stagger: 0.12, duration: 0.3 }, '<0.1')
     .from('.story-honest', { opacity: 0, y: 10, duration: 0.4 });
-  if (pin) tl.to({}, { duration: 0.5 }); // a short hold before the pin releases
-}
-
-/* ---------- "Do not say": the strike through each phrase fades in as it reaches the middle
-   of the screen. Reduced motion: shown crossed out at once. ---------- */
-function dont(gsap) {
-  $$('#dns-list li').forEach((li) => {
-    gsap.fromTo(li, { '--strike': 0 }, {
-      '--strike': 1, ease: 'none',
-      scrollTrigger: { trigger: li, start: 'top 82%', end: 'top 50%', scrub: 0.4 }
-    });
-  });
 }
 
 /* ---------- live reactions to what the visitor does ---------- */
@@ -179,33 +161,4 @@ function watchFlowers(gsap) {
   });
   flowers.forEach((f) => mo.observe(f, { attributes: true, attributeFilter: ['class'], attributeOldValue: true }));
   return () => mo.disconnect();
-}
-
-function watchFixed(gsap) {
-  const box = $('#points-fixed');
-  if (!box) return null;
-  let seen = $$('#points-fixed .pf-group--fixed li').length;
-  const mo = new MutationObserver(() => {
-    const items = $$('#points-fixed .pf-group--fixed li');
-    if (items.length > seen) items.slice(seen).forEach((li) => sparks(gsap, li));
-    seen = items.length;
-  });
-  mo.observe(box, { childList: true, subtree: true });
-  return () => mo.disconnect();
-}
-
-function sparks(gsap, li) {
-  const n = 8;
-  for (let i = 0; i < n; i++) {
-    const a = (i / n) * Math.PI * 2;
-    const s = document.createElement('span');
-    s.className = 'spark';
-    li.append(s);
-    gsap.set(s, { left: 15, top: '50%', yPercent: -50, rotation: (a * 180) / Math.PI + 90 });
-    gsap.fromTo(s, { x: 0, y: 0, scaleY: 0.3, opacity: 1 }, {
-      x: Math.cos(a) * 26, y: Math.sin(a) * 26, scaleY: 1, opacity: 0, duration: 0.7, ease: 'power3.out',
-      onComplete: () => s.remove()
-    });
-  }
-  gsap.from(li, { scale: 0.94, duration: 0.6, ease: 'elastic.out(1, 0.5)', clearProps: 'transform' });
 }
